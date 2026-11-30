@@ -60,7 +60,7 @@
 # request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel. The code below
 # downloads `trader.py`, which holds the ten functions, with `spec.json` and the price bars,
 # from
-# [typesafe-public-examples](https://github.com/typesafe-ai/typesafe-public-examples/tree/main/cookbooks/function_calling)
+# [typesafe-public-examples](https://github.com/typesafe-ai/typesafe-public-examples/tree/pub-20261126-cfe720/cookbooks/function_calling)
 # unless they are already on disk. The code that reads a signature and a spec and makes the
 # call is all on this page.
 #
@@ -83,7 +83,7 @@ from IPython.display import Markdown, display
 from typesafe_sdk import SystemOneResponse, TypeSafeClient
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/function_calling"
 )
 for name in ["trader.py", "spec.json", "bars.parquet"]:
