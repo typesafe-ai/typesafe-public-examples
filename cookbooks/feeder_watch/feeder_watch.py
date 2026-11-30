@@ -56,6 +56,7 @@
 # Numbers below came from `jev-1.14.0` on 2026-10-15.
 
 # %%
+import io
 import json
 import os
 import statistics
@@ -109,20 +110,19 @@ client = TypeSafeClient(
 # The frames are in [`usfws_frames.zip`][frames-zip] and the labels are in
 # [`usfws_labels.json`][labels-json], both in typesafe-public-examples. The source and the
 # changes made are in
-# [`DATA_LICENSE.md`][data-license]. The code below downloads both, unzips the frames into
-# `usfws_frames/`, and skips anything that is already on disk.
+# [`DATA_LICENSE.md`][data-license]. The code below downloads both unless they are already
+# on disk, and reads the frames from the zip into memory.
 #
 # [usfws-clip]: https://www.flickr.com/photos/usfwsmidwest/31524812531
-# [data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/feeder_watch/DATA_LICENSE.md
-# [frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/feeder_watch/usfws_frames.zip
-# [labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/feeder_watch/usfws_labels.json
+# [data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261130-b221dd/cookbooks/feeder_watch/DATA_LICENSE.md
+# [frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261130-b221dd/cookbooks/feeder_watch/usfws_frames.zip
+# [labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261130-b221dd/cookbooks/feeder_watch/usfws_labels.json
 
 # %%
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261130-b221dd/"
     "cookbooks/feeder_watch"
 )
-FRAMES = Path("usfws_frames")
 LABELS = Path("usfws_labels.json")
 
 
@@ -141,15 +141,14 @@ if DOWNLOAD_CACHE:
 json_cache = JsonCache(CACHE)
 
 
-if not FRAMES.exists():
-    with zipfile.ZipFile(download(f"{EXAMPLES}/usfws_frames.zip", Path("usfws_frames.zip"))) as zf:
-        zf.extractall()  # the zip holds usfws_frames/u001.jpg to u101.jpg
 NAMES = [f"u{second:03d}.jpg" for second in range(1, 102)]  # one frame per second
-paths = [FRAMES / n for n in NAMES]
+with zipfile.ZipFile(download(f"{EXAMPLES}/usfws_frames.zip", Path("usfws_frames.zip"))) as zf:
+    FRAMES = {name: zf.read(f"usfws_frames/{name}") for name in NAMES}  # name -> the JPEG's bytes
 labels = json.loads(download(f"{EXAMPLES}/usfws_labels.json", LABELS).read_text())
 
 birds_per_frame = [len(labels[n]["species"]) for n in NAMES]
-print(f"{len(paths)} frames, {PILImage.open(paths[0]).size[0]} x {PILImage.open(paths[0]).size[1]}")
+width, height = PILImage.open(io.BytesIO(FRAMES[NAMES[0]])).size
+print(f"{len(FRAMES)} frames, {width} x {height}")
 print(f"frames by birds in full view: {[birds_per_frame.count(k) for k in (0, 1, 2)]} (0, 1, 2)")
 print("u010.jpg is labeled", labels["u010.jpg"])
 
@@ -229,7 +228,7 @@ QUESTIONS = {
 def ask_cached(frame: str, questions_json: str, model: str) -> dict:
     started = perf_counter()
     response = client.system_one(
-        state={"frame": Image(FRAMES / frame)},
+        state={"frame": Image(FRAMES[frame])},
         questions=json.loads(questions_json),
         model=model,
         extra_headers=IMAGE_HEADERS,
@@ -238,12 +237,12 @@ def ask_cached(frame: str, questions_json: str, model: str) -> dict:
     return {"response": response.model_dump(mode="json", exclude={"model"}), "seconds": seconds}
 
 
-def ask(path: Path, questions: dict):
+def ask(name: str, questions: dict):
     as_json = json.dumps(
         {key: q.model_dump(mode="json", exclude_none=True) for key, q in questions.items()},
         sort_keys=True,
     )
-    cached = ask_cached(path.name, as_json, model=TYPESAFE_MODEL)
+    cached = ask_cached(name, as_json, model=TYPESAFE_MODEL)
     # The cached answer stores no model; the response type needs one, so use the one it is keyed on.
     response = SystemOneResponse.model_validate({**cached["response"], "model": TYPESAFE_MODEL})
     return response, cached["seconds"]
@@ -254,7 +253,7 @@ def edges(box) -> str:
 
 
 def show_first_request(name: str) -> None:
-    response, seconds = ask(FRAMES / name, QUESTIONS)
+    response, seconds = ask(name, QUESTIONS)
     how_many = response.choices["how_many"]
     print(f"{name}  labeled {labels[name]['species'] or 'empty'}  ({seconds:.2f} s)")
     print(f"  bird_present   {response.nouls['bird_present'].noul:.2f}")
@@ -289,7 +288,7 @@ POSITION_BOXES = {
     "leftmost": Box(instructions="The leftmost bird in `frame`"),
     "rightmost": Box(instructions="The rightmost bird in `frame`"),
 }
-by_position, _ = ask(FRAMES / "u010.jpg", POSITION_BOXES)
+by_position, _ = ask("u010.jpg", POSITION_BOXES)
 for key in POSITION_BOXES:
     answer = by_position.boxes[key]
     print(f"{key:<11}{edges(answer.box)}  confidence {answer.confidence:.2f}")
@@ -321,7 +320,7 @@ def box_questions(species: list[str]) -> dict:
     return {sp: Box(instructions=f"{BOX_TARGETS[sp]} in `frame`") for sp in species}
 
 
-by_species, _ = ask(FRAMES / "u010.jpg", box_questions(["cardinal_male", "downy_woodpecker"]))
+by_species, _ = ask("u010.jpg", box_questions(["cardinal_male", "downy_woodpecker"]))
 for key, answer in by_species.boxes.items():
     print(f"{key:<17}{edges(answer.box)}  confidence {answer.confidence:.2f}")
 
@@ -339,7 +338,7 @@ FONT = ImageFont.load_default(size=26)
 
 def draw(ax, name: str, boxes: list[tuple[str, dict, str]], title: str) -> None:
     """Draw (label, edges, colour) boxes on a frame and put it on a matplotlib axis."""
-    image = PILImage.open(FRAMES / name).convert("RGB")
+    image = PILImage.open(io.BytesIO(FRAMES[name])).convert("RGB")
     width, height = image.size
     pen = ImageDraw.Draw(image)
     for label, e, colour in boxes:
@@ -431,10 +430,10 @@ PRESENT_AT = 0.5  # below this, the frame is empty and the other answers are ign
 SPECIES_AT = 0.5  # a species answer below this is too unsure to name a box
 
 
-def ask_frame(path: Path) -> dict:
-    first, seconds = ask(path, QUESTIONS)
+def ask_frame(name: str) -> dict:
+    first, seconds = ask(name, QUESTIONS)
     result = {
-        "frame": path.name,
+        "frame": name,
         "bird_present": first.nouls["bird_present"].noul,
         "how_many": first.choices["how_many"].choice,
         "birds": [],
@@ -455,7 +454,7 @@ def ask_frame(path: Path) -> dict:
 
     # with several birds, the `bird` box only fits when both sides name the same species
     if result["how_many"] == "several" and (len(named) == 2 or sure_sides < 2):
-        second, more_seconds = ask(path, box_questions(list(named)))
+        second, more_seconds = ask(name, box_questions(list(named)))
         result["requests"] = 2
         result["seconds"] += more_seconds
         boxes = {sp: second.boxes[sp] for sp in named}
@@ -479,7 +478,7 @@ def ask_frame(path: Path) -> dict:
 
 # %%
 with ThreadPoolExecutor(max_workers=4) as pool:  # 101 frames, about 180 requests, 4 at a time
-    results = list(pool.map(ask_frame, paths))
+    results = list(pool.map(ask_frame, NAMES))
 
 two_requests = [r for r in results if r["requests"] == 2]
 print(f"{len(results)} frames, {sum(r['requests'] for r in results)} requests")
