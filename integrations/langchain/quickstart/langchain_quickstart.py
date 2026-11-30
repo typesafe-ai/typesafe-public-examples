@@ -67,7 +67,7 @@ TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest,
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "integrations/langchain/quickstart"
 )
 

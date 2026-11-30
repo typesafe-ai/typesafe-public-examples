@@ -113,13 +113,13 @@ client = TypeSafeClient(
 # `usfws_frames/`, and skips anything that is already on disk.
 #
 # [usfws-clip]: https://www.flickr.com/photos/usfwsmidwest/31524812531
-# [data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/feeder_watch/DATA_LICENSE.md
-# [frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/feeder_watch/usfws_frames.zip
-# [labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/feeder_watch/usfws_labels.json
+# [data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/feeder_watch/DATA_LICENSE.md
+# [frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/feeder_watch/usfws_frames.zip
+# [labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/feeder_watch/usfws_labels.json
 
 # %%
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/feeder_watch"
 )
 FRAMES = Path("usfws_frames")

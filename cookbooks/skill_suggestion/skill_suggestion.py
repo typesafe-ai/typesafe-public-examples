@@ -163,7 +163,7 @@ agent = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY", "cache-o
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/skill_suggestion"
 )
 
@@ -192,7 +192,7 @@ json_cache = JsonCache(CACHE)
 # [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) at one pinned
 # commit. Each record holds a skill's name and category, the description as the index shows
 # it, the full description, and the opening of its `SKILL.md`. The skills' licences are in
-# [`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/skill_suggestion/DATA_LICENSE.md).
+# [`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/skill_suggestion/DATA_LICENSE.md).
 #
 # The index below, and the instructions above it in the prompt, are copied from Hermes.
 

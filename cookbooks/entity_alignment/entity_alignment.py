@@ -65,8 +65,8 @@
 # published without an API key; to run live, set `DOWNLOAD_CACHE = False` and delete that
 # file. To change a request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel.
 #
-# [pairs]: https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/entity_alignment/candidate_pairs.json
-# [license-data]: https://github.com/typesafe-ai/typesafe-public-examples/blob/main/cookbooks/entity_alignment/DATA_LICENSE.md
+# [pairs]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/entity_alignment/candidate_pairs.json
+# [license-data]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/entity_alignment/DATA_LICENSE.md
 #
 # Numbers below came from `jev-1.14.0` on 2026-10-16.
 
@@ -108,7 +108,7 @@ client = TypeSafeClient(
 
 # %%
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/entity_alignment"
 )
 
@@ -154,7 +154,7 @@ json_cache = JsonCache(CACHE)
 # %%
 DATA = Path("candidate_pairs.json")
 DATA_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/main/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
     "cookbooks/entity_alignment/candidate_pairs.json"
 )
 if not DATA.exists():
