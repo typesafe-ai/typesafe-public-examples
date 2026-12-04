@@ -72,10 +72,13 @@ for key in KEYS:
             os.environ[key] = userdata.get(key)
         except (userdata.SecretNotFoundError, userdata.NotebookAccessError):
             pass  # not saved, or this notebook may not read it
+# Replaying saved answers needs no key. Pydantic AI still asks for one when it builds the
+# agent, so a placeholder stands in when none is set.
+os.environ.setdefault("TYPESAFE_API_KEY", "cache-only")
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261203-1553fe/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261203-d36583/"
     "integrations/pydantic-ai/quickstart"
 )
 
@@ -167,8 +170,9 @@ class Triage(BaseModel):
 # ## Run the agent
 #
 # The `typesafe:` prefix on the model name gives the agent a `TypeSafeModel`, which sends the
-# request to Jev. `TypeSafeModel` reads your key from `TYPESAFE_API_KEY`. Each message goes
-# to the agent as the user prompt.
+# request to Jev. `TypeSafeModel` reads your key from `TYPESAFE_API_KEY`. With no key set, it
+# gets the placeholder from Setup, which is enough to replay the saved answers. Each message
+# goes to the agent as the user prompt.
 #
 # To run the agent on one message, call `triage()`. It returns a dictionary with the agent's
 # output and the response's `provider_details`, which hold Jev's `confidence` and
