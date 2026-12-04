@@ -163,7 +163,7 @@ agent = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY", "cache-o
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261202-e1f070/"
     "cookbooks/skill_suggestion"
 )
 
@@ -192,7 +192,7 @@ json_cache = JsonCache(CACHE)
 # [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) at one pinned
 # commit. Each record holds a skill's name and category, the description as the index shows
 # it, the full description, and the opening of its `SKILL.md`. The skills' licences are in
-# [`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/skill_suggestion/DATA_LICENSE.md).
+# [`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261202-e1f070/cookbooks/skill_suggestion/DATA_LICENSE.md).
 #
 # The index below, and the instructions above it in the prompt, are copied from Hermes.
 
@@ -459,6 +459,8 @@ print(
 #   format, template, or method?
 #
 # Both kinds go out in one request, so the ranking and the check cost one round trip.
+# When the check says no skill is needed, the code ignores the ranking. This is the
+# [speculative fan-out](/patterns/fan-out) pattern.
 #
 # Write the three action questions to ask whether an action is wanted. A question about
 # subject matter will not separate *explain what a monad is* from a request that needs a
@@ -687,11 +689,14 @@ for request in DEMO:
 # *which* skill, while the nouls settle *whether* to say anything at all. The
 # [Line-by-line search cookbook](/cookbooks/semantic_find) pairs a `Choice` question and a
 # `Noul` question the same way, to tell whether a document answers a query at all.
+# Both pairings use the [companion Noul](/patterns/companion-noul) pattern.
 #
 # The Mastodon request stops at the second pass. None of its three near-misses does what it
 # asks, so even its best `fits` noul comes back under the threshold and nothing is suggested.
 #
 # The whole recipe is two requests and two thresholds, and it returns at most one skill name.
+# The second request runs only when the first says a skill is needed. This is the
+# [screen with a Noul first](/patterns/noul-screen) pattern.
 #
 # To point it at your own roster, replace `hermes_roster.json`. Every question above reads
 # `name`, `description`, `description_full`, and `body` out of that file, and nothing else

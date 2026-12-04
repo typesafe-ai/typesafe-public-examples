@@ -102,7 +102,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261202-e1f070/"
     "cookbooks/llm_guardrails"
 )
 
@@ -255,7 +255,8 @@ BATTERIES = {"input": INPUT_BATTERY, "output": OUTPUT_BATTERY}
 # ## Turn the assessment into a decision
 #
 # Jev supplies the assessment; your application owns the decision. Each `Noul`
-# question is compared against two thresholds:
+# question is compared against two thresholds, following the
+# [routing by probability](/patterns/probability-routing) pattern:
 #
 # - at or above the **action threshold**, the hazard triggers its configured action;
 # - at or above the lower **review threshold**, the message goes to a human;

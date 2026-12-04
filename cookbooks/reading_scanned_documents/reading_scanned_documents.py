@@ -117,7 +117,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261202-e1f070/"
     "cookbooks/reading_scanned_documents"
 )
 
@@ -257,7 +257,8 @@ for n, row in enumerate(rows, 1):
 # question about an unlisted vaccine scores 0.02, so there isn't one.
 #
 # <Note> A `Box` always returns a box, even for a vaccine that isn't on the page. Only use
-# the box when the `Noul` says the vaccine is there. </Note>
+# the box when the `Noul` says the vaccine is there. This is the
+# [companion Noul](/patterns/companion-noul) pattern. </Note>
 #
 # Sixteen vaccines make 33 questions. With a list of thousands, the questions may not
 # fit in one request (see [context length](/models#context-length)). A bigger version of
@@ -444,16 +445,19 @@ for row in rows:
 # A row gets up to two flags:
 #
 # - **Check the reading** if an answer about finding or reading the row is below 0.90, the
-#   legibility `Noul` is below 0.50, or the year came back `other` or `unreadable`.
+#   legibility `Noul` is below 0.50, or the year came back `other` or `unreadable`. Flagging
+#   a year the model isn't confident in is the
+#   [routing by confidence](/patterns/confidence-routing) pattern.
 # - **Check the dose** if the in-date score is below 0.50.
 #
 # The whole page is flagged if the question about an unlisted vaccine scores 0.5 or more,
 # since that vaccine has no row of its own.
 #
 # A high in-date score doesn't cancel a doubtful reading, because it was judged on a year
-# that might be wrong. The cutoffs (`READ_CUTOFF` at 0.90, `LEGIBLE_CUTOFF` and
-# `IN_DATE_CUTOFF` at 0.50) are a starting point. Tune them on records a person has
-# already checked.
+# that might be wrong. Each check has its own cutoff, following the
+# [routing by probability](/patterns/probability-routing) pattern. The cutoffs
+# (`READ_CUTOFF` at 0.90, `LEGIBLE_CUTOFF` and `IN_DATE_CUTOFF` at 0.50) are a starting
+# point. Tune them on records a person has already checked.
 
 # %%
 def reading_score(row: dict) -> float:

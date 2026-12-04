@@ -68,7 +68,7 @@ client = TypeSafeClient(
 
 # %%
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261202-e1f070/"
     "cookbooks/semantic_find"
 )
 
@@ -145,7 +145,9 @@ def where_question(query: str) -> Choice:
 # ## Step 3: check whether an answer exists
 #
 # Choice probabilities always add up to 1, so some line ranks first even when the document
-# doesn't answer the question.
+# doesn't answer the question. A second question, following the
+# [companion Noul](/patterns/companion-noul) pattern, asks whether the document has an
+# answer at all.
 
 
 # %%

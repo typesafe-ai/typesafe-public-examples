@@ -92,7 +92,7 @@ client = TypeSafeClient(
 CACHE_DIR = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261202-e1f070/"
     "cookbooks/twitch_chat_filter"
 )
 CACHE = CACHE_DIR / "twitch_chat_filter_cache.json"
@@ -261,7 +261,9 @@ show("cozy-cat", "you're so bad at this boss lmao, love you tho")
 # 2. A message whose category has the rule `hide` is hidden.
 # 3. A message at or above `SPOILER_AT` is blurred.
 #
-# Any message left gets the rule for its category.
+# Any message left gets the rule for its category. The toxic and spoiler checks each have
+# their own threshold, `TOXIC_AT` and `SPOILER_AT`, following the
+# [routing by probability](/patterns/probability-routing) pattern.
 #
 # On the sample messages, every toxic probability is either at least 0.97 or at most 0.38,
 # and every spoiler probability either at least 0.95 or at most 0.38. Any threshold above

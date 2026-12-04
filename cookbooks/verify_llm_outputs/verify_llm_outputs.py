@@ -119,7 +119,7 @@ client = TypeSafeClient(
 llm = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", "cache-only"))
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261202-e1f070/"
     "cookbooks/verify_llm_outputs"
 )
 
@@ -225,7 +225,9 @@ print(f"{example['question']}\n  {ANSWERING_MODEL}: {LLM_ANSWERS[example['id']]}
 # ## Ask Jev three questions about each answer
 #
 # Each answer gets one Jev request. Its state holds the question, the instruction the LLM was
-# given, the paragraphs, and the LLM's answer. The three questions go in the same request.
+# given, the paragraphs, and the LLM's answer. The three questions go in the same request,
+# and the code reads `declines` first and then only one of the other two. This is the
+# [speculative fan-out](/patterns/fan-out) pattern.
 
 
 # %%
@@ -351,7 +353,8 @@ for question_id in DEMOS:
 # LLM's answer with the reference. It doesn't see the paragraphs, and it accepts the same
 # answer in different words. An answer that matches counts as right. One that doesn't goes to
 # `gpt-6.1-sol`, which reads the paragraphs and labels the answer right, wrong or unclear.
-# That second step is there because the reference is sometimes wrong about the paragraphs.
+# This is the [screen with a Noul first](/patterns/noul-screen) pattern. The second step is
+# there because the reference is sometimes wrong about the paragraphs.
 
 # %%
 REFERENCE_QUESTIONS = {

@@ -132,7 +132,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261202-e1f070/"
     "cookbooks/ocr_confidence_bounding_boxes"
 )
 
@@ -391,7 +391,8 @@ def check_crops(
 # %% [markdown]
 # ## Flag the fields a person should check
 #
-# A field goes to review when either check scores below `BAR` (0.25).
+# A field goes to review when either check scores below `BAR` (0.25), following the
+# [screen with a Noul first](/patterns/noul-screen) pattern.
 
 
 # %%

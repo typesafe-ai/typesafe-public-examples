@@ -94,7 +94,7 @@ WEEKDAYS = [
 YEAR_WINDOW = list(range(1900, 2051))  # 1900..2050
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261202-e1f070/"
     "cookbooks/date_extraction_cookbook"
 )
 
@@ -147,7 +147,8 @@ client = TypeSafeClient(
 # The other six read the pieces. An absolute date needs `month`, `day`, and `year`. A
 # relative one needs `day_anchor`: today, tomorrow, the day after, or a named weekday. When
 # it names a weekday, `weekday` and `week_offset` say which one and which week. Code reads
-# only the pieces `mode` calls for.
+# only the pieces `mode` calls for, following the
+# [speculative fan-out](/patterns/fan-out) pattern.
 #
 # `year` lists one option per year from 1900 to 2050, plus two escapes. `none` means the text
 # states no year and code fills one in. `out_of_range` means the text states a year outside
@@ -225,6 +226,7 @@ def date_questions(role: str) -> dict[str, Choice]:
 # those count from `TODAY`, which is pinned so relative dates come out the same on every run.
 # A date's confidence is the lowest among the parts it used, so a weak answer on any one part
 # can send the whole date to review.
+# This is the [routing by confidence](/patterns/confidence-routing) pattern.
 #
 # "next Thursday" can mean two different days, so code decides which. A weekday with no
 # qualifier means the next one on or after today. `next` means the following calendar week,
