@@ -1,0 +1,146 @@
+[
+ {
+  "id": "01-name",
+  "kind": "ordinary",
+  "agent_asked": "Thanks for calling Acme Bank. Can I take your full name, please?",
+  "complete_answer": "the caller's first and last name",
+  "script": "James Smith.",
+  "last_word_s": 1.28
+ },
+ {
+  "id": "02-account",
+  "kind": "ordinary",
+  "agent_asked": "Thanks. Can you read me your 12-digit account number?",
+  "complete_answer": "all 12 digits of the account number",
+  "script": "It's 4 5 3 9, 1 2 0 8, 7 7 6 1.",
+  "last_word_s": 3.48
+ },
+ {
+  "id": "03-dob",
+  "kind": "ordinary",
+  "agent_asked": "And your date of birth?",
+  "complete_answer": "a full date of birth: day, month and year",
+  "script": "The fourteenth of March, 1987.",
+  "last_word_s": 2.33
+ },
+ {
+  "id": "04-dob-question",
+  "kind": "ordinary",
+  "agent_asked": "And your date of birth?",
+  "complete_answer": "a full date of birth: day, month and year",
+  "script": "Sorry. [pause] Which account holder?",
+  "last_word_s": 2.93
+ },
+ {
+  "id": "05-phone",
+  "kind": "ordinary",
+  "agent_asked": "What's the best mobile number to reach you on?",
+  "complete_answer": "a complete mobile phone number",
+  "script": "0 7 7 0 0, 9 0 0, 1 2 3.",
+  "last_word_s": 3.36
+ },
+ {
+  "id": "06-address-yes",
+  "kind": "ordinary",
+  "agent_asked": "Is 14 main road still the right address for you?",
+  "complete_answer": "yes or no, or a corrected address",
+  "script": "Yes.",
+  "last_word_s": 0.96
+ },
+ {
+  "id": "07-address-moved",
+  "kind": "ordinary",
+  "agent_asked": "Is 14 main road still the right address for you?",
+  "complete_answer": "yes or no, or a corrected address",
+  "script": "No, I moved to 22 Station Road last year.",
+  "last_word_s": 2.59
+ },
+ {
+  "id": "08-card",
+  "kind": "ordinary",
+  "agent_asked": "Can you read me the long number on the front of your card?",
+  "complete_answer": "all 16 digits of the card number",
+  "script": "4 9 1 6, 3 8 2 0, 1 1 5 7, 6 6 0 4.",
+  "last_word_s": 4.26
+ },
+ {
+  "id": "09-reason",
+  "kind": "ordinary",
+  "agent_asked": "And what's the reason for your call today?",
+  "complete_answer": "the reason for the call, in a sentence or two",
+  "script": "I lost my card.",
+  "last_word_s": 1.43
+ },
+ {
+  "id": "10-reason-payment",
+  "kind": "ordinary",
+  "agent_asked": "And what's the reason for your call today?",
+  "complete_answer": "the reason for the call, in a sentence or two",
+  "script": "There's a payment on my statement that I don't recognize.",
+  "last_word_s": 2.93
+ },
+ {
+  "id": "11-name-pause",
+  "kind": "pauses partway",
+  "agent_asked": "Thanks for calling Acme Bank. Can I take your full name, please?",
+  "complete_answer": "the caller's first and last name",
+  "script": "Daniel. [pause] Walker.",
+  "last_word_s": 3.53
+ },
+ {
+  "id": "12-account-chunked",
+  "kind": "pauses partway",
+  "agent_asked": "Thanks. Can you read me your 12-digit account number?",
+  "complete_answer": "all 12 digits of the account number",
+  "script": "It's 4 5 3 9, [pause] 1 2 0 8, [pause] 7 7 6 1.",
+  "last_word_s": 8.85
+ },
+ {
+  "id": "13-dob-pause",
+  "kind": "pauses partway",
+  "agent_asked": "And your date of birth?",
+  "complete_answer": "a full date of birth: day, month and year",
+  "script": "The fourteenth of [pause] March, 1987.",
+  "last_word_s": 4.64
+ },
+ {
+  "id": "14-phone-chunked",
+  "kind": "pauses partway",
+  "agent_asked": "What's the best mobile number to reach you on?",
+  "complete_answer": "a complete mobile phone number",
+  "script": "0 7 7 0 0, 9 0 0, [pause] 1 2 3.",
+  "last_word_s": 6.17
+ },
+ {
+  "id": "15-card-hang-on",
+  "kind": "asks to wait",
+  "agent_asked": "Can you read me the long number on the front of your card?",
+  "complete_answer": "all 16 digits of the card number",
+  "script": "Hang on, let me grab my card. [pause] OK, it's 4 9 1 6, 3 8 2 0, 1 1 5 7, 6 6 0 4.",
+  "last_word_s": 22.18
+ },
+ {
+  "id": "16-reason-and",
+  "kind": "pauses partway",
+  "agent_asked": "And what's the reason for your call today?",
+  "complete_answer": "the reason for the call, in a sentence or two",
+  "script": "I lost my card, and [pause] also there's a payment I don't recognize.",
+  "last_word_s": 5.49
+ },
+ {
+  "id": "17-account-find-it",
+  "kind": "asks to wait",
+  "agent_asked": "Thanks. Can you read me your 12-digit account number?",
+  "complete_answer": "all 12 digits of the account number",
+  "script": "Wait a second, hold on, let me go find it. [pause] Right, it's 4 5 3 9, 1 2 0 8, 7 7 6 1.",
+  "last_word_s": 25.83
+ },
+ {
+  "id": "18-phone-check",
+  "kind": "asks to wait",
+  "agent_asked": "What's the best mobile number to reach you on?",
+  "complete_answer": "a complete mobile phone number",
+  "script": "Hold on, it's a new number, let me check. [pause] 0 7 7 0 0, 9 0 0, 1 2 3.",
+  "last_word_s": 17.41
+ }
+]
