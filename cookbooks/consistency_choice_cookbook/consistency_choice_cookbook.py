@@ -275,6 +275,13 @@ QUESTIONS_JSON = json.dumps(QUESTIONS)
 # model name. Reasoning runs at `high` effort; with reasoning off, `gpt-6.1-terra` and
 # `gpt-6-luna` take a `temperature`, `0` or the API default.
 #
+# <Tip>
+# To have an LLM answer the same `Choice` questions without writing the prompt and schema
+# yourself, and score Jev against its answers, see
+# [Build an eval set with a reasoning model](/cookbooks/reasoning_model_eval_set). It uses
+# the open-source `system-one-adapter`.
+# </Tip>
+#
 # The TypeSafe call is one `system_one` request over the same post and the same 8
 # `Choice` questions, returning one distribution per question.
 #
@@ -449,7 +456,7 @@ def _query_typesafe(sample_index, post_json, questions_json, model):
 # part of the key too, so each of the NUM_SAMPLES repeats is its own independent draw.
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261202-77144e/"
     "cookbooks/consistency_choice_cookbook"
 )
 
