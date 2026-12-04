@@ -6,11 +6,13 @@
 # %% [markdown]
 # # LangChain quickstart
 #
-# You have a LangChain agent that calls tools, and some of those tool calls should not run
-# without a check: a large refund, an account deletion. You can ask an LLM whether a tool
-# call should run, but it answers in text and doesn't say how sure it is.
+# Here we use Jev to check a tool call that a
+# [LangChain](https://docs.langchain.com/oss/python/langchain/overview) agent proposes. Some
+# tool calls should not run without a check: a large refund, an account deletion. You can ask
+# an LLM whether a tool call should run, but it answers in text and doesn't say how sure it
+# is.
 #
-# [LangChain](https://docs.langchain.com/oss/python/langchain/overview) has a [TypeSafe
+# LangChain has a [TypeSafe
 # integration][lc-integration]. Its `TypeSafeClassifier` class sends your questions to Jev,
 # and Jev returns each answer with its probabilities and a confidence. This page uses the
 # Python library; the integration is also in the [TypeScript LangChain library][ts-docs].
@@ -67,7 +69,7 @@ TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest,
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261203-7f3063/"
     "integrations/langchain/quickstart"
 )
 

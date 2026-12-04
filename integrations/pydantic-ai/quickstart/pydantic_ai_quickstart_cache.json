@@ -1,0 +1,40 @@
+{
+  "03e4717dccbb98237e7e5fe6377bf74b8e2916408eed65eac2f56e4066205d95": {
+    "output": {
+      "topic": "payments",
+      "fraud": 0.22
+    },
+    "details": {
+      "confidence": {
+        "topic": 0.91
+      },
+      "probabilities": {
+        "topic": {
+          "cards": 0.0,
+          "payments": 0.94,
+          "account": 0.06
+        }
+      },
+      "scores": {}
+    }
+  },
+  "799a9b50f5d35b078125b9940f1931cc90702dd6f8b002fafd883b3aea88c03b": {
+    "output": {
+      "topic": "cards",
+      "fraud": 0.04
+    },
+    "details": {
+      "confidence": {
+        "topic": 1.0
+      },
+      "probabilities": {
+        "topic": {
+          "cards": 1.0,
+          "payments": 0.0,
+          "account": 0.0
+        }
+      },
+      "scores": {}
+    }
+  }
+}
