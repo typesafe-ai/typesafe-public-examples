@@ -104,7 +104,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261202-e1f070/"
     "cookbooks/citation_check"
 )
 
@@ -231,6 +231,7 @@ for citation in CITATIONS:
 # - confidence at or above 0.8: the verdict stands on its own;
 # - below 0.8: a human confirms the verdict before anything acts on it.
 #
+# This is the [routing by confidence](/patterns/confidence-routing) pattern.
 # Start high, and lower the threshold as you see how the model does on your own documents.
 
 # %%

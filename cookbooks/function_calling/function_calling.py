@@ -60,7 +60,7 @@
 # request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel. The code below
 # downloads `trader.py`, which holds the ten functions, with `spec.json` and the price bars,
 # from
-# [typesafe-public-examples](https://github.com/typesafe-ai/typesafe-public-examples/tree/pub-20261126-cfe720/cookbooks/function_calling)
+# [typesafe-public-examples](https://github.com/typesafe-ai/typesafe-public-examples/tree/pub-20261202-e1f070/cookbooks/function_calling)
 # unless they are already on disk. The code that reads a signature and a spec and makes the
 # call is all on this page.
 #
@@ -83,7 +83,7 @@ from IPython.display import Markdown, display
 from typesafe_sdk import SystemOneResponse, TypeSafeClient
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261202-e1f070/"
     "cookbooks/function_calling"
 )
 for name in ["trader.py", "spec.json", "bars.parquet"]:
@@ -232,6 +232,7 @@ for argument in ("style", "moving_average"):
 # an argument afterwards. `stated` makes an argument optional. It is a second yes/no question
 # asking whether the command says anything about that argument at all. When the answer is no,
 # the call leaves that argument out and the function's own default applies.
+# A `stated` question follows the [companion Noul](/patterns/companion-noul) pattern.
 #
 # A set argument gets its question once per member, with `{}` standing in for the member
 # name. `"Does the user want {} in the comparison?"` becomes one question per ticker.
@@ -250,6 +251,7 @@ for argument in ("style", "moving_average"):
 # becomes a `Choice` question over its `Literal`'s values, a set becomes one `Noul` question
 # per member, and a flag becomes one `Noul` question. An argument with a `stated` question
 # asks it as a second `Noul` question, whose id ends in `?`.
+# This is the [speculative fan-out](/patterns/fan-out) pattern.
 
 # %%
 ROUTE = "__tool__"

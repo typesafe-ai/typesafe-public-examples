@@ -100,7 +100,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261202-e1f070/"
     "cookbooks/classification_using_confidence"
 )
 
@@ -266,6 +266,7 @@ def ask(text: str, group: Choice, model: str) -> dict:
 #
 # At 0.9 confidence or above, the answer is reported as an industry group; below that, the
 # same answer is reported as the division that group sits in.
+# This is the [routing by confidence](/patterns/confidence-routing) pattern.
 #
 # Every filing still comes back with a usable label. One the model could not classify
 # confidently comes back one level up instead of being dropped or sent on. If a division is

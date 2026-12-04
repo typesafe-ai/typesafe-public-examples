@@ -114,13 +114,13 @@ client = TypeSafeClient(
 # on disk, and reads the frames from the zip into memory.
 #
 # [usfws-clip]: https://www.flickr.com/photos/usfwsmidwest/31524812531
-# [data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261130-b221dd/cookbooks/feeder_watch/DATA_LICENSE.md
-# [frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261130-b221dd/cookbooks/feeder_watch/usfws_frames.zip
-# [labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261130-b221dd/cookbooks/feeder_watch/usfws_labels.json
+# [data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261202-e1f070/cookbooks/feeder_watch/DATA_LICENSE.md
+# [frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261202-e1f070/cookbooks/feeder_watch/usfws_frames.zip
+# [labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261202-e1f070/cookbooks/feeder_watch/usfws_labels.json
 
 # %%
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261130-b221dd/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261202-e1f070/"
     "cookbooks/feeder_watch"
 )
 LABELS = Path("usfws_labels.json")
@@ -161,6 +161,7 @@ print("u010.jpg is labeled", labels["u010.jpg"])
 # - The `bird_present` question is a `Noul`. Below 0.5, the frame counts as empty and the
 #   code ignores the other answers. A Box question always returns a box, even when there is
 #   nothing to find, so this answer is what tells the code whether to use the box.
+#   This is the [companion Noul](/patterns/companion-noul) pattern.
 # - The `how_many` question is a `Choice` over `none`, `one`, and `several`. The code asks
 #   for a second box only when the answer is `several`.
 # - The `bird` question is a `Box` around the most prominent bird. Frames with one bird use

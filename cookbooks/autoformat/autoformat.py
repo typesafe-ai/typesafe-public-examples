@@ -79,7 +79,7 @@ client = TypeSafeClient(
 
 # %%
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261202-e1f070/"
     "cookbooks/autoformat"
 )
 
@@ -274,10 +274,10 @@ CALLOUT_CRITERIA = {
 # If the type comes back `heading`, the renderer needs a heading level; if `list_item`,
 # whether order matters; if `callout`, which kind. The types are not known yet, and waiting
 # for them would mean a third round trip, so the companion questions are asked up front in
-# the same request. Most of these answers are never read: the step probability of a
-# paragraph goes unused. An extra question adds little, since the state is most of the
-# tokens and is sent once either way, while an extra round trip adds a full request of
-# latency.
+# the same request. This is the [speculative fan-out](/patterns/fan-out) pattern. Most of
+# these answers are never read: the step probability of a paragraph goes unused. An extra
+# question adds little, since the state is most of the tokens and is sent once either way,
+# while an extra round trip adds a full request of latency.
 
 # %%
 HEADING_MAX_CHARS = 90  # longer blocks can't render as headings, so don't ask
