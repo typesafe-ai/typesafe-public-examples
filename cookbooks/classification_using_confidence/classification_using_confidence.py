@@ -100,7 +100,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261202-86dfa0/"
     "cookbooks/classification_using_confidence"
 )
 
@@ -227,10 +227,7 @@ print(f"  filer's code: {example['sic']} {INDUSTRIES[example['sic']]}")
 # and 75 is well inside that.
 #
 # The answer comes back with `choice`, the winning group; `probabilities`, the weight on each
-# of the 75; and `confidence`, which says how concentrated that spread was. The recipe reads
-# `confidence` rather than the winner's own probability. A winner at 0.45 with a runner-up at
-# 0.44, and a winner at 0.45 with the rest of the weight scattered thinly, are different
-# situations, and `confidence` is what separates them.
+# of the 75; and `confidence`, which says how concentrated that spread was.
 
 # %%
 QUESTION = (
