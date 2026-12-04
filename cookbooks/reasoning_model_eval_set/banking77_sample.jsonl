@@ -1,0 +1,216 @@
+{"id": "test-0005", "text": "When will I get my card?", "intent": "card_arrival"}
+{"id": "test-0007", "text": "i have not received my card", "intent": "card_arrival"}
+{"id": "test-0020", "text": "I did not get my card yet, is it lost?", "intent": "card_arrival"}
+{"id": "test-0035", "text": "I ordered a card and I still haven't received it. It's been two weeks. What can I do?", "intent": "card_arrival"}
+{"id": "test-0082", "text": "How did you come up with your exchange rates?", "intent": "exchange_rate"}
+{"id": "test-0089", "text": "what are exchange rates based on", "intent": "exchange_rate"}
+{"id": "test-0105", "text": "How much will I get with the exchange rate?", "intent": "exchange_rate"}
+{"id": "test-0107", "text": "What is the exchange rate like?", "intent": "exchange_rate"}
+{"id": "test-0214", "text": "I am still waiting for a cash withdrawal to show", "intent": "pending_cash_withdrawal"}
+{"id": "test-0224", "text": "I'm not quite understanding why my cash withdrawal is showing as pending.", "intent": "pending_cash_withdrawal"}
+{"id": "test-0232", "text": "I tried to take money from my card, but it didn't work. Later I saw that the transaction is still in progress. What's goign on?", "intent": "pending_cash_withdrawal"}
+{"id": "test-0236", "text": "My account was charged for a withdraw I tried to make that was decline.", "intent": "pending_cash_withdrawal"}
+{"id": "test-0240", "text": "If I request that my funds be held, what currencies do you use?", "intent": "fiat_currency_support"}
+{"id": "test-0251", "text": "Is it permissible to hold money in multiple currencies?", "intent": "fiat_currency_support"}
+{"id": "test-0255", "text": "How do I change currencies to euros?", "intent": "fiat_currency_support"}
+{"id": "test-0262", "text": "Do you accept exchanges to EUR?", "intent": "fiat_currency_support"}
+{"id": "test-0293", "text": "What is the difference between standard and express delivery?", "intent": "card_delivery_estimate"}
+{"id": "test-0296", "text": "I need it delivered on a certain date.", "intent": "card_delivery_estimate"}
+{"id": "test-0310", "text": "I need my card to come as soon as possible.", "intent": "card_delivery_estimate"}
+{"id": "test-0314", "text": "I need it delivered by Saturday.", "intent": "card_delivery_estimate"}
+{"id": "test-0320", "text": "When traveling, can I auto top-up my card at certain times?", "intent": "automatic_top_up"}
+{"id": "test-0337", "text": "Why are there limits on auto top-up?", "intent": "automatic_top_up"}
+{"id": "test-0352", "text": "Will it automatically top-up if there isn't much money left?", "intent": "automatic_top_up"}
+{"id": "test-0355", "text": "What is the auto top up function and where can I find that at?", "intent": "automatic_top_up"}
+{"id": "test-0364", "text": "My card broke.", "intent": "card_not_working"}
+{"id": "test-0365", "text": "My card won't work.", "intent": "card_not_working"}
+{"id": "test-0372", "text": "Help me.  My card doesn't work.", "intent": "card_not_working"}
+{"id": "test-0374", "text": "I think my card is broken", "intent": "card_not_working"}
+{"id": "test-0412", "text": "If I wanted to make a change from GBP to AUD what is the process?", "intent": "exchange_via_app"}
+{"id": "test-0424", "text": "How do I go through the process of currency exchange?", "intent": "exchange_via_app"}
+{"id": "test-0430", "text": "Can this app help me exchange currencies?", "intent": "exchange_via_app"}
+{"id": "test-0434", "text": "Can I change my currency from USD to EUR?", "intent": "exchange_via_app"}
+{"id": "test-0440", "text": "My entire gym bag, including my wallet, was stolen out of my locker today. Everything in my wallet is gone - how do I block the card to make it can't be used?", "intent": "lost_or_stolen_card"}
+{"id": "test-0441", "text": "I can't find my card and think it may have been stolen.", "intent": "lost_or_stolen_card"}
+{"id": "test-0449", "text": "Help.  I have a stolen card!", "intent": "lost_or_stolen_card"}
+{"id": "test-0470", "text": "How do I report my card lost or stolen?", "intent": "lost_or_stolen_card"}
+{"id": "test-0538", "text": "Can I unblock my card using the app?", "intent": "pin_blocked"}
+{"id": "test-0546", "text": "I entered the wrong pin too many times and now I am blocked.  Help me unblock!", "intent": "pin_blocked"}
+{"id": "test-0554", "text": "How do I unblock my PIN?", "intent": "pin_blocked"}
+{"id": "test-0559", "text": "\nWhere can I get my PIN unblocked?", "intent": "pin_blocked"}
+{"id": "test-0563", "text": "I don't know what's wrong, my contactless stopped working. Tried it in a few different places today and it didn't work in any of them.", "intent": "contactless_not_working"}
+{"id": "test-0582", "text": "When I tried to pay for my bus ride, the contactless payment wouldn't work. How can I prevent this in the future?", "intent": "contactless_not_working"}
+{"id": "test-0585", "text": "How do I make contactless work", "intent": "contactless_not_working"}
+{"id": "test-0593", "text": "Help me with my contactless which isn't working.", "intent": "contactless_not_working"}
+{"id": "test-0666", "text": "OMG!  I'm trying to load my card and it wont top up!  I desperately need the money either on my card or in my bank, where is it?", "intent": "pending_top_up"}
+{"id": "test-0671", "text": "It doesn't look like the top-up completed.", "intent": "pending_top_up"}
+{"id": "test-0672", "text": "Why does my top up say still pending when I used my card to do it.", "intent": "pending_top_up"}
+{"id": "test-0678", "text": "The top-up has a definite problem! I regularly use your service and haven't had a problem before, but now the top-up just shows pending. Please tell my why it continues to show pending.", "intent": "pending_top_up"}
+{"id": "test-0691", "text": "I accidentally made a transaction to the wrong account.", "intent": "cancel_transfer"}
+{"id": "test-0701", "text": "I made a mistake when I did a transfer so now what can I do to fix that?", "intent": "cancel_transfer"}
+{"id": "test-0704", "text": "I made a mistake with a transaction!", "intent": "cancel_transfer"}
+{"id": "test-0712", "text": "I made a mistake and need to cancel a transaction", "intent": "cancel_transfer"}
+{"id": "test-0738", "text": "Is there a limit to top-ups?", "intent": "top_up_limits"}
+{"id": "test-0744", "text": "Are there limits to top-ups?", "intent": "top_up_limits"}
+{"id": "test-0749", "text": "How much can I top-up to my card at a time?", "intent": "top_up_limits"}
+{"id": "test-0751", "text": "what is the most i can top up?", "intent": "top_up_limits"}
+{"id": "test-0768", "text": "The amount of cash I received was different than what I requested.", "intent": "wrong_amount_of_cash_received"}
+{"id": "test-0770", "text": "The wrong amount of cash came out of the ATM today when I went to withdraw. When I looked at the app, it was showing it was much more.", "intent": "wrong_amount_of_cash_received"}
+{"id": "test-0777", "text": "I have withdrawn cash from ATM but i received the wrong amount. I want cash back as in app its showing actual amount which i got. Please help me in this.", "intent": "wrong_amount_of_cash_received"}
+{"id": "test-0781", "text": "I asked for $100 cash but only got $20?", "intent": "wrong_amount_of_cash_received"}
+{"id": "test-0812", "text": "im not sure what this charge is for", "intent": "card_payment_fee_charged"}
+{"id": "test-0828", "text": "For the first time I got a fee on my account. How do I know when you charge these fees?", "intent": "card_payment_fee_charged"}
+{"id": "test-0835", "text": "There is a fee on my account. Why?", "intent": "card_payment_fee_charged"}
+{"id": "test-0838", "text": "Why was a charged a fee for using the card?", "intent": "card_payment_fee_charged"}
+{"id": "test-0856", "text": "I transferred the rent payment for my new place a couple days ago but the landlord says it's not there yet, despite showing up as done on my side. I checked the account number I sent it to and it's definitely correct. Can you please verify if the transaction really went through or not?", "intent": "transfer_not_received_by_recipient"}
+{"id": "test-0864", "text": "Where is the transaction I made to a friend?", "intent": "transfer_not_received_by_recipient"}
+{"id": "test-0865", "text": "My friend still hasn't gotten a transaction I made.", "intent": "transfer_not_received_by_recipient"}
+{"id": "test-0874", "text": "How long does it take for transfers to finish?  I sent funds to my pal, and she says that she has not gotten anything.", "intent": "transfer_not_received_by_recipient"}
+{"id": "test-0920", "text": "Where can I obtain my virtual card?", "intent": "getting_virtual_card"}
+{"id": "test-0923", "text": "Is there an option to have a virtual card?", "intent": "getting_virtual_card"}
+{"id": "test-0946", "text": "Where do I find the virtual card?", "intent": "getting_virtual_card"}
+{"id": "test-0956", "text": "I need to reorder my virtual card!", "intent": "getting_virtual_card"}
+{"id": "test-1012", "text": "I got topped up but the application reverted it.", "intent": "top_up_reverted"}
+{"id": "test-1025", "text": "I tryed to make a top-up with cryptocurrency but the payment was referted.", "intent": "top_up_reverted"}
+{"id": "test-1027", "text": "The app reverted my action when I topped up.", "intent": "top_up_reverted"}
+{"id": "test-1034", "text": "The app reverted what I topped up.", "intent": "top_up_reverted"}
+{"id": "test-1084", "text": "An unauthorized payment is in my app", "intent": "card_payment_not_recognised"}
+{"id": "test-1086", "text": "What should I do if I see a payment I didn't make?", "intent": "card_payment_not_recognised"}
+{"id": "test-1093", "text": "Why would there be a payment on my account I don't recognize?", "intent": "card_payment_not_recognised"}
+{"id": "test-1114", "text": "Some of my card payments look different than where I purchased products from. Why is that?", "intent": "card_payment_not_recognised"}
+{"id": "test-1122", "text": "How do I update my details?", "intent": "edit_personal_details"}
+{"id": "test-1123", "text": "My address needs to be revised.", "intent": "edit_personal_details"}
+{"id": "test-1142", "text": "Where can I go to update my personal profile?", "intent": "edit_personal_details"}
+{"id": "test-1151", "text": "Can I change my information?", "intent": "edit_personal_details"}
+{"id": "test-1161", "text": "I'd rather not verify my identity.", "intent": "why_verify_identity"}
+{"id": "test-1167", "text": "Can I use my account without verifying my identity?", "intent": "why_verify_identity"}
+{"id": "test-1193", "text": "Do I need to verify my identity?", "intent": "why_verify_identity"}
+{"id": "test-1197", "text": "Do I have to verify my identity?", "intent": "why_verify_identity"}
+{"id": "test-1206", "text": "The app doesn't know it's me.", "intent": "unable_to_verify_identity"}
+{"id": "test-1208", "text": "app does not recognize me", "intent": "unable_to_verify_identity"}
+{"id": "test-1209", "text": "Help my verify my id.", "intent": "unable_to_verify_identity"}
+{"id": "test-1223", "text": "The app doesn't believe that I am me", "intent": "unable_to_verify_identity"}
+{"id": "test-1246", "text": "How do I find my card PIN?", "intent": "get_physical_card"}
+{"id": "test-1249", "text": "where in the app can i find out about my new pin", "intent": "get_physical_card"}
+{"id": "test-1259", "text": "what is the process for setting up a pin", "intent": "get_physical_card"}
+{"id": "test-1273", "text": "Is PIN delivered separately?", "intent": "get_physical_card"}
+{"id": "test-1325", "text": "Can friends add to my account", "intent": "topping_up_by_card"}
+{"id": "test-1336", "text": "Can I give my friends access to my account so they can top it up for me?", "intent": "topping_up_by_card"}
+{"id": "test-1338", "text": "i know i entered the right info, but my top up isn't in my balance", "intent": "topping_up_by_card"}
+{"id": "test-1353", "text": "My friends want to top up my account", "intent": "topping_up_by_card"}
+{"id": "test-1407", "text": "Can you freeze my card because someone used it while I was out of town. I did not make these purchases.", "intent": "compromised_card"}
+{"id": "test-1417", "text": "My card is being used online to make a bunch of purchases! Someone else is using it fraudulently. Can you help me freeze it?", "intent": "compromised_card"}
+{"id": "test-1428", "text": "I think someone got my card details and used it because there are transactions i don't recognize. What do I do now?", "intent": "compromised_card"}
+{"id": "test-1435", "text": "What do I do if I think someone managed to get my card information?", "intent": "compromised_card"}
+{"id": "test-1449", "text": "Which ATMs accept this placard ?", "intent": "atm_support"}
+{"id": "test-1455", "text": "How many miles away is the ATM?", "intent": "atm_support"}
+{"id": "test-1475", "text": "Are there certain ATMs that I can use this card at?", "intent": "atm_support"}
+{"id": "test-1479", "text": "locations to withdraw money", "intent": "atm_support"}
+{"id": "test-1525", "text": "My password isn't being accepted and I need to reset it.", "intent": "passcode_forgotten"}
+{"id": "test-1533", "text": "I no longer have my passcode.", "intent": "passcode_forgotten"}
+{"id": "test-1535", "text": "Can I resent my passcode?", "intent": "passcode_forgotten"}
+{"id": "test-1536", "text": "I need to reset my passcode. How do I do it?", "intent": "passcode_forgotten"}
+{"id": "test-1574", "text": "The ATM is declining my card. I tried at two different ATMs. Can you tell me if there's anything wrong with my account?", "intent": "declined_cash_withdrawal"}
+{"id": "test-1585", "text": "Why was my cash withdrawal declined?", "intent": "declined_cash_withdrawal"}
+{"id": "test-1590", "text": "i tried to withdraw money from an atm and i was declined on front of my friends. Why did this happen?", "intent": "declined_cash_withdrawal"}
+{"id": "test-1596", "text": "My cash withdrawl was declined why?", "intent": "declined_cash_withdrawal"}
+{"id": "test-1601", "text": "Why is my payment pending?", "intent": "pending_card_payment"}
+{"id": "test-1603", "text": "How do i finalize a card payment", "intent": "pending_card_payment"}
+{"id": "test-1609", "text": "When will my card payment be done pending?", "intent": "pending_card_payment"}
+{"id": "test-1610", "text": "I made this payment days ago so why hasn't it gone through yet?", "intent": "pending_card_payment"}
+{"id": "test-1645", "text": "I can't find my phone.", "intent": "lost_or_stolen_phone"}
+{"id": "test-1647", "text": "I'm not sure where my phone is, I think someone stole it or it's lost.", "intent": "lost_or_stolen_phone"}
+{"id": "test-1655", "text": "my phone is gone", "intent": "lost_or_stolen_phone"}
+{"id": "test-1669", "text": "If I lost my phone, can someone use my account?", "intent": "lost_or_stolen_phone"}
+{"id": "test-1692", "text": "I want a refund because my package has been taking too long to arrive. How do I go about doing that?", "intent": "request_refund"}
+{"id": "test-1697", "text": "I need a refund?", "intent": "request_refund"}
+{"id": "test-1698", "text": "I am unhappy with my purchase, how do I cancel the order?", "intent": "request_refund"}
+{"id": "test-1709", "text": "I want this amount reversed out of my account.", "intent": "request_refund"}
+{"id": "test-1720", "text": "I tried to make a transfer and it was declined. Why?", "intent": "declined_transfer"}
+{"id": "test-1722", "text": "I am getting continuous failure for all my transfers. I have cross checked each recipient detail again and again and everything is correct.", "intent": "declined_transfer"}
+{"id": "test-1728", "text": "My transfers are being declined. IT has always worked for me but now it's declining my card. I've tried several times.", "intent": "declined_transfer"}
+{"id": "test-1744", "text": "My transfer got declined.", "intent": "declined_transfer"}
+{"id": "test-1772", "text": "Still waiting on a refund.", "intent": "Refund_not_showing_up"}
+{"id": "test-1775", "text": "I bought something and returned it and the money from the return isn't in my account.", "intent": "Refund_not_showing_up"}
+{"id": "test-1776", "text": "Do you have any idea on when I will receive my refund? I got my statement and it was not there.", "intent": "Refund_not_showing_up"}
+{"id": "test-1780", "text": "I requested a refund from a merchant days ago but I do not see it in my account.", "intent": "Refund_not_showing_up"}
+{"id": "test-1815", "text": "I'm really stuck. I don't know why but my card payment has not gone through.", "intent": "declined_card_payment"}
+{"id": "test-1833", "text": "I finally got my new card and was very excited to use it today. However, my payment kept declining. What is happening?", "intent": "declined_card_payment"}
+{"id": "test-1837", "text": "I tried using my card and it kept getting declined, Why?", "intent": "declined_card_payment"}
+{"id": "test-1838", "text": "How do you fix  my card payment?", "intent": "declined_card_payment"}
+{"id": "test-1846", "text": "I have a transfer that's pending and wanted to know how long it is going to take to process?", "intent": "pending_transfer"}
+{"id": "test-1857", "text": "How long do transfer pend for?", "intent": "pending_transfer"}
+{"id": "test-1870", "text": "Why does my transfer say \"pending\"?", "intent": "pending_transfer"}
+{"id": "test-1878", "text": "I am confused as to why my transfer could still be pending.", "intent": "pending_transfer"}
+{"id": "test-1880", "text": "Can you remove my account please?", "intent": "terminate_account"}
+{"id": "test-1881", "text": "i want to close an account but im not sure about setting up a new one in the future, what do you recommend", "intent": "terminate_account"}
+{"id": "test-1882", "text": "My account needs to be deleted.", "intent": "terminate_account"}
+{"id": "test-1889", "text": "I would like to delete my account.", "intent": "terminate_account"}
+{"id": "test-1972", "text": "It appears that I am being double charged for some items that I have purchased this past week.  Please review and correct.", "intent": "transaction_charged_twice"}
+{"id": "test-1977", "text": "I see what looks like duplicate charges on account.", "intent": "transaction_charged_twice"}
+{"id": "test-1980", "text": "Hello. I checked my transactions and saw I was double charged on my card for a restaurant visit. I would like to get my money back.", "intent": "transaction_charged_twice"}
+{"id": "test-1983", "text": "Please check payments on my card. There is a duplicate and I only bought it once.", "intent": "transaction_charged_twice"}
+{"id": "test-2045", "text": "How long until my transfer goes through?", "intent": "transfer_timing"}
+{"id": "test-2057", "text": "How long does it take for funds to come through the US to my account?", "intent": "transfer_timing"}
+{"id": "test-2059", "text": "How many days does a transfer from the US take?", "intent": "transfer_timing"}
+{"id": "test-2075", "text": "How long will it take for the transfer to reach my account?", "intent": "transfer_timing"}
+{"id": "test-2081", "text": "My card payment was reverted.  Why?", "intent": "reverted_card_payment?"}
+{"id": "test-2084", "text": "Why was my payment cancelled?", "intent": "reverted_card_payment?"}
+{"id": "test-2111", "text": "Why was my card payment reverted?", "intent": "reverted_card_payment?"}
+{"id": "test-2117", "text": "Someone stopped my payment", "intent": "reverted_card_payment?"}
+{"id": "test-2161", "text": "I've transferred money before without issue but now I am encountering an error stating that it isn't possible. Why is that?", "intent": "beneficiary_not_allowed"}
+{"id": "test-2171", "text": "I am having problems transferring to a beneficiary.", "intent": "beneficiary_not_allowed"}
+{"id": "test-2172", "text": "What's the deal with no cryptocurrency on your app?", "intent": "beneficiary_not_allowed"}
+{"id": "test-2191", "text": "My beneficiary is not allowed, please may I have answer as to why this is?", "intent": "beneficiary_not_allowed"}
+{"id": "test-2225", "text": "There was an extra charge when I made a transfer.", "intent": "transfer_fee_charged"}
+{"id": "test-2230", "text": "Is there supposed to be a fee for the transfer I made?", "intent": "transfer_fee_charged"}
+{"id": "test-2232", "text": "Why was I charged a fee for a transfer?", "intent": "transfer_fee_charged"}
+{"id": "test-2233", "text": "What extra charges are there?", "intent": "transfer_fee_charged"}
+{"id": "test-2287", "text": "Can you help me figure out what's happening? I'm trying to transfer money to a friend but it keeps getting returned. I'm not sure what i'm doing wrong.", "intent": "failed_transfer"}
+{"id": "test-2296", "text": "My transfer will not go through.", "intent": "failed_transfer"}
+{"id": "test-2307", "text": "My attempted transfer failed.", "intent": "failed_transfer"}
+{"id": "test-2312", "text": "I've now been trying to do a really standard transfer 5 times already. What's going on, is your system broken or something?!", "intent": "failed_transfer"}
+{"id": "test-2401", "text": "How many cards can I have for one account?", "intent": "getting_spare_card"}
+{"id": "test-2405", "text": "I need some spare physical cards.", "intent": "getting_spare_card"}
+{"id": "test-2422", "text": "Where can I get a second card?", "intent": "getting_spare_card"}
+{"id": "test-2431", "text": "How can I get a second card for my daughter?", "intent": "getting_spare_card"}
+{"id": "test-2486", "text": "Send me a physical card", "intent": "order_physical_card"}
+{"id": "test-2488", "text": "Can I request a physical card?", "intent": "order_physical_card"}
+{"id": "test-2504", "text": "How do I get a physical card?", "intent": "order_physical_card"}
+{"id": "test-2510", "text": "Where can I receive my card?", "intent": "order_physical_card"}
+{"id": "test-2523", "text": "My non-physical card will not work", "intent": "virtual_card_not_working"}
+{"id": "test-2555", "text": "Tell me why my virtual disposable card won't work.", "intent": "virtual_card_not_working"}
+{"id": "test-2557", "text": "I was trying to use my virtual card at a merchant and it was rejected. How can I fix this?", "intent": "virtual_card_not_working"}
+{"id": "test-2558", "text": "How do I make my virtual card work?", "intent": "virtual_card_not_working"}
+{"id": "test-2603", "text": "I would like to order a disposable virtual card. How can I do this?", "intent": "get_disposable_virtual_card"}
+{"id": "test-2630", "text": "How do disposable cards work?", "intent": "get_disposable_virtual_card"}
+{"id": "test-2631", "text": "Is there a disposable virtual card I can order?", "intent": "get_disposable_virtual_card"}
+{"id": "test-2636", "text": "Can i get a throw away card", "intent": "get_disposable_virtual_card"}
+{"id": "test-2645", "text": "please tell me why my top-up failed.", "intent": "top_up_failed"}
+{"id": "test-2646", "text": "My top-up isn't working.", "intent": "top_up_failed"}
+{"id": "test-2650", "text": "How can I check to see if my top-up worked?", "intent": "top_up_failed"}
+{"id": "test-2667", "text": "I tried to top up. Why was it denied?", "intent": "top_up_failed"}
+{"id": "test-2725", "text": "Why is there a random withdrawal in my app?", "intent": "cash_withdrawal_not_recognised"}
+{"id": "test-2726", "text": "There is a suspicious cash withdraw on the account.", "intent": "cash_withdrawal_not_recognised"}
+{"id": "test-2749", "text": "What do I do if I notice a strange withdrawl in my statement?", "intent": "cash_withdrawal_not_recognised"}
+{"id": "test-2754", "text": "Someone has stolen my card. Even though I have my card with me, someone just made a 500£ cash withdrawal. Please help as soon as possible.", "intent": "cash_withdrawal_not_recognised"}
+{"id": "test-2766", "text": "How much more do I have to pay to exchange currencies?", "intent": "exchange_charge"}
+{"id": "test-2772", "text": "Do I have to pay for exchanging currencies?", "intent": "exchange_charge"}
+{"id": "test-2776", "text": "How much is a cross currency exchange, and can I check to see if I have any discounts available?", "intent": "exchange_charge"}
+{"id": "test-2779", "text": "If I want to exchange currency, will there be extras?", "intent": "exchange_charge"}
+{"id": "test-2805", "text": "Are there charges for topping up US cards?", "intent": "top_up_by_card_charge"}
+{"id": "test-2806", "text": "Are there fees for top ups?", "intent": "top_up_by_card_charge"}
+{"id": "test-2813", "text": "What are the top-up fees?", "intent": "top_up_by_card_charge"}
+{"id": "test-2832", "text": "What are the fees of using an international card to add money?", "intent": "top_up_by_card_charge"}
+{"id": "test-2847", "text": "I received my new card, how is it activated?", "intent": "activate_my_card"}
+{"id": "test-2852", "text": "WHAT CAN I DO AFTER THE CARD MISSING", "intent": "activate_my_card"}
+{"id": "test-2858", "text": "I tried activating my bill of fare and it didn't workplace", "intent": "activate_my_card"}
+{"id": "test-2870", "text": "I would like to get help from someone with activating my card.", "intent": "activate_my_card"}
+{"id": "test-2885", "text": "How come you charge for cash withdrawals? I withdrew cash after buying groceries today, and there seems to be a new fee", "intent": "cash_withdrawal_charge"}
+{"id": "test-2886", "text": "It looks like I was charged a withdrawal fee for going to my ATM. Why is that because I haven't been charged previously for doing so?", "intent": "cash_withdrawal_charge"}
+{"id": "test-2901", "text": "Why is there a charge on my account for taking out cash?", "intent": "cash_withdrawal_charge"}
+{"id": "test-2916", "text": "I had a wrong fee charged at this ATM.", "intent": "cash_withdrawal_charge"}
+{"id": "test-3003", "text": "How can I verify my indentity?", "intent": "verify_my_identity"}
+{"id": "test-3013", "text": "I need some help with identity verification.", "intent": "verify_my_identity"}
+{"id": "test-3037", "text": "What all am I required to show for the identity check?", "intent": "verify_my_identity"}
+{"id": "test-3039", "text": "What do I need to do to verify my identity?", "intent": "verify_my_identity"}
