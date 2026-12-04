@@ -96,7 +96,7 @@ ts = TypeSafeClient(
 # %%
 EXAMPLE = Path("example.json")
 EXAMPLE_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261202-314653/"
     "cookbooks/sde_cascade/example.json"
 )
 if not EXAMPLE.exists():
@@ -142,7 +142,7 @@ def prompt_for(task: str) -> str:
 # calling the APIs again.
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261202-314653/"
     "cookbooks/sde_cascade"
 )
 
@@ -208,7 +208,7 @@ print("\nschema-valid:", cheap_record is not None)
 #     re-thresholded on its own
 #   - a single "is this answer right?" returns one score that cannot say what went wrong
 #   - see
-#     [Decompose the questions](/concepts/how-to-build-with-system-one#decompose-the-questions)
+#     [Decomposition](/best-practices/decomposition)
 #   - ![this is the way](this_is_the_way.jpg)
 
 # %%
@@ -315,7 +315,7 @@ print("reasoning :", json.dumps(final_record))
 #     the task's valid times. Some tasks admit more than one valid time, which we added to
 #     NATURAL PLAN's answer key; the full key is in `calendar_answers.json`. Grading only
 #     scores answers and plays no part in the cascade
-# - [`calendar_sweep.py`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/sde_cascade/calendar_sweep.py)
+# - [`calendar_sweep.py`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261202-314653/cookbooks/sde_cascade/calendar_sweep.py)
 #   made these calls and wrote one row per task to `calendar_results.csv`. The code below
 #   draws the chart from that file and calls nothing
 # - Numbers below came from `jev-1.14.0` on 2026-11-05
@@ -323,7 +323,7 @@ print("reasoning :", json.dumps(final_record))
 # %%
 RESULTS = Path("calendar_results.csv")
 RESULTS_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261202-314653/"
     "cookbooks/sde_cascade/calendar_results.csv"
 )
 if not RESULTS.exists():
