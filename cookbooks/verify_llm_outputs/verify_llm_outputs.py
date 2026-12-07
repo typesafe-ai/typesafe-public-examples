@@ -119,7 +119,7 @@ client = TypeSafeClient(
 llm = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", "cache-only"))
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-1fd3b0/"
     "cookbooks/verify_llm_outputs"
 )
 
@@ -254,8 +254,7 @@ CHECK_QUESTIONS = {
 
 
 def as_dicts(questions: dict) -> dict:
-    dicts = {k: q.model_dump(mode="json", exclude_none=True) for k, q in questions.items()}
-    return json.loads(json.dumps(dicts, sort_keys=True))
+    return {k: q.model_dump(mode="json", exclude_none=True) for k, q in questions.items()}
 
 
 def check_state(question: str, paragraphs: str, answer: str) -> dict:

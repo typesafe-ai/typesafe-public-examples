@@ -114,13 +114,13 @@ client = TypeSafeClient(
 # on disk, and reads the frames from the zip into memory.
 #
 # [usfws-clip]: https://www.flickr.com/photos/usfwsmidwest/31524812531
-# [data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/feeder_watch/DATA_LICENSE.md
-# [frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/feeder_watch/usfws_frames.zip
-# [labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/feeder_watch/usfws_labels.json
+# [data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/DATA_LICENSE.md
+# [frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/usfws_frames.zip
+# [labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-1fd3b0/cookbooks/feeder_watch/usfws_labels.json
 
 # %%
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-1fd3b0/"
     "cookbooks/feeder_watch"
 )
 LABELS = Path("usfws_labels.json")
@@ -238,13 +238,7 @@ def ask_cached(frame: str, questions: dict, model: str) -> dict:
 
 
 def ask(name: str, questions: dict):
-    sorted_questions = json.loads(
-        json.dumps(
-            {key: q.model_dump(mode="json", exclude_none=True) for key, q in questions.items()},
-            sort_keys=True,
-        )
-    )
-    cached = ask_cached(name, sorted_questions, model=TYPESAFE_MODEL)
+    cached = ask_cached(name, questions, model=TYPESAFE_MODEL)
     # The cached answer stores no model; the response type needs one, so use the one it is keyed on.
     response = SystemOneResponse.model_validate({**cached["response"], "model": TYPESAFE_MODEL})
     return response, cached["seconds"]
