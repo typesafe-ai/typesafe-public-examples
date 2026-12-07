@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = ["typesafe-sdk>=0.7.0", "ipython",
-#                 "cooksafe>=0.3.0,<0.4.0"]
+#                 "cooksafe>=0.4.0,<0.5.0"]
 # ///
 
 # %% [markdown]
@@ -30,7 +30,7 @@
 # ## Setup
 #
 # ```bash
-# pip install ipython 'cooksafe>=0.3.0,<0.4.0'
+# pip install ipython 'cooksafe>=0.4.0,<0.5.0'
 # ```
 #
 # With uv, `uv run parallel_questions.py` installs the dependencies for you.
@@ -75,7 +75,7 @@ client = TypeSafeClient(
 
 # %%
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/parallel_questions"
 )
 
@@ -230,13 +230,12 @@ METRIC = {  # question type -> the one number we track per answer
 
 # %%
 @json_cache
-def ask(document_json: str, questions_json: str, run: int, model: str):
+def ask(document: dict, questions: dict, run: int, model: str):
     """One TypeSafe call -> ({key: tracked metric}, input_tokens, output_tokens, latency_s);
     ``run`` only forces a distinct live call per repeat."""
     started = perf_counter()
-    questions = json.loads(questions_json)
     response = client.system_one(
-        state={"article": json.loads(document_json)},
+        state={"article": document},
         questions=questions,
         model=model,
     )
@@ -260,7 +259,7 @@ def ask(document_json: str, questions_json: str, run: int, model: str):
 def ask_keys(keys: tuple[str, ...], run: int):
     """Ask the questions named by ``keys``, sending their full text."""
     questions = {key: QUESTIONS[key].model_dump(mode="json", exclude_none=True) for key in keys}
-    return ask(json.dumps(DOCUMENT), json.dumps(questions), run, model=TYPESAFE_MODEL)
+    return ask(DOCUMENT, questions, run, model=TYPESAFE_MODEL)
 
 
 def priced(result):

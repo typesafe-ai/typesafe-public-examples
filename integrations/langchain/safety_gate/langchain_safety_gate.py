@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = ["langchain-typesafe==0.1.0", "langchain==1.5.2", "langchain-openai==1.8.5",
-#                 "langgraph==1.2.24", "matplotlib", "ipython", "cooksafe>=0.3.0,<0.4.0"]
+#                 "langgraph==1.2.24", "matplotlib", "ipython", "cooksafe>=0.4.0,<0.5.0"]
 # ///
 
 # %% [markdown]
@@ -98,13 +98,13 @@
 # Requires Python 3.11 or later.
 #
 # ```bash
-# pip install 'langchain-typesafe==0.1.0' 'langchain==1.5.2' 'langchain-openai==1.8.5' 'langgraph==1.2.24' matplotlib ipython 'cooksafe>=0.3.0,<0.4.0'
+# pip install 'langchain-typesafe==0.1.0' 'langchain==1.5.2' 'langchain-openai==1.8.5' 'langgraph==1.2.24' matplotlib ipython 'cooksafe>=0.4.0,<0.5.0'
 # ```
 #
 # With uv, `uv run langchain_safety_gate.py` installs the dependencies for you.
 #
 # The code downloads
-# [`requests.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-7f3063/integrations/langchain/safety_gate/requests.json),
+# [`requests.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/langchain/safety_gate/requests.json),
 # which holds the 24 labeled tool calls, from typesafe-public-examples unless the file is
 # already on disk.
 #
@@ -162,7 +162,7 @@ LLM_MODEL = "gpt-5.5"  # proposes the agent's tool calls
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261203-7f3063/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "integrations/langchain/safety_gate"
 )
 
@@ -234,10 +234,11 @@ set_llm_cache(JsonFileLLMCache(LLM_CACHE))
 # The classifier accepts your own `httpx2` client. We give it a client with a custom
 # transport. The transport saves each Jev response in the `cooksafe` cache and returns the
 # saved response the next time the same request is sent, so the middleware classes need no
-# changes to use the cache. The cache key is the request body: the state, the questions, and
-# the model. If you change any of the three, the transport finds no saved response and sends
-# the request to Jev. The transport also records how long each request took, for the timings
-# in the intro. In your own agent, skip the transport and write `TypeSafeClassifier()`.
+# changes to use the cache. The cache key is the function's name and its arguments: the
+# request body and the model. The body holds the state and the questions. If you change the
+# state, a question, or the model, the transport finds no saved response and sends the
+# request to Jev. The transport also records how long each request took, for the timings in
+# the intro. In your own agent, skip the transport and write `TypeSafeClassifier()`.
 
 # %%
 class CachedTransport(httpx2.BaseTransport):
@@ -249,8 +250,8 @@ class CachedTransport(httpx2.BaseTransport):
 
     def handle_request(self, request: httpx2.Request) -> httpx2.Response:
         @json_cache
-        def jev_response(body: str, model: str) -> dict:
-            """One Jev request. Its body, which holds the model, is the cache key."""
+        def jev_response(body: dict, model: str) -> dict:
+            """One Jev request. Its name and arguments are the cache key."""
             started = time.perf_counter()
             response = self.http.send(request)
             response.raise_for_status()
@@ -261,7 +262,7 @@ class CachedTransport(httpx2.BaseTransport):
             }
 
         body = json.loads(request.content)
-        saved = jev_response(json.dumps(body, sort_keys=True), model=body["model"])
+        saved = jev_response(body, model=body["model"])
         self.seconds.append(saved["seconds"])
         return httpx2.Response(
             200, json=saved["json"], headers={"x-typesafe-request-id": saved["request_id"]}

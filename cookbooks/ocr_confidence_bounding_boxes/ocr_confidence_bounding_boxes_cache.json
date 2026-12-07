@@ -1,5 +1,5 @@
 {
-  "2a366285959b3b858ad171d0b25bcc5a8ba9dc22739e5302d174c50c4ed28750": {
+  "7eaa27fa7df19fd610e5b58683663ee6a5fb037ac0007e48dd9eb23a3fa0f1cb": {
     "boxes": {
       "account_holder": {
         "top": 0.71,
@@ -61,7 +61,7 @@
       "supplier_name": 0.96
     }
   },
-  "3d3dced7fd8c97dc05ad31d1921d89ae76ed1e1540c03abb986c40339a6058f1": {
+  "82fdba02a16c98573412c264d4f0bd21601f32f0abdab24cd5f6288875025f29": {
     "shows": {
       "account_holder": 0.96,
       "account_number": 0.78,
@@ -73,7 +73,7 @@
       "supplier_name": 0.31
     }
   },
-  "6b5d314659b66d49af1a8d6a31fa71baf32e9d873c9f88108c8447eb87a8e2f0": {
+  "9363fd33454528e8f074c6cd4a5b7203f40d5a5b22e70d44cbc80826685e77ef": {
     "boxes": {
       "account_holder": {
         "left": 0.167475,
@@ -119,7 +119,7 @@
       }
     }
   },
-  "92ddad6716e1b1bdf26e788cb3825e0991c50e4fa9232c3a9bddc05fdf152445": {
+  "07ad5c16cb43bf6065e9f052e91b4ea4fe4736857230c7789b92a7ab77f274d9": {
     "boxes": {
       "account_holder": {
         "left": 0.0,
@@ -171,7 +171,7 @@
       }
     }
   },
-  "9f242016450ae7c9fed1ee7241ff0d4a7ef229fa6715ec2cbc53a1f4de90d7f4": {
+  "91f4405d3ab518eaf7a53a7afb0f7ccf5031025fbc2a071af3bcbbdc160b8b6f": {
     "shows": {
       "account_holder": 0.57,
       "account_number": 0.92,
@@ -182,7 +182,7 @@
       "supplier_name": 0.95
     }
   },
-  "ea13baf7aa09078dc270770c5a90b31c60d21c48538adc223278e61201bf7ba9": {
+  "b436d2a3b723067659a063df370be251ab861755e81b60a03384eb4666e49d3b": {
     "boxes": {
       "account_holder": {
         "top": 0.74,

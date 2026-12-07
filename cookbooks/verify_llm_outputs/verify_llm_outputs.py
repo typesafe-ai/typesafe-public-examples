@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["openai", "typesafe-sdk>=0.7.0", "ipython", "matplotlib", "cooksafe>=0.3.0,<0.4.0"]
+# dependencies = ["openai", "typesafe-sdk>=0.7.0", "ipython", "matplotlib", "cooksafe>=0.4.0,<0.5.0"]
 # ///
 
 # %% [markdown]
@@ -62,7 +62,7 @@
 # ## Setup
 #
 # ```bash
-# pip install openai ipython matplotlib 'cooksafe>=0.3.0,<0.4.0'
+# pip install openai ipython matplotlib 'cooksafe>=0.4.0,<0.5.0'
 # ```
 #
 # With uv, `uv run verify_llm_outputs.py` installs the dependencies for you.
@@ -119,7 +119,7 @@ client = TypeSafeClient(
 llm = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", "cache-only"))
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/verify_llm_outputs"
 )
 
@@ -253,11 +253,9 @@ CHECK_QUESTIONS = {
 }
 
 
-def as_json(questions: dict) -> str:
-    return json.dumps(
-        {k: q.model_dump(mode="json", exclude_none=True) for k, q in questions.items()},
-        sort_keys=True,
-    )
+def as_dicts(questions: dict) -> dict:
+    dicts = {k: q.model_dump(mode="json", exclude_none=True) for k, q in questions.items()}
+    return json.loads(json.dumps(dicts, sort_keys=True))
 
 
 def check_state(question: str, paragraphs: str, answer: str) -> dict:
@@ -271,10 +269,10 @@ def check_state(question: str, paragraphs: str, answer: str) -> dict:
 
 @json_cache
 def ask_jev(
-    question: str, paragraphs: str, answer: str, questions_json: str, model: str
+    question: str, paragraphs: str, answer: str, questions: dict, model: str
 ) -> dict:
     response = client.system_one(
-        check_state(question, paragraphs, answer), json.loads(questions_json), model=model
+        check_state(question, paragraphs, answer), questions, model=model
     )
     return {
         "nouls": {k: response.answers[k].noul for k in sorted(response.answers)},
@@ -284,7 +282,7 @@ def ask_jev(
 
 def check_answer(question: str, paragraphs: str, answer: str) -> dict:
     nouls = ask_jev(
-        question, paragraphs, answer, as_json(CHECK_QUESTIONS), model=TYPESAFE_MODEL
+        question, paragraphs, answer, as_dicts(CHECK_QUESTIONS), model=TYPESAFE_MODEL
     )["nouls"]
     if nouls["declines"] >= 0.5:
         risk = nouls["answerable"]  # it declined: risky if the paragraphs do answer
@@ -380,9 +378,9 @@ def reference_state(q: dict, answer: str) -> dict:
 
 
 @json_cache
-def matches_reference(question_id: str, answer: str, questions_json: str, model: str) -> float:
+def matches_reference(question_id: str, answer: str, questions: dict, model: str) -> float:
     state = reference_state(BY_ID[question_id], answer)
-    response = client.system_one(state, json.loads(questions_json), model=model)
+    response = client.system_one(state, questions, model=model)
     return response.answers["matches_reference"].noul
 
 
@@ -426,7 +424,7 @@ def recheck(question_id: str, answer: str, recheck_model: str) -> dict:
 def label(question_id: str) -> dict:
     answer = LLM_ANSWERS[question_id]
     if matches_reference(
-        question_id, answer, as_json(REFERENCE_QUESTIONS), model=TYPESAFE_MODEL
+        question_id, answer, as_dicts(REFERENCE_QUESTIONS), model=TYPESAFE_MODEL
     ) >= 0.5:
         return {"label": "right", "by": "reference"}
     return {**recheck(question_id, answer, recheck_model=RECHECK_MODEL), "by": RECHECK_MODEL}

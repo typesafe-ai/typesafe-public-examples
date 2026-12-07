@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["bm25s", "datasets", "matplotlib",
 #                 "typesafe-sdk>=0.7.0", "ipython",
-#                 "cooksafe>=0.3.0,<0.4.0"]
+#                 "cooksafe>=0.4.0,<0.5.0"]
 # ///
 
 # %% [markdown]
@@ -156,7 +156,7 @@
 # - `matplotlib` draws the result charts.
 #
 # ```bash
-# pip install bm25s datasets matplotlib 'cooksafe>=0.3.0,<0.4.0'
+# pip install bm25s datasets matplotlib 'cooksafe>=0.4.0,<0.5.0'
 # ```
 #
 # With uv, `uv run rerank_typesafe.py` installs the dependencies for you.
@@ -166,7 +166,6 @@
 
 # %%
 import hashlib
-import json
 import os
 import random
 import urllib.request
@@ -205,7 +204,7 @@ client = TypeSafeClient(
 
 # %%
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/rerank_typesafe"
 )
 
@@ -419,10 +418,8 @@ is_cited_source = Noul(
 
 
 @json_cache
-def score_candidate(query: str, candidate: str, question_json: str, model: str) -> dict:
+def score_candidate(query: str, candidate: str, question: dict, model: str) -> dict:
     """One TypeSafe call about one (query, candidate) pair: a noul, plus token usage."""
-    # the SDK takes a question as its JSON dict, so the cached string decodes straight in
-    question = json.loads(question_json)
     response = client.system_one(
         state={"query_excerpt": query, "candidate_passage": candidate},
         questions={"is_cited_source": question},
@@ -438,11 +435,11 @@ def score_candidate(query: str, candidate: str, question_json: str, model: str) 
 # Each of the 40 queries has 30 candidates, so re-ranking every shortlist means 1,200 independent
 # calls, cheap enough to fire all at once with a thread pool instead of one after another.
 pair_list = [(q, c) for q in queries for c in candidates[q]]
-question_json = is_cited_source.model_dump_json(exclude_none=True)
+question = is_cited_source.model_dump(mode="json", exclude_none=True)
 with ThreadPoolExecutor(max_workers=12) as pool:
     results = pool.map(
         lambda p: score_candidate(
-            queries[p[0]], corpus[p[1]], question_json, model=TYPESAFE_MODEL
+            queries[p[0]], corpus[p[1]], question, model=TYPESAFE_MODEL
         ),
         pair_list,
     )

@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["typesafe-sdk>=0.7.0", "ipython", "cooksafe>=0.3.0,<0.4.0"]
+# dependencies = ["typesafe-sdk>=0.7.0", "ipython", "cooksafe>=0.4.0,<0.5.0"]
 # ///
 
 # %% [markdown]
@@ -58,7 +58,7 @@
 # ## Setup
 #
 # ```bash
-# pip install ipython 'cooksafe>=0.3.0,<0.4.0'
+# pip install ipython 'cooksafe>=0.4.0,<0.5.0'
 # ```
 #
 # With uv, `uv run llm_guardrails.py` installs the dependencies for you.
@@ -69,7 +69,6 @@
 # Numbers below came from `jev-1.14.0` on 2026-10-31.
 
 # %%
-import json
 import os
 import textwrap
 import urllib.request
@@ -102,7 +101,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/llm_guardrails"
 )
 
@@ -300,9 +299,8 @@ def route(nouls: dict[str, float], severity: float, policy: dict) -> str:
 
 
 @json_cache
-def assess(text: str, battery_json: str, model: str) -> dict:
+def assess(text: str, battery: dict, model: str) -> dict:
     """Send one message and its battery in a single call; return the raw assessment."""
-    battery = json.loads(battery_json)
     response = client.system_one(state=text, questions=battery, model=model)
     answers = response.answers
     return {
@@ -317,7 +315,7 @@ def screen(text: str, side: str) -> dict:
         qid: question.model_dump(mode="json", exclude_none=True)
         for qid, question in BATTERIES[side].items()
     }
-    return assess(text, json.dumps(battery), model=TYPESAFE_MODEL)
+    return assess(text, battery, model=TYPESAFE_MODEL)
 
 
 def guard(text: str, side: str, policy_name: str = DEFAULT_POLICY) -> str:

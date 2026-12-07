@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = ["typesafe-sdk>=0.7.5", "ipython", "matplotlib",
-#                 "cooksafe>=0.3.0,<0.4.0"]
+#                 "cooksafe>=0.4.0,<0.5.0"]
 # ///
 
 # %% [markdown]
@@ -64,7 +64,7 @@
 #
 # ```bash
 # pip install ipython matplotlib 'typesafe-sdk>=0.7.5,<0.8.0' \
-#     'cooksafe>=0.3.0,<0.4.0'
+#     'cooksafe>=0.4.0,<0.5.0'
 # ```
 #
 # With uv, `uv run reading_scanned_documents.py` installs the dependencies for you.
@@ -117,7 +117,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/reading_scanned_documents"
 )
 
@@ -159,12 +159,12 @@ PAGE_SHA = hashlib.sha256(PAGE.read_bytes()).hexdigest()[:16]  # cache key for t
 
 
 @json_cache
-def ask(page_sha: str, questions_json: str, model: str) -> dict:
+def ask(page_sha: str, questions: dict, model: str) -> dict:
     """One request: the scan as the state, plus a set of questions about it."""
     started = perf_counter()
     response = client.system_one(
         state={"page": Image(PAGE)},
-        questions=json.loads(questions_json),
+        questions=questions,
         model=model,
         extra_headers=IMAGES_ON,
     )
@@ -179,7 +179,8 @@ def ask(page_sha: str, questions_json: str, model: str) -> dict:
 def ask_page(questions: dict) -> dict:
     if not questions:  # nothing to ask, such as a page with no rows found
         return {"answers": {}}
-    return ask(PAGE_SHA, json.dumps(questions, sort_keys=True), model=TYPESAFE_MODEL)
+    sorted_questions = json.loads(json.dumps(questions, sort_keys=True))
+    return ask(PAGE_SHA, sorted_questions, model=TYPESAFE_MODEL)
 
 
 # %% [markdown]
@@ -411,10 +412,10 @@ def check_state(readable: list[dict]) -> dict:
 
 # %%
 @json_cache
-def check(state_json: str, questions_json: str, model: str) -> dict:
+def check(state: dict, questions: dict, model: str) -> dict:
     started = perf_counter()
     response = client.system_one(
-        state=json.loads(state_json), questions=json.loads(questions_json), model=model
+        state=state, questions=questions, model=model
     )
     return {
         "answers": {k: a.noul for k, a in response.answers.items()},
@@ -425,8 +426,8 @@ def check(state_json: str, questions_json: str, model: str) -> dict:
 
 
 readable = [r for r in rows if not unresolved(r)]
-checked = check(json.dumps(check_state(readable)),
-                json.dumps(check_questions(readable)),
+checked = check(check_state(readable),
+                check_questions(readable),
                 model=TYPESAFE_MODEL) if readable else {"answers": {}}
 for row in rows:
     row["in_date"] = checked["answers"].get(row["id"])

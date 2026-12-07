@@ -98,11 +98,11 @@ def ask(config: str, prompt: str) -> dict:
 
 
 @cache
-def jev_call(state_json: str) -> dict:
+def jev_call(state: dict) -> dict:
     """Jev's six rule checks on one answer."""
     client = TypeSafeClient(api_key=os.environ["TYPESAFE_API_KEY"], timeout=300)
     r = client.system_one(
-        state=json.loads(state_json),
+        state=state,
         questions={k: q.model_dump(mode="json", exclude_none=True) for k, q in CHECKS.items()},
         model=TS_MODEL,
     )
@@ -136,7 +136,7 @@ def one(tid: str, task: dict) -> dict:
             if record is None:  # the schema check fails, so the task escalates without Jev
                 row.update({f"p_{k}": 1.0 for k in RULES} | {"check_cost": 0.0})
             else:
-                checks = jev_call(json.dumps({"task": task["prompt_0shot"], "answer": record}))
+                checks = jev_call({"task": task["prompt_0shot"], "answer": record})
                 row.update({f"p_{k}": checks["p"][k] for k in RULES})
                 row["check_cost"] = checks["in"] * JEV_PRICE / 1e6
             row["flag"] = max(row[f"p_{k}"] for k in RULES)
