@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["typesafe-sdk>=0.7.0", "ipython", "cooksafe>=0.3.0,<0.4.0"]
+# dependencies = ["typesafe-sdk>=0.7.0", "ipython", "cooksafe>=0.4.0,<0.5.0"]
 # ///
 
 # %% [markdown]
@@ -68,7 +68,7 @@
 # ## Setup
 #
 # ```bash
-# pip install ipython 'cooksafe>=0.3.0,<0.4.0'
+# pip install ipython 'cooksafe>=0.4.0,<0.5.0'
 # ```
 #
 # With uv, `uv run basic_memory.py` installs the dependencies for you.
@@ -113,7 +113,7 @@ client = TypeSafeClient(
 
 # %%
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/basic_memory"
 )
 
@@ -249,17 +249,17 @@ ROUTE = {
 
 
 @json_cache
-def _system_one(state: str, questions: str, model: str) -> dict:
-    response = client.system_one(
-        state=json.loads(state), questions=json.loads(questions), model=model
-    )
+def _system_one(state: dict, questions: dict, model: str) -> dict:
+    response = client.system_one(state=state, questions=questions, model=model)
     return response.model_dump(mode="json", exclude={"model"})
 
 
 def ask(state: dict, questions: dict) -> SystemOneResponse:
     """client.system_one, with the model pinned and the call cached."""
-    as_json = {qid: q.model_dump(mode="json", exclude_none=True) for qid, q in questions.items()}
-    raw = _system_one(json.dumps(state), json.dumps(as_json), model=TYPESAFE_MODEL)
+    question_dicts = {
+        qid: q.model_dump(mode="json", exclude_none=True) for qid, q in questions.items()
+    }
+    raw = _system_one(state, question_dicts, model=TYPESAFE_MODEL)
     # The cached answer stores no model; the response type needs one, so use the one it is keyed on.
     return SystemOneResponse.model_validate({**raw, "model": TYPESAFE_MODEL})
 

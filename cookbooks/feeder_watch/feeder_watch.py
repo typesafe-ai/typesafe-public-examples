@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["typesafe-sdk>=0.7.5,<0.8.0", "pillow", "matplotlib", "ipython", "cooksafe>=0.3.0,<0.4.0"]
+# dependencies = ["typesafe-sdk>=0.7.5,<0.8.0", "pillow", "matplotlib", "ipython", "cooksafe>=0.4.0,<0.5.0"]
 # ///
 
 # %% [markdown]
@@ -41,7 +41,7 @@
 # ## Setup
 #
 # ```bash
-# pip install 'typesafe-sdk>=0.7.5,<0.8.0' pillow matplotlib ipython 'cooksafe>=0.3.0,<0.4.0'
+# pip install 'typesafe-sdk>=0.7.5,<0.8.0' pillow matplotlib ipython 'cooksafe>=0.4.0,<0.5.0'
 # ```
 #
 # With uv, `uv run feeder_watch.py` installs the dependencies for you.
@@ -114,13 +114,13 @@ client = TypeSafeClient(
 # on disk, and reads the frames from the zip into memory.
 #
 # [usfws-clip]: https://www.flickr.com/photos/usfwsmidwest/31524812531
-# [data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261130-b221dd/cookbooks/feeder_watch/DATA_LICENSE.md
-# [frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261130-b221dd/cookbooks/feeder_watch/usfws_frames.zip
-# [labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261130-b221dd/cookbooks/feeder_watch/usfws_labels.json
+# [data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/feeder_watch/DATA_LICENSE.md
+# [frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/feeder_watch/usfws_frames.zip
+# [labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/feeder_watch/usfws_labels.json
 
 # %%
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261130-b221dd/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/feeder_watch"
 )
 LABELS = Path("usfws_labels.json")
@@ -225,11 +225,11 @@ QUESTIONS = {
 
 # %%
 @json_cache
-def ask_cached(frame: str, questions_json: str, model: str) -> dict:
+def ask_cached(frame: str, questions: dict, model: str) -> dict:
     started = perf_counter()
     response = client.system_one(
         state={"frame": Image(FRAMES[frame])},
-        questions=json.loads(questions_json),
+        questions=questions,
         model=model,
         extra_headers=IMAGE_HEADERS,
     )
@@ -238,11 +238,13 @@ def ask_cached(frame: str, questions_json: str, model: str) -> dict:
 
 
 def ask(name: str, questions: dict):
-    as_json = json.dumps(
-        {key: q.model_dump(mode="json", exclude_none=True) for key, q in questions.items()},
-        sort_keys=True,
+    sorted_questions = json.loads(
+        json.dumps(
+            {key: q.model_dump(mode="json", exclude_none=True) for key, q in questions.items()},
+            sort_keys=True,
+        )
     )
-    cached = ask_cached(name, as_json, model=TYPESAFE_MODEL)
+    cached = ask_cached(name, sorted_questions, model=TYPESAFE_MODEL)
     # The cached answer stores no model; the response type needs one, so use the one it is keyed on.
     response = SystemOneResponse.model_validate({**cached["response"], "model": TYPESAFE_MODEL})
     return response, cached["seconds"]

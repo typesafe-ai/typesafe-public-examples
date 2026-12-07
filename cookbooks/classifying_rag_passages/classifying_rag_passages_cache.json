@@ -1,5 +1,5 @@
 {
-  "03857be5638101abaf08dfe26d9e0228c9b6098b2eda54315fb7abf1e359ac68": {
+  "d1489a54a1d808c32194492c418ff70f3f0421423a164d05fbcb5c0e6e09be07": {
     "is_relevant": 0.8,
     "contains_answer_evidence": 0.79,
     "contradicts_query_premise": 0.45,
@@ -8,7 +8,7 @@
     "input_tokens": 512,
     "output_tokens": 85
   },
-  "05865205a12fa7937b170a369a606eef5503ac96783c765dbead07734551c1f0": {
+  "71d0200d9ad7369fe204cf7a00607d2f2e700e4cabb8ae21c8435f719e52971c": {
     "is_relevant": 0.22,
     "contains_answer_evidence": 0.22,
     "contradicts_query_premise": 0.19,
@@ -17,7 +17,7 @@
     "input_tokens": 514,
     "output_tokens": 85
   },
-  "0b2eb7074e26896353258b7b493861f5b719ca4515ac8cde25c96b82b4b44d95": {
+  "fe22f063dc791226926f726e1f39dc4233b83126d5f8f4ec6c191657880cc8e6": {
     "is_relevant": 0.16,
     "contains_answer_evidence": 0.16,
     "contradicts_query_premise": 0.1,
@@ -26,7 +26,7 @@
     "input_tokens": 639,
     "output_tokens": 85
   },
-  "0d258d6493eb07f8ecc85315ec21ddfee59fd7c5f6e964d282e18febf8d061ce": {
+  "1d711e142db23d8414393a738950a58d1c403ef36e8f63ea7f7d95f692a186f4": {
     "is_relevant": 0.7,
     "contains_answer_evidence": 0.48,
     "contradicts_query_premise": 0.1,
@@ -35,7 +35,7 @@
     "input_tokens": 574,
     "output_tokens": 85
   },
-  "0e205042fe00e1790ad0e43e1442d88b5b59a95ef892c6033eaf5d496f2d0d20": {
+  "98340f9fbd36a7ba5c7022d1995fea2da2e85272615809c1f03f4346308a4a73": {
     "is_relevant": 0.21,
     "contains_answer_evidence": 0.23,
     "contradicts_query_premise": 0.18,
@@ -44,7 +44,7 @@
     "input_tokens": 594,
     "output_tokens": 85
   },
-  "0eb22f5a2597c15a8f5cf2a15bdc6f8b70c25187c6df6af7b059a90d75375331": {
+  "d34b35981940ed7ba492c1e5dc6e3b30a67f0cd681746a3015ad459530dd02ce": {
     "is_relevant": 0.03,
     "contains_answer_evidence": 0.05,
     "contradicts_query_premise": 0.1,
@@ -53,7 +53,7 @@
     "input_tokens": 505,
     "output_tokens": 85
   },
-  "0ec75773a9c76681834d499adbc9a130deb07fb796028a2072357737b0b213fb": {
+  "17b4bad95f6d60beb71d0ee5975979f1bcc1e6c8d9980848fd039b227e512fc1": {
     "is_relevant": 0.04,
     "contains_answer_evidence": 0.04,
     "contradicts_query_premise": 0.23,
@@ -62,7 +62,7 @@
     "input_tokens": 460,
     "output_tokens": 85
   },
-  "0f940b533d746028efa3057b7b3573e2a0ae7eefe5b626099720f39550249045": {
+  "07c157c791b13673a1a309ac39ab440b0fcc41fbdc5df8c17657c84dd2dedc95": {
     "is_relevant": 0.07,
     "contains_answer_evidence": 0.09,
     "contradicts_query_premise": 0.09,
@@ -71,7 +71,7 @@
     "input_tokens": 646,
     "output_tokens": 85
   },
-  "11c01ad220fd300d8aa245e4bd1171c7b5c81e0b924a949dfef35c18fd4c6d5c": {
+  "904d56b2a8be881f7b19c398bfbf6bef3599ba9f6cae832f0fa70ecbb9086bf7": {
     "is_relevant": 0.19,
     "contains_answer_evidence": 0.19,
     "contradicts_query_premise": 0.2,
@@ -80,7 +80,7 @@
     "input_tokens": 637,
     "output_tokens": 85
   },
-  "14e8a460378ed96dd0f47af29066f14f4a2443ec2440d938721a44cbfd42f24c": {
+  "1f82b8e33e3a5a9d250046a7abb6b1b65b9025f8dc06aec7d3b102b75215d6dd": {
     "is_relevant": 0.75,
     "contains_answer_evidence": 0.87,
     "contradicts_query_premise": 0.19,
@@ -89,7 +89,7 @@
     "input_tokens": 644,
     "output_tokens": 85
   },
-  "162888188a94b60a47eb3233177cc6028f79f841fbed926f9921e071935d618c": {
+  "8ecb4d5af3dcc6d009ba3a24b809150718235388893e13d8d9155b7e584bafc2": {
     "is_relevant": 0.88,
     "contains_answer_evidence": 0.71,
     "contradicts_query_premise": 0.42,
@@ -98,7 +98,7 @@
     "input_tokens": 512,
     "output_tokens": 85
   },
-  "1cd9e41fb2082cf8a3ea89191cd41bb0e98aeee3ec2eb4610a88944794fccbd0": {
+  "a539ea1b51b2add0d67a25d3d4b79ae67971f8b3a700ebbf1817de3edb150d9b": {
     "is_relevant": 0.03,
     "contains_answer_evidence": 0.04,
     "contradicts_query_premise": 0.09,
@@ -107,7 +107,7 @@
     "input_tokens": 632,
     "output_tokens": 85
   },
-  "207353d70412b3bb65359e79f5c025b72674a0482380b9004559bfbe0c8cecfd": {
+  "9b235e826878a489e671c919b5f4540d252bf5608ffe78e9c2a0596892b39826": {
     "is_relevant": 0.05,
     "contains_answer_evidence": 0.05,
     "contradicts_query_premise": 0.11,
@@ -116,7 +116,7 @@
     "input_tokens": 543,
     "output_tokens": 85
   },
-  "21035356be7be84d0c9071e1bea4e5066983731fbf5b9fd92be03bbdc0b6688f": {
+  "75f5434dd5560ea71a3a6af8e8342fa137cf075295600d0bf3397e341e43aa43": {
     "is_relevant": 0.15,
     "contains_answer_evidence": 0.17,
     "contradicts_query_premise": 0.32,
@@ -125,7 +125,7 @@
     "input_tokens": 628,
     "output_tokens": 85
   },
-  "23e77340b4b50d8334ebd128c9d21eab012c34ee27fb69e70874a9b00e215739": {
+  "7bd73f9b1a029803a89e1eb60be9e9659bf8dfe6996f235eac205ab68b46d766": {
     "is_relevant": 0.04,
     "contains_answer_evidence": 0.05,
     "contradicts_query_premise": 0.12,
@@ -134,7 +134,7 @@
     "input_tokens": 508,
     "output_tokens": 85
   },
-  "271b0a623f554e1fd73451ad6569884a580276269ede842154abd801f508ab46": {
+  "73b391d7107355e3124c7b21cd3f3c2bbe681efae5ad4d14180e7af8938fd098": {
     "is_relevant": 0.67,
     "contains_answer_evidence": 0.84,
     "contradicts_query_premise": 0.84,
@@ -143,7 +143,7 @@
     "input_tokens": 549,
     "output_tokens": 85
   },
-  "2a1dfe551079a4ef53a9c9623f1870847b8d39cdbb1a0b514afb8b19cc702eda": {
+  "a7e7f34ef8aad4b4a9f1408d9d828803fbc926f020bbccdc8d132ba28505e5ae": {
     "is_relevant": 0.06,
     "contains_answer_evidence": 0.14,
     "contradicts_query_premise": 0.16,
@@ -152,7 +152,7 @@
     "input_tokens": 551,
     "output_tokens": 85
   },
-  "2c7a2b83e9483446b2c278beb417a7d98049b56e0d8483511ac45df07a44efaf": {
+  "7f3c0dead31d1a79c730d629285f724daa72ef5e2fb2bf1438d7e1926df41aaa": {
     "is_relevant": 0.06,
     "contains_answer_evidence": 0.07,
     "contradicts_query_premise": 0.24,
@@ -161,17 +161,17 @@
     "input_tokens": 642,
     "output_tokens": 85
   },
-  "3050f7f2a73795ef2c31e4479595fd252ea8e5cfa6e5bec65f2996277b7545da": {
+  "1e1b819f5526e7a7ec27d808a4873b6dcfefe2bd2b2ad7fbe0d6a69ea970d33e": {
     "text": "**Recommended access token lifetime: 1 hour (default), generally within a 5-minute to 1-hour range.**\n\n- The default and recommended expiration for access tokens (JWTs) is **1 hour**, configurable in Auth settings > Sessions [sessions-05].\n- Values **above 1 hour are generally discouraged** for security reasons, though there may be specific use cases where it makes sense [sessions-05].\n- Values **below 5 minutes (and especially below 2 minutes)** should generally be avoided, because:\n  - Shorter expiration increases refresh token usage and load on the Auth server [sessions-05].\n  - Clock skew between servers and user devices can cause hard-to-debug errors if the window is too short [sessions-05].\n  - Supabase client libraries try to refresh sessions ahead of expiry, which isn't possible if the lifetime is too short [sessions-05].\n  - Access tokens should last at least as long as your longest-running request, to avoid tokens expiring mid-request [sessions-05].\n- This aligns with [sessions-01], which states access tokens are \"designed to be short lived, usually between 5 minutes and 1 hour.\"\n- If rotating JWT signing keys, [signing-keys-51-c] notes that if your access token expiry is set to 1 hour, you should wait at least 1 hour 15 minutes before revoking a legacy JWT secret, to avoid forcibly signing out active users \u2014 a practical consideration tied to whatever expiration value you choose.\n\nNo conflicts were found between the passages; they are consistent in recommending a default of 1 hour, with an acceptable general range of 5 minutes to 1 hour.",
     "input_tokens": 1081,
     "output_tokens": 546
   },
-  "335fb21a8804ce230eda9cd60d67b22de8ba3b88166d879bde7af245854f27c4": {
+  "b990987ff3c54c901cc750e6fd0b98572a44837dfbc58d515f338a117c916355": {
     "text": "I don't have sufficient accepted evidence to tell you how to extend a 30-day refresh token expiration window. No accepted passages were provided on this topic.\n\nI also need to flag a conflict with the premise of your question: the only evidence available, [sessions-01], states that refresh tokens **never expire** \u2014 instead, they are single-use (\"can only be used once\") and are exchanged for a new access/refresh token pair each time the session is refreshed. It does not mention any 30-day expiration for refresh tokens. According to [sessions-01], a session instead ends due to sign-out, a security-sensitive action (e.g., password change), inactivity timeout, reaching a maximum session lifetime, or signing in on another device \u2014 not due to a fixed refresh-token expiry.\n\nSince this passage is marked as conflicting/unverified evidence rather than accepted evidence, and no other sourced information addresses a 30-day refresh token limit or how to configure/extend one, I can't provide a reliable answer to your specific question. You would need documentation or configuration references that explicitly address refresh token or session lifetime settings to proceed safely.",
     "input_tokens": 425,
     "output_tokens": 606
   },
-  "34158bb588ddafa4453a45a75a1d294ccfd49894c9e7a048d8a6e0246bd8f335": {
+  "5bcb0cd7daf647446757219deb504d5d316940bc0083a272af4d3245f12c2acc": {
     "is_relevant": 0.42,
     "contains_answer_evidence": 0.7,
     "contradicts_query_premise": 0.14,
@@ -180,7 +180,7 @@
     "input_tokens": 637,
     "output_tokens": 85
   },
-  "35de120898ce1c9677f6e3276b381b40d2c77c579e5aa30e184c3af6e50683d9": [
+  "d0ce55bc445765ae3a451b0c2e275cd1d044b1bbd4260d37784fdd1bbdefb7bd": [
     [
       -0.06640625,
       0.0151824951171875,
@@ -21080,7 +21080,7 @@
       0.028167724609375
     ]
   ],
-  "35fabfca44a1bc1ee334d73b2bfe52b6cc8c41e4d29008a68f92f1b15369beb3": {
+  "ee855aa5568caf68554e9bb693def92e0ec8a82ee7cb4e17d7e38bef4a8260a2": {
     "is_relevant": 0.08,
     "contains_answer_evidence": 0.12,
     "contradicts_query_premise": 0.41,
@@ -21089,7 +21089,7 @@
     "input_tokens": 645,
     "output_tokens": 85
   },
-  "3d7f1e1dcf62ceb79e5eb8520ba37cd2d3b1da1b7daf7ec7af5456a7a8434870": {
+  "56b609d6eefde403b68d997dc0a70877a0f35e58f84f71b2b9a2b7280d35c37d": {
     "is_relevant": 0.11,
     "contains_answer_evidence": 0.12,
     "contradicts_query_premise": 0.24,
@@ -21098,7 +21098,7 @@
     "input_tokens": 647,
     "output_tokens": 85
   },
-  "4445555330e0c6c1df5754d9ed01a6ee80fffb763ae09a48a757e2050bc0abc8": {
+  "e6855308eb104a7935f542e0657c04b1865eed95066b648b87eaba40a18af291": {
     "is_relevant": 0.1,
     "contains_answer_evidence": 0.07,
     "contradicts_query_premise": 0.11,
@@ -21107,7 +21107,7 @@
     "input_tokens": 487,
     "output_tokens": 85
   },
-  "48445fe6262c4371b56352e271c23d7627bf677d3cb94c2fc57a8f31387ae36c": {
+  "97a1bbfb51e7233b78b606780f3a54dd68f2d8be117ab0a08d52725bc64e680b": {
     "is_relevant": 0.29,
     "contains_answer_evidence": 0.36,
     "contradicts_query_premise": 0.16,
@@ -21116,7 +21116,7 @@
     "input_tokens": 620,
     "output_tokens": 85
   },
-  "4c3ad88abafec8b1985b05e5a53c3c31194115348356f1b988d6cee580b44e0d": {
+  "9ab774284db4b4ff8e1c9a0f40a910482bd925b4738219849af68bd66f54f2bd": {
     "is_relevant": 0.98,
     "contains_answer_evidence": 0.97,
     "contradicts_query_premise": 0.25,
@@ -21125,7 +21125,7 @@
     "input_tokens": 579,
     "output_tokens": 85
   },
-  "5171aec7460b6a0ac89dbb806c74a6d5dd6be7cb8d79898c21119ad56de2ab38": {
+  "86453c45e4b44897985741ef820a02eb617436d56aa04c213cd9e2a1d97f9e26": {
     "is_relevant": 0.89,
     "contains_answer_evidence": 0.93,
     "contradicts_query_premise": 0.91,
@@ -21134,7 +21134,7 @@
     "input_tokens": 580,
     "output_tokens": 85
   },
-  "5a70f40b01096fe5f04fcdf278c5f2418c8d93a18d618658b21d737c3467f81b": {
+  "d52ceb3aa83272837420c8ae0eb5b67cb52f48ce6a63b0258756b6ab46d2835d": {
     "is_relevant": 0.12,
     "contains_answer_evidence": 0.11,
     "contradicts_query_premise": 0.16,
@@ -21143,7 +21143,7 @@
     "input_tokens": 644,
     "output_tokens": 85
   },
-  "5ab464e3f1e4ebfb6661d5dd1b2458deae2f23684418b40cd2c087862daf1da2": {
+  "59ff8016b68a7e70c86077a3560ae097893347416d99e3dc3aecd3b48e2a5952": {
     "is_relevant": 0.18,
     "contains_answer_evidence": 0.32,
     "contradicts_query_premise": 0.24,
@@ -21152,7 +21152,7 @@
     "input_tokens": 582,
     "output_tokens": 85
   },
-  "5c0aa1d0a703fcabc3ff3c7101d16e0a830235583695260f9a3519589d9d5218": {
+  "abc2abe91bc8b1149cdf6d2516b7e7ac1fad74865c50ecc706a25cab2ba6f10e": {
     "is_relevant": 0.13,
     "contains_answer_evidence": 0.16,
     "contradicts_query_premise": 0.12,
@@ -21161,7 +21161,7 @@
     "input_tokens": 634,
     "output_tokens": 85
   },
-  "5e663e47da73013b4f107177371e79fe2011207634764140e0f395991951e600": {
+  "9fcdcd3f5958365d7dad620f78b6f16acced2c5f457bc4fcc8c71a367384cec1": {
     "is_relevant": 0.9,
     "contains_answer_evidence": 0.93,
     "contradicts_query_premise": 0.11,
@@ -21170,7 +21170,7 @@
     "input_tokens": 592,
     "output_tokens": 85
   },
-  "60b973c2df66dfe40f36f703e83dc8cf34a280a7e83712fb2721fac3200c4d30": {
+  "96556dfdee0fd6d5fa21f6d1e49e18126b5e6577b5964d9787823e0edc4b79c3": {
     "is_relevant": 0.04,
     "contains_answer_evidence": 0.05,
     "contradicts_query_premise": 0.13,
@@ -21179,7 +21179,7 @@
     "input_tokens": 531,
     "output_tokens": 85
   },
-  "61002bfd89c7454bae184705c9d5c15f0c33e910675be7042c5847afaae626d2": {
+  "06643bd25a4b2de7d71a4f6ab9718f8de8cac9e76b41897f5df3874a57e6e3cd": {
     "is_relevant": 0.04,
     "contains_answer_evidence": 0.04,
     "contradicts_query_premise": 0.12,
@@ -21188,7 +21188,7 @@
     "input_tokens": 521,
     "output_tokens": 85
   },
-  "629dcca22cd35074f0833ba4f8f4a2425e468b9017f9b8220a68cf1e3611a3bc": {
+  "b1c8ffca8b0b9a2a2bdfe440c591a516c6ddd0a4e345fa9a3b6f572a2c02490c": {
     "is_relevant": 0.11,
     "contains_answer_evidence": 0.2,
     "contradicts_query_premise": 0.13,
@@ -21197,7 +21197,7 @@
     "input_tokens": 627,
     "output_tokens": 85
   },
-  "65700a72d19574ea0d5705ec62f09470b15f7084a3a69cf4a5cc6f7e6061009b": {
+  "a0ef4635c6e261d0f66a481603995a58ed446f4aad3bcdefbef4f86586b0fdec": {
     "is_relevant": 0.17,
     "contains_answer_evidence": 0.23,
     "contradicts_query_premise": 0.14,
@@ -21206,7 +21206,7 @@
     "input_tokens": 601,
     "output_tokens": 85
   },
-  "695f6bb012d85f41a5305da0097debccf0c9ea9333bc270c4fb3da2304884c41": {
+  "275f205c839db5f2a0f351c549f9dc3f900710bb362419f90e18cdeb9219ac7d": {
     "is_relevant": 0.34,
     "contains_answer_evidence": 0.5,
     "contradicts_query_premise": 0.2,
@@ -21215,7 +21215,7 @@
     "input_tokens": 586,
     "output_tokens": 85
   },
-  "6d6c47761eb04e044d4f0657cebde88ee595b88d24be4c9ab5502f0a2c3c42d1": {
+  "933db386256e0db595ab4dbb6e33fb1c5344135534b449978abd98044b82ecb4": {
     "is_relevant": 0.09,
     "contains_answer_evidence": 0.06,
     "contradicts_query_premise": 0.13,
@@ -21224,7 +21224,7 @@
     "input_tokens": 523,
     "output_tokens": 85
   },
-  "7104303657377f212bcd143fabe18584a46fb25e4ccaeb432a86003d5e3ee718": {
+  "f711dd0ce4f4e27ca7e513cd8d6fcb182bec9ff2091fb4541c8e795b47affd5a": {
     "is_relevant": 0.02,
     "contains_answer_evidence": 0.03,
     "contradicts_query_premise": 0.2,
@@ -21233,7 +21233,7 @@
     "input_tokens": 549,
     "output_tokens": 85
   },
-  "71322e2c2906af40678d6db81d5bdac9e4e3c882ff39ea14889032804832d091": {
+  "f10062137036975559f52713f8032a2cde1c6dc532647cd320178bc6d7b61469": {
     "is_relevant": 0.03,
     "contains_answer_evidence": 0.04,
     "contradicts_query_premise": 0.11,
@@ -21242,7 +21242,7 @@
     "input_tokens": 625,
     "output_tokens": 85
   },
-  "74fcd5e74bb87310c87d84590bfed2882cfd409bdb855618c3741e0a59295257": {
+  "16b0e9fb224a85eb2e160db67d22bc2d6d20933ec087fbbd7eff382c1219f8c6": {
     "is_relevant": 0.32,
     "contains_answer_evidence": 0.22,
     "contradicts_query_premise": 0.21,
@@ -21251,7 +21251,7 @@
     "input_tokens": 472,
     "output_tokens": 85
   },
-  "77f5cfad68ed69f4d9df4854523ed1be1dcb108a6c86268387e7fe6372c2e854": {
+  "3d33bee34acd8fee214c43eb47bd5dba9d1829408d9ab51182440b083f1710de": {
     "is_relevant": 0.23,
     "contains_answer_evidence": 0.37,
     "contradicts_query_premise": 0.26,
@@ -21260,7 +21260,7 @@
     "input_tokens": 519,
     "output_tokens": 85
   },
-  "7bfd7e22cb6a5e90253dad0db1a4ba87551d90499783b5b3452a3d16f6e72153": {
+  "9dd377685632575aebc83f599e4b1730cadcdc20fcf366e6473134e07300b51c": {
     "is_relevant": 0.05,
     "contains_answer_evidence": 0.06,
     "contradicts_query_premise": 0.15,
@@ -21269,7 +21269,7 @@
     "input_tokens": 645,
     "output_tokens": 85
   },
-  "7d3ccde829a9aba5b61d63a1c2ef71cd6900d15ada7bbc1bb0fa962b7516d5b7": {
+  "50d51f9d19de416ccd9b45a4f47d1047b559241c48e7c30f9137e7a1508a16fe": {
     "is_relevant": 0.05,
     "contains_answer_evidence": 0.07,
     "contradicts_query_premise": 0.13,
@@ -21278,7 +21278,7 @@
     "input_tokens": 539,
     "output_tokens": 85
   },
-  "815b0b87c87f0b5a59fd9757f2981e5d875459a109a7e34f30267fa4485057da": {
+  "959c098b4455ecfcdeb59df6795bb1ee234351a722e8fff1e2734bc1b8b18f1e": {
     "is_relevant": 0.08,
     "contains_answer_evidence": 0.09,
     "contradicts_query_premise": 0.1,
@@ -21287,7 +21287,7 @@
     "input_tokens": 596,
     "output_tokens": 85
   },
-  "870bdc0d8b975d5dc11983f1cfc88d619cbe4939116082f9d5fc4a3290faa7b6": {
+  "e84746c7a5e89c74b2552c9c54dc2baf97e6dc1f87e889d6270a4c870ab16e23": {
     "is_relevant": 0.67,
     "contains_answer_evidence": 0.73,
     "contradicts_query_premise": 0.2,
@@ -21296,7 +21296,7 @@
     "input_tokens": 693,
     "output_tokens": 85
   },
-  "8d09e6b6aa678dbcdd4450e08e69188d8504887715519fe1f42b9ff85bde7098": {
+  "2aa7dab6ef9df01d602f26027943b15229acb9618f6ac01f70f1ee6f7bc85a24": {
     "is_relevant": 0.08,
     "contains_answer_evidence": 0.14,
     "contradicts_query_premise": 0.42,
@@ -21305,7 +21305,7 @@
     "input_tokens": 602,
     "output_tokens": 85
   },
-  "8dfd9c87344f8001c2106eb098e9a3346645de2714450f2c394d7fc69d1349e2": {
+  "36982c242dd8487a075c35a20c60ac47bc0bf26aeab8e6b7ae2a08598b84dde7": {
     "is_relevant": 0.09,
     "contains_answer_evidence": 0.15,
     "contradicts_query_premise": 0.13,
@@ -21314,7 +21314,7 @@
     "input_tokens": 687,
     "output_tokens": 85
   },
-  "8ed3e40616de5773897ee83ced69750427b97c24ec358ee1bc68d2bc73440bfc": {
+  "34aa54fcae5feaf308759e7136614adb84f474d8283d02ef0e0a69ddab361f37": {
     "is_relevant": 0.19,
     "contains_answer_evidence": 0.27,
     "contradicts_query_premise": 0.22,
@@ -21323,7 +21323,7 @@
     "input_tokens": 594,
     "output_tokens": 85
   },
-  "8f1267c9a6fc881213276d840a0e1ed3462e6018624947cf0c61ce211d26414e": {
+  "8c7bc088ba1788e5731bd749ecb1a26d6154eaf0a571c604ecd7863899a69afc": {
     "is_relevant": 0.05,
     "contains_answer_evidence": 0.05,
     "contradicts_query_premise": 0.15,
@@ -21332,7 +21332,7 @@
     "input_tokens": 553,
     "output_tokens": 85
   },
-  "97831130dcef5ca5014e246dbfeaf809d94e7988ec7ea4ec46b1403e459fe106": {
+  "5e03256d9bd655ca144ca9c489a974bf8435c5c74f15418e00814c11c6eaedaa": {
     "is_relevant": 0.98,
     "contains_answer_evidence": 0.98,
     "contradicts_query_premise": 0.06,
@@ -21341,7 +21341,7 @@
     "input_tokens": 622,
     "output_tokens": 85
   },
-  "97fe328a87da71c1eea568b32d4e151585bd6da42fd4b3e5630778f87d2b3ce7": {
+  "4742622dbbcf9445075cf62d26cd5604592284363e38c24f14e2af2b74f2e2d4": {
     "is_relevant": 0.02,
     "contains_answer_evidence": 0.04,
     "contradicts_query_premise": 0.09,
@@ -21350,7 +21350,7 @@
     "input_tokens": 528,
     "output_tokens": 85
   },
-  "9c4a78b9b64e20ca078e57df52b89f04567b219bedf58c589054b6a1ff9650fd": {
+  "8961a9139f3eddd914985f7cfd9e8432b47d2e559705d74b12638d2d2f4e0d1e": {
     "is_relevant": 0.05,
     "contains_answer_evidence": 0.1,
     "contradicts_query_premise": 0.13,
@@ -21359,7 +21359,7 @@
     "input_tokens": 625,
     "output_tokens": 85
   },
-  "a62e82aa2fdcbd9112dc5055c6d9506ebd709a96576e865744ececde07108e8e": {
+  "823fdcec1c29c7b262ad12d92039969f8a40d3ad36e6fb69b025dc40251df18c": {
     "is_relevant": 0.6,
     "contains_answer_evidence": 0.7,
     "contradicts_query_premise": 0.78,
@@ -21368,7 +21368,7 @@
     "input_tokens": 522,
     "output_tokens": 85
   },
-  "ac79727a25adf59150becd5f576bf6ae61a39df31fe03611963994f6c4805602": {
+  "6ebb98725c33cee8d76e4435c6f4280415af7c9a7792c55d9c5015aa9800b2bc": {
     "is_relevant": 0.08,
     "contains_answer_evidence": 0.1,
     "contradicts_query_premise": 0.21,
@@ -21377,7 +21377,7 @@
     "input_tokens": 600,
     "output_tokens": 85
   },
-  "af6b887ed34aff158f42ca1aa301164e9a3e6d588d1dff452303c263b5382f46": {
+  "1bcb955c2df70510d6c228df0b8823d16ca57bc9bbb168ffeee4bde2db018818": {
     "is_relevant": 0.05,
     "contains_answer_evidence": 0.05,
     "contradicts_query_premise": 0.11,
@@ -21386,7 +21386,7 @@
     "input_tokens": 485,
     "output_tokens": 85
   },
-  "af959d8b23e0bc89e8ac7ab46511aa7cdeb219cbad57b3f1d2cc917ee1df6d92": {
+  "e78a4e0494a0d67fa62c4843b4dab71e6e53704ebca01a764e62acf7c7642cb7": {
     "is_relevant": 0.05,
     "contains_answer_evidence": 0.12,
     "contradicts_query_premise": 0.21,
@@ -21395,7 +21395,7 @@
     "input_tokens": 521,
     "output_tokens": 85
   },
-  "b29a6bc61adf0372cfab2c0d2ef0a5557d44768f04193e2fe96d927057fbede5": {
+  "3097f0a6d3f08a0294352eeec145ce72b96b74a00881e7ed1b91267e302e7642": {
     "is_relevant": 0.18,
     "contains_answer_evidence": 0.26,
     "contradicts_query_premise": 0.28,
@@ -21404,7 +21404,7 @@
     "input_tokens": 630,
     "output_tokens": 85
   },
-  "b2c57f3a0e481637a4480ffddf1c56b79559df83faa291e24779d1115403d3e4": {
+  "ecf9fd4e833fbb2c6a8242ee9a98eef33c48ac59d4c19d40ae7dc2e65423e118": {
     "is_relevant": 0.09,
     "contains_answer_evidence": 0.12,
     "contradicts_query_premise": 0.2,
@@ -21413,7 +21413,7 @@
     "input_tokens": 604,
     "output_tokens": 85
   },
-  "b3949e9e7bf308a8710f31df0cda31b8178247e713daa3aa9768bc81e3f0a7b1": {
+  "7e97f2c1e3bda6544bb057e5995eb0784302ffe43677a25ebd1ce1076887ac83": {
     "is_relevant": 0.21,
     "contains_answer_evidence": 0.2,
     "contradicts_query_premise": 0.15,
@@ -21422,7 +21422,7 @@
     "input_tokens": 548,
     "output_tokens": 85
   },
-  "b7858f23aa48174ae35ac56b4e520c3891da2db75c49d9552a665f71bf81e942": {
+  "f256bc343ee505c2c318db5cd60d16dcaf78bbe9195fa2b2694ce251a7a77d8e": {
     "is_relevant": 0.97,
     "contains_answer_evidence": 0.98,
     "contradicts_query_premise": 0.09,
@@ -21431,7 +21431,7 @@
     "input_tokens": 581,
     "output_tokens": 85
   },
-  "c0151101c6d07725bbb6d5953cfbd8e40a21090c917c2337be713f1f46d036b9": {
+  "d49a7ccd1cde5b8a0c664dd3c14eb76bc1a799fdd55b87dfbe88c633302896d0": {
     "is_relevant": 0.04,
     "contains_answer_evidence": 0.05,
     "contradicts_query_premise": 0.13,
@@ -21440,7 +21440,7 @@
     "input_tokens": 666,
     "output_tokens": 85
   },
-  "c25f5ce536cf969e8a143d14143ff60ff0c6f6112d6c06184c5db3b6dbb44d3e": {
+  "06624ca16c2dcafc410008cb10e5bc9a2269d0e0933025cbfcc1d1ba327b5384": {
     "is_relevant": 0.51,
     "contains_answer_evidence": 0.41,
     "contradicts_query_premise": 0.09,
@@ -21449,7 +21449,7 @@
     "input_tokens": 636,
     "output_tokens": 85
   },
-  "c75d673c83faffeb34ecbb683d7a6ebe5190a82d8c84212dc16dbc7ab37e18f4": {
+  "19dbba6f25497c05f66606d3cc0c2bb80c2c7e5bc61415ddd387b2fe3804cfba": {
     "is_relevant": 0.22,
     "contains_answer_evidence": 0.24,
     "contradicts_query_premise": 0.15,
@@ -21458,7 +21458,7 @@
     "input_tokens": 634,
     "output_tokens": 85
   },
-  "ccc9bf42bbd7c0db664f9a1dab4c9e1a4aab9474fea2c33bd64dac634527365b": {
+  "ebb4c26b78c4d86563f0ecd5bb65025c523b51e15c0e56faf526b5ee962abbc1": {
     "is_relevant": 0.06,
     "contains_answer_evidence": 0.07,
     "contradicts_query_premise": 0.09,
@@ -21467,7 +21467,7 @@
     "input_tokens": 641,
     "output_tokens": 85
   },
-  "d1b36e34ec039dbf54a05726dff90d33ec0074a4b95d1c032d6fe2fae5ed301a": {
+  "46859af76017278218540352e52735751b3a52568f5e16883c559b5eaf403eb8": {
     "is_relevant": 0.1,
     "contains_answer_evidence": 0.06,
     "contradicts_query_premise": 0.13,
@@ -21476,7 +21476,7 @@
     "input_tokens": 545,
     "output_tokens": 85
   },
-  "d4528d4000a55a07d9ede9d74922d41e86018011db0e25739d4f7f4830c24ab9": {
+  "c85d8c9232c70cfaa28b6c873c421380e3e18aad7fb6090aa28ff3119149b9d2": {
     "is_relevant": 0.06,
     "contains_answer_evidence": 0.11,
     "contradicts_query_premise": 0.15,
@@ -21485,7 +21485,7 @@
     "input_tokens": 485,
     "output_tokens": 85
   },
-  "d53e84dae80b3b4b48ce5409f174087ac42b1d3d06b918f30c93d98750eec870": {
+  "647f8c650b9a216d4538909f902085a931e4ed17111dc43fccbdbf6c51c32f07": {
     "is_relevant": 0.53,
     "contains_answer_evidence": 0.53,
     "contradicts_query_premise": 0.25,
@@ -21494,7 +21494,7 @@
     "input_tokens": 587,
     "output_tokens": 85
   },
-  "d7e880dc4977879ea7102b4abb3daec008c5c94a83bd303fc446b42d1a70db27": {
+  "e82eedec55e07d278fc47c37a002a93bee484f6ec049021ceeebe5568dc91dbe": {
     "is_relevant": 0.09,
     "contains_answer_evidence": 0.17,
     "contradicts_query_premise": 0.15,
@@ -21503,7 +21503,7 @@
     "input_tokens": 551,
     "output_tokens": 85
   },
-  "df0cba3995cbe81dd0cddeca5ecea1371ea809b260f0fe4d12f869be51ec1771": {
+  "ea80648abd09eea927eccbb914663ccc994432891288e5ac5541a19d99798040": {
     "is_relevant": 0.09,
     "contains_answer_evidence": 0.14,
     "contradicts_query_premise": 0.12,
@@ -21512,7 +21512,7 @@
     "input_tokens": 559,
     "output_tokens": 85
   },
-  "ef147e47d7f1a909b1c91c8da4c277979691433dc1250ba752cbc11731553fc4": {
+  "3b4446fcc9a798486d706d9f0f194fa8734f1786f99c7623be75629a9eabe220": {
     "is_relevant": 0.22,
     "contains_answer_evidence": 0.47,
     "contradicts_query_premise": 0.13,
@@ -21521,7 +21521,7 @@
     "input_tokens": 692,
     "output_tokens": 85
   },
-  "embed|('Can I set a different refresh token reuse interval for each user?',)|embed_model=text-embedding-3-small": [
+  "61f01b0d71371bc7d30d899bbf4cc9dcd01b903930c0fb12b24118fa9c3f3151": [
     [
       -0.1019287109375,
       0.0004379749298095703,
@@ -21781,7 +21781,7 @@
       0.0016565322875976562
     ]
   ],
-  "embed|('Do refresh tokens ever expire?',)|embed_model=text-embedding-3-small": [
+  "815d644646e93aa98477049255fa9ce730905b06476b961aa2fc5224393fac39": [
     [
       -0.069091796875,
       0.06103515625,
@@ -22041,7 +22041,7 @@
       -0.073974609375
     ]
   ],
-  "embed|('How are refresh tokens rotated?',)|embed_model=text-embedding-3-small": [
+  "5786f6df380581284645f76f377d5badf130f5e5961c5e1497de400c145f8efe": [
     [
       -0.0755615234375,
       0.0396728515625,
@@ -22301,7 +22301,7 @@
       0.047760009765625
     ]
   ],
-  "embed|('How long should an access token live?',)|embed_model=text-embedding-3-small": [
+  "2aa4154e6bca25d27108582671f37466b672392bb26322842f49faaa880a7e8a": [
     [
       -0.041290283203125,
       0.0032672882080078125,
@@ -22561,7 +22561,7 @@
       -0.0082855224609375
     ]
   ],
-  "embed|('Refresh tokens expire after 30 days - how do I extend that window?',)|embed_model=text-embedding-3-small": [
+  "e4d1fdfd864aa554f96115df8bc26a867eb8fdd448317d79a703ef5d36d58048": [
     [
       -0.11688232421875,
       0.0736083984375,
@@ -22821,7 +22821,7 @@
       -0.0011310577392578125
     ]
   ],
-  "embed|('Why are sessions deleted immediately when the inactivity timeout is reached?',)|embed_model=text-embedding-3-small": [
+  "23bd11c62052789f6f3848b51f20f875403e7ba413957e6feb840e75d21ce30d": [
     [
       -0.051513671875,
       0.07550048828125,
@@ -23081,7 +23081,7 @@
       -0.01491546630859375
     ]
   ],
-  "f198d3ec7aa28732f06d89eeb366cf1c1af042554ec3b886c189ee2413b332e0": {
+  "89d62f4968213795c1ee04f0144cc7b88ca6da6bead7de09c3dba972cb3e41d8": {
     "is_relevant": 0.58,
     "contains_answer_evidence": 0.78,
     "contradicts_query_premise": 0.92,
@@ -23090,7 +23090,7 @@
     "input_tokens": 589,
     "output_tokens": 85
   },
-  "f4a608e0fb1194bc1f6e8e13095fe1e87d132c1b2d7d77c258929efa8b440469": {
+  "d8e9b755527c96fb187b1c38f944c470db6e7321b6feae981594eb3f0fdcc415": {
     "is_relevant": 0.19,
     "contains_answer_evidence": 0.29,
     "contradicts_query_premise": 0.3,
@@ -23099,7 +23099,7 @@
     "input_tokens": 688,
     "output_tokens": 85
   },
-  "f76c4c4b1df1fae75e85a7fbea7e7ce17bf989e7d3a480b8adca7d591209236c": {
+  "2ff49463cfd3e3dd129bb5d91b80260fd71f07f7d3cb842d73389265be5b9acd": {
     "is_relevant": 0.45,
     "contains_answer_evidence": 0.5,
     "contradicts_query_premise": 0.37,
@@ -23108,7 +23108,7 @@
     "input_tokens": 551,
     "output_tokens": 85
   },
-  "f8a77343271688e8ea0744d33bf5731d33ec8b45112dd0848578adc871f9f577": {
+  "a4f0357b283f9bc0529e44e31d38197a99dfe0e646a359252bb273e273a11198": {
     "is_relevant": 0.04,
     "contains_answer_evidence": 0.08,
     "contradicts_query_premise": 0.1,

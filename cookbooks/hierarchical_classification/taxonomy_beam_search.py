@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = ["typesafe-sdk>=0.7.0", "ipython",
-#                 "cooksafe>=0.3.0,<0.4.0"]
+#                 "cooksafe>=0.4.0,<0.5.0"]
 # ///
 
 # %% [markdown]
@@ -43,7 +43,7 @@
 #   MeSH data.
 #
 # Attribution and licences for the three are in
-# [`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/hierarchical_classification/DATA_LICENSE.md).
+# [`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/hierarchical_classification/DATA_LICENSE.md).
 #
 # ### Methods
 #
@@ -73,7 +73,7 @@
 # Requires Python 3.10 or later.
 #
 # ```bash
-# pip install typesafe-sdk ipython 'cooksafe>=0.3.0,<0.4.0'
+# pip install typesafe-sdk ipython 'cooksafe>=0.4.0,<0.5.0'
 # ```
 #
 # With uv, `uv run taxonomy_beam_search.py` installs the dependencies for you.
@@ -139,7 +139,7 @@ class Hierarchy(NamedTuple):
 
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/hierarchical_classification"
 )
 CPC_URL = (

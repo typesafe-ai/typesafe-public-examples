@@ -1,5 +1,5 @@
 {
-  "03e4717dccbb98237e7e5fe6377bf74b8e2916408eed65eac2f56e4066205d95": {
+  "8c38265996bac7c8b3f51dac011222adbedb6ce5cabb5bfffd3b16d1cb194613": {
     "output": {
       "topic": "payments",
       "fraud": 0.22
@@ -18,7 +18,7 @@
       "scores": {}
     }
   },
-  "799a9b50f5d35b078125b9940f1931cc90702dd6f8b002fafd883b3aea88c03b": {
+  "68204abd6f09a40d2c8a48762bbad374bf19aefee0c48430bf9155045ec1c27c": {
     "output": {
       "topic": "cards",
       "fraud": 0.04

@@ -1,8 +1,8 @@
 {
-  "0338c8395975808b85040b040678265697c9af6101d3045473f030347a189fa3": {
+  "4ecef359e2f0524e245edd39ac9e39189a4e3070167e54d9eca4f9771b603d64": {
     "F99Z SUBJECT MATTER NOT OTHERWISE PROVIDED FOR IN THIS SECTION": 1.0
   },
-  "14df0590b7c9a780c2c20fadd1d3669ae7fde8dd84f8d6d456c2f77403540769": {
+  "63f6e4584ec80186ef3cb8e9c2c530b21e6d518f00dc3ef1583f331c7d1d75aa": {
     "A01K31/002 Poultry cages, e.g. transport boxes Harvesting or transport of poultry A01K45/005": 0.0,
     "A01K31/02 Door appliances Automatic door-openers": 0.0,
     "A01K31/04 Dropping-boards Devices for removing excrement": 0.0,
@@ -21,7 +21,7 @@
     "A01K43/00 Testing, sorting or cleaning eggs investigating or analysing eggs, e.g. by candling G01N33/08 ; Conveying devices for batteries A01K31/165 ; Pick-up devices": 0.0,
     "A01K45/00 Other aviculture appliances, e.g. devices for determining whether a bird is about to lay": 0.0
   },
-  "150fea10d08dcd3ecf2db6d1d9954f8fc56821c60a69d62228a413e22e828a6c": {
+  "67365494c10fde47173a666acf9a590514761347115766fd4fd80dea11ee822d": {
     "A01K1/00 Housing animals Equipment therefor": 0.14,
     "A01K31/00 Housing birds": 0.86,
     "A01K47/00 Beehives": 0.0,
@@ -30,7 +30,7 @@
     "A01K83/00 Fish-hooks": 0.0,
     "A01K2207/00 Modified animals": 0.0
   },
-  "1d303fdff099a4f2222fd903bca7fd19b152834e2edf7c77d41a8540509cea90": {
+  "f98cbbe4b5027564cf3f23bef5dd55df0f169c8b0a22ea0cb2604ed9765e33da": {
     "Bird Supplies": 0.0,
     "Cat Supplies": 0.18,
     "Dog Supplies": 0.0,
@@ -79,14 +79,14 @@
     "Small Animal Supplies": 0.0,
     "Vehicle Pet Barriers": 0.0
   },
-  "1d9fe85d1ab5189a05ded0ea300e25bb6a73b51add32711b829767b0bf59453c": {
+  "ebb6f3fc075f897703680a1488572202142749433cb276967abe4bee70063e0b": {
     "Corner Wall Shelves & Ledges": 0.01,
     "Floating Wall Shelves & Ledges": 0.99,
     "Ladder Wall Shelves & Ledges": 0.0,
     "Modular Wall Shelves & Ledges": 0.0,
     "Rack Wall Shelves & Ledges": 0.0
   },
-  "1ff0e2b77df0b02e93dbbb7f67694b3c95905035ce74a15192bebd271e6445a8": {
+  "3461cf39e1490e83fd18d940b5a5bd02ee0a62af0744bb9aeb2f5ea9aed2cf03": {
     "N01.400.075 Adolescent Health": 0.03,
     "N01.400.150 Cardiorespiratory Fitness": 0.0,
     "N01.400.225 Child Health": 0.53,
@@ -111,12 +111,12 @@
     "N01.400.850 Veterans Health": 0.0,
     "N01.400.900 Women's Health": 0.01
   },
-  "23e24456604c3e2fc983f0f25bb4c43ceade6875a72c7b061532d4fbd861ce73": {
+  "d4241589634eec41a38ef79f1ec37b99f30d6a53c7e395125c30c33b572d746e": {
     "E01 CONSTRUCTION OF ROADS, RAILWAYS, OR BRIDGES": 0.01,
     "E21 EARTH OR ROCK DRILLING MINING": 0.0,
     "E99 SUBJECT MATTER NOT OTHERWISE PROVIDED FOR IN THIS SECTION": 0.99
   },
-  "26977b2f6475d3796363bcf6fea0818de67583cd631f2fe576b641630072d701": {
+  "fbfb80720a7ae464eac7e5e8990376b35f6a135fea6da3db45a74dac3f608910": {
     "C20.111.001 Autoimmune-Inflammatory Syndrome Induced by Adjuvants": 0.2,
     "C20.111.163 Addison Disease": 0.0,
     "C20.111.175 Anemia, Hemolytic, Autoimmune": 0.01,
@@ -149,7 +149,7 @@
     "C20.111.809 Thyroiditis, Autoimmune": 0.0,
     "C20.111.904 Undifferentiated Connective Tissue Diseases": 0.55
   },
-  "2b63d15317e657ca608673c12245712c96b336a649fc1ec03d2c5afa24a1da35": {
+  "0059261996a63d8aa45bedb645af10e7e7e1aaf5fa0d16cdb98b531dbea73fde": {
     "A01K1/0005 Stable partitions devices for fastening animals A01K1/06 ; pasturing enclosures A01K3/00": 0.16,
     "A01K1/0035 Transportable or mobile animal shelters": 0.02,
     "A01K1/0041 Rotary, round or circular animal barns": 0.0,
@@ -180,7 +180,7 @@
     "A01K27/00 Leads or collars, e.g. for dogs": 0.0,
     "A01K29/00 Other apparatus for animal husbandry": 0.67
   },
-  "364f55a63655fb9ad1a229658a86958b4da6447a80b4ed62722e18280daff446": {
+  "e9edf904d22adb353f501ea2c043a0c0a4d5e77d30a07718827441a5cc85c5b5": {
     "C06.405.117 Esophageal Diseases": 0.0,
     "C06.405.205 Gastroenteritis": 0.02,
     "C06.405.227 Gastrointestinal Hemorrhage": 0.0,
@@ -191,7 +191,7 @@
     "C06.405.874 Tuberculosis, Gastrointestinal": 0.0,
     "C06.405.937 Visceral Prolapse": 0.0
   },
-  "3dd361a9c58b122f2f6392e2041c57d62cbc227d9b1550db9f43e0ac39e9a01d": {
+  "e6432c0daefd0aad35a849420be9207ab3ac797466bc9eeb9d48fba6ee5a78a5": {
     "Bathroom Accessories": 0.01,
     "Business & Home Security": 0.0,
     "Decor": 0.66,
@@ -214,19 +214,19 @@
     "Umbrella Sleeves & Cases": 0.0,
     "Wood Stoves": 0.0
   },
-  "3f725364df289a6c7da087ed35daefe5da25194869c9a063c11b63cc920850b2": {
+  "2a00a222a22f51a44ddc7e39765d1fb80077b5e2fa0b6a04aa1e8a5d3fe249f5": {
     "C06.405.469.363.700 Enterocolitis, Necrotizing": 0.72,
     "C06.405.469.363.750 Enterocolitis, Neutropenic": 0.13,
     "C06.405.469.363.800 Enterocolitis, Pseudomembranous": 0.15
   },
-  "40f64839cc5ef242871f08954cee2ad81d5a7221ea9195768c6b97146e242918": {
+  "13afbd065c283bdede9d2cac66e55d4264bae2d18ef65369cafaf72c408e6b99": {
     "F01 MACHINES OR ENGINES IN GENERAL ENGINE PLANTS IN GENERAL STEAM ENGINES": 0.0,
     "F15 FLUID-PRESSURE ACTUATORS HYDRAULICS OR PNEUMATICS IN GENERAL": 0.0,
     "F21 LIGHTING": 0.0,
     "F41 WEAPONS": 0.0,
     "F99 SUBJECT MATTER NOT OTHERWISE PROVIDED FOR IN THIS SECTION": 1.0
   },
-  "504c43a029bb6adccf4b8b8d943638bc59d7a26928326275ec84f9239865d56e": {
+  "033cef184901c57196dfac995411738a5ff2ef75557dcfc9be69ea4c694ae8ae": {
     "Cat Condos & Houses": 0.0,
     "Cat Perches & Shelves": 0.03,
     "Cat Scratchers & Scratching Posts": 0.0,
@@ -235,7 +235,7 @@
     "Cat Window Beds & Perches": 0.97,
     "Outdoor Cat Houses": 0.0
   },
-  "53392101b393ae2af69472123ebec046d45517007f97619def85aa86f9ae2ebe": {
+  "9e607c64c89a4e4eb304aa58c8cbb11ed22868f33eac01f7d7f8ea48e5aae0d5": {
     "C06.405.205.099 Appendicitis": 0.0,
     "C06.405.205.200 Cholera Morbus": 0.0,
     "C06.405.205.265 Colitis": 0.0,
@@ -249,18 +249,18 @@
     "C06.405.205.798 Mucositis": 0.0,
     "C06.405.205.865 Proctitis": 0.0
   },
-  "5495ea66c2ffdbae8012fe5860a3ca9ff24b17f31a14ef618270181e735ded5b": {
+  "c93c1b1852662843779c5b29cf2ea6b9ad1b18cff7d71474a33b7dac48670592": {
     "F99Z99/00 Subject matter not otherwise provided for in this section": 1.0
   },
-  "5712ae4d9565ba4cf02a3e499ca866e4e73cf99cbce94c0b1143e6c7470c9e35": {
+  "eefcbd2896a4ce75547c9bc1b8180021bd9dcdaf07a14c96642d138f81aa5b50": {
     "Live Animals": 0.01,
     "Pet Supplies": 0.99
   },
-  "59dac28f0bbb5a58e608134fe6acd9b4ea7cd85602825156b015130a25637d84": {
+  "2297ea9f4577273d1838f26558bffe7e618c311a707a0afb8317ee72eb892e93": {
     "C06.405.469.432.249 Colitis, Ulcerative": 0.0,
     "C06.405.469.432.500 Crohn Disease": 1.0
   },
-  "628fc93382bde12287947284bc92a09e7c19497489ed20e67f61d920dbd72501": {
+  "b4a273b381a07c652de3c388cc6451b672f54acd0bd33c5150125281b6031f36": {
     "C06.405.469.110 Cecal Diseases": 0.0,
     "C06.405.469.158 Colonic Diseases": 0.0,
     "C06.405.469.275 Duodenal Diseases": 0.0,
@@ -287,19 +287,19 @@
     "C06.405.469.860 Rectal Diseases": 0.0,
     "C06.405.469.965 Zollinger-Ellison Syndrome": 0.0
   },
-  "63bd45c2a05993df72a46a344f71a842e36cf70ba9353cf81c75e983e304d5aa": {
+  "1d4f9013950e4eec03471a0b7f72b9b0248497cb362fb18e4cfd7975ba5cbc43": {
     "E99Z SUBJECT MATTER NOT OTHERWISE PROVIDED FOR IN THIS SECTION": 1.0
   },
-  "6c0a40d1142f6945d830e689d7c222de6ccb22f4683aee999af873ce868e9f69": {
+  "5330185ee94e3449466073bb06b741680b59f7147f17c1fa625b95b30bfad617": {
     "E99Z99/00 Subject matter not otherwise provided for in this section": 1.0
   },
-  "7b97c0611bbe9fe6bf5b30b4749a02cd449c3760233f23d564078f7cbff1f717": {
+  "7937b254d9cd850edca59b606b2ac9e72667faf13c190cca7b137331399ae1cb": {
     "N01.224 Demography": 0.0,
     "N01.400 Health": 1.0,
     "N01.600 Population": 0.0,
     "N01.824 Socioeconomic Factors": 0.0
   },
-  "8a0f7cc91a118769d6f1a875ab6513dc5dc67c467b85908103e89ef365249ad8": {
+  "1a5e3583a8442014dc9b52abfee3acf58ef00f3f182f7c9bd7232b7356a0fce1": {
     "C20.111 Autoimmune Diseases": 1.0,
     "C20.306 Erythroblastosis, Fetal": 0.0,
     "C20.425 Glomerulonephritis, Membranoproliferative": 0.0,
@@ -312,7 +312,7 @@
     "C20.841 Purpura, Thrombocytopenic": 0.0,
     "C20.920 Transfusion Reaction": 0.0
   },
-  "9f51b90c2bf4a578ba25572cefa62ab771bbb2e42cf1fbe5f325f841f2d651b0": {
+  "1b58eb0e4d19eea356a952e60c1d98f94a9c58c8d9fd5a8add3a71ad795083cd": {
     "C01 Infections": 0.0,
     "C04 Neoplasms": 0.0,
     "C05 Musculoskeletal Diseases": 0.0,
@@ -337,7 +337,7 @@
     "C25 Chemically-Induced Disorders": 0.0,
     "C26 Wounds and Injuries": 0.0
   },
-  "ab2f88300043f996ff1ef01b39c7d712b11daae46d890d23ddca8b7ae5499a9b": {
+  "fdb8580c658f4a0a1f1f9e0bc1f57d187474795947e57f248e35d8a7c048e7df": {
     "A01B SOIL WORKING IN AGRICULTURE OR FORESTRY PARTS, DETAILS, OR ACCESSORIES OF AGRICULTURAL MACHINES OR IMPLEMENTS, IN GENERAL making or covering furrows or holes for sowing, planting or manuring A01C5/00 ; mowers convertible to soil working apparatus or capable of soil working A01D42/04 ; mowers combined with soil working implements A01D43/12 ; soil working for engineering purposes E01 , E02 , E21": 0.0,
     "A01C PLANTING SOWING FERTILISING parts, details or accessories of agricultural machines or implements, in general A01B51/00 - A01B75/00": 0.0,
     "A01D HARVESTING MOWING": 0.0,
@@ -351,11 +351,11 @@
     "A01N PRESERVATION OF BODIES OF HUMANS OR ANIMALS OR PLANTS OR PARTS THEREOF preservation of food or foodstuff A23 BIOCIDES, e.g. AS DISINFECTANTS, AS PESTICIDES OR AS HERBICIDES preparations for medical, dental or toiletry purposes which kill or prevent the growth or proliferation of unwanted organisms A61K PEST REPELLANTS OR ATTRACTANTS PLANT GROWTH REGULATORS": 0.0,
     "A01P BIOCIDAL, PEST REPELLANT, PEST ATTRACTANT OR PLANT GROWTH REGULATORY ACTIVITY OF CHEMICAL COMPOUNDS OR PREPARATIONS": 0.0
   },
-  "ac164948b0241ec95bbb42db3b74e8adc5918f53576e2d4c073e4e3b8a168d35": {
+  "cf0f305776ae127043d0c3bd718274da0895e71d889cc3b393a92545c33bb3ec": {
     "Bookcases & Standing Shelves": 0.0,
     "Wall Shelves & Ledges": 1.0
   },
-  "ada1c75bc79c990a08c8f1c0361790e4f4b87073ea0decb7b6e694c2b801d55c": {
+  "653a2f84489d6db7882e45aa0b2f0e238c0a12148cf536556742e7b54fa258e1": {
     "Bed & Bed Frame Accessories": 0.49,
     "Beds & Bed Frames": 0.51,
     "Footboards": 0.0,
@@ -363,19 +363,19 @@
     "Mattress Foundations": 0.0,
     "Mattresses": 0.0
   },
-  "b07c3bff097d645b6662cdf6fab83fc3f5d94e4d272661faaa0bc6766b2ec960": {
+  "76c00ff0c863d9d7baec77fdbbab95f816a689301c4913aaa2511f51e62c1118": {
     "A01 AGRICULTURE FORESTRY ANIMAL HUSBANDRY HUNTING TRAPPING FISHING": 0.94,
     "A21 BAKING EDIBLE DOUGHS": 0.0,
     "A41 WEARING APPAREL": 0.0,
     "A61 MEDICAL OR VETERINARY SCIENCE HYGIENE": 0.02,
     "A99 SUBJECT MATTER NOT OTHERWISE PROVIDED FOR IN THIS SECTION": 0.04
   },
-  "c98416d3b5d1da704a9521dc0495112a3a85f9179e0a9646e5d4764851cb81ff": {
+  "915f9037403b47c3a69fb6a78c3e323a566094ffc06e084489ba344563c92f8d": {
     "A01K29/002 for monitoring or measuring size or weight of the animal, e.g. monitoring growth": 0.01,
     "A01K29/004 for influencing biological activity": 0.97,
     "A01K29/005 Monitoring or measuring activity": 0.02
   },
-  "d0b04dd17fcd12a8c153ed6e42949dca659b302f58cee45df058a92d7ebfab2c": {
+  "31800cdfeceeb186458852ef995bd155ad4247522dba602fc0c8588ed380af06": {
     "Animals & Pet Supplies": 0.69,
     "Apparel & Accessories": 0.0,
     "Arts & Entertainment": 0.0,
@@ -403,7 +403,7 @@
     "Uncategorized": 0.0,
     "Vehicles & Parts": 0.0
   },
-  "e3bda9d48066dee200026649038fe618ad800de9117bf7cee3a2e86652837e49": {
+  "73b0c38b92f1b0a02fc243d0104111fb678b06c2e5f1132f348813465797792b": {
     "A Anatomy": 0.0,
     "B Organisms": 0.0,
     "C Diseases": 0.93,
@@ -421,11 +421,11 @@
     "V Publication Characteristics": 0.0,
     "Z Geographicals": 0.0
   },
-  "e62849a9c9ef90c1a38b01cfc5ffc01065f8127004668a1ad7925f762ec9a0f6": {
+  "b3690eafbbfb7d33f03df8f226b79e4cd20ce39cf56c7a0424e24e012ebfc991": {
     "C06.405.205.731.249 Colitis, Ulcerative": 0.0,
     "C06.405.205.731.500 Crohn Disease": 1.0
   },
-  "eac185aa5a4c83d811d65dbb94f0d1e68766ce4c6ec7b3ef76b21b7f64535ee4": {
+  "da18f0b06a6dbbbc4f13c69b73ed91bbd76b7f6e6038b131a86f3afa1d412082": {
     "C06.130 Biliary Tract Diseases": 0.0,
     "C06.198 Digestive System Abnormalities": 0.01,
     "C06.267 Digestive System Fistula": 0.0,
@@ -435,7 +435,7 @@
     "C06.689 Pancreatic Diseases": 0.0,
     "C06.844 Peritoneal Diseases": 0.0
   },
-  "ef3203c7a7ef6acfb03dfaca28af7b46fe7c0a6c6d0977f889a5ba93f258f402": {
+  "c905212f7bc01392d5d0a71d424a5b7f926994a899d90c42f2a7a4bd8bbf7765": {
     "Cat Food": 0.0,
     "Cat Furniture": 0.94,
     "Cat Furniture Accessories": 0.06,
@@ -443,7 +443,7 @@
     "Cat Toys": 0.0,
     "Cat Treats": 0.0
   },
-  "f203813e0b05902de80cf6b9596614dd897e10039ede68996421ed89998d0caf": {
+  "55ad53601215d260cb66864130d4493a0c506f47adca41e9aee1f8aa321e0d37": {
     "Baskets": 0.0,
     "Bolster Beds": 0.04,
     "Caves": 0.01,
@@ -458,7 +458,7 @@
     "Radiator Beds": 0.21,
     "Towers": 0.01
   },
-  "f5f9a2fee0b45c1e38e5aad5d65a242dae94fea9f42a44e3cc43e694129bd342": {
+  "28cb2b5338d7885a1e103dfaa5bfe25b58b19f47938ecd1e1a6693c55078dc1e": {
     "Baby & Toddler Furniture": 0.0,
     "Beds & Accessories": 0.39,
     "Benches": 0.0,
@@ -484,7 +484,7 @@
     "Table Accessories": 0.0,
     "Tables": 0.0
   },
-  "f778d889e951f233ae69caf898553b9b35a63d0bcd60bb9346f5450be16f8aff": {
+  "eebe496aba80718b917e0f5a7b48394258c2a977c07ee2fc40eff0fff0aaa0fb": {
     "E01 Diagnosis": 0.77,
     "E02 Therapeutics": 0.22,
     "E03 Anesthesia and Analgesia": 0.0,
@@ -493,7 +493,7 @@
     "E06 Dentistry": 0.0,
     "E07 Equipment and Supplies": 0.0
   },
-  "fc02bd2e78869bc8fa79583af5fab9d070f29d15e3528f4505e76dae06f744c1": {
+  "9866f8e285c42b853759716c56914990dde058b7e151fda07acde93630932660": {
     "N01 Population Characteristics": 0.3,
     "N02 Health Care Facilities Workforce and Services": 0.07,
     "N03 Health Care Economics and Organizations": 0.04,
@@ -501,7 +501,7 @@
     "N05 Health Care Quality, Access, and Evaluation": 0.3,
     "N06 Environment and Public Health": 0.22
   },
-  "fdf6a19ef2fdca9afeede1ee4b9ce4b32a78a84e86c02f8898365840bee3dda4": {
+  "e3c9bf7c0c1ec6c0ab837c892eb82f30cf50514ad7dc18b9b990561343d40679": {
     "A HUMAN NECESSITIES": 0.55,
     "B PERFORMING OPERATIONS TRANSPORTING": 0.02,
     "C CHEMISTRY METALLURGY": 0.0,

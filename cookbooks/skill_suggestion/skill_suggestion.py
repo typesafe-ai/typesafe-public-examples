@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = ["anthropic", "matplotlib", "typesafe-sdk>=0.7.0", "ipython",
-#                 "cooksafe>=0.3.0,<0.4.0"]
+#                 "cooksafe>=0.4.0,<0.5.0"]
 # ///
 
 # %% [markdown]
@@ -82,7 +82,7 @@
 # Install the TypeSafe client, the Anthropic client, and the shared cookbook helpers:
 #
 # ```bash
-# pip install anthropic matplotlib ipython 'cooksafe>=0.3.0,<0.4.0'
+# pip install anthropic matplotlib ipython 'cooksafe>=0.4.0,<0.5.0'
 # ```
 #
 # With uv, `uv run skill_suggestion.py` installs the dependencies for you.
@@ -163,7 +163,7 @@ agent = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY", "cache-o
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/skill_suggestion"
 )
 
@@ -192,7 +192,7 @@ json_cache = JsonCache(CACHE)
 # [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) at one pinned
 # commit. Each record holds a skill's name and category, the description as the index shows
 # it, the full description, and the opening of its `SKILL.md`. The skills' licences are in
-# [`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/skill_suggestion/DATA_LICENSE.md).
+# [`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/skill_suggestion/DATA_LICENSE.md).
 #
 # The index below, and the instructions above it in the prompt, are copied from Hermes.
 
@@ -358,7 +358,7 @@ TOOLS = [
 
 @json_cache
 def run_turn(
-    arm: str, roster: str, tools_json: str, request: str, suggestion: str, agent_model: str
+    arm: str, roster: str, tools: list, request: str, suggestion: str, agent_model: str
 ) -> dict:
     """One measured turn. ``arm`` is in the key so each arm samples independently."""
     system = [{"type": "text", "text": roster, "cache_control": {"type": "ephemeral"}}]
@@ -368,7 +368,7 @@ def run_turn(
         model=agent_model,
         max_tokens=1024,
         system=system,
-        tools=json.loads(tools_json),
+        tools=tools,
         messages=[{"role": "user", "content": request}],
     )
     return {
@@ -399,7 +399,7 @@ def run_arm(arm: str, suggestions: dict[str, str]) -> dict[str, dict]:
             lambda t: run_turn(
                 arm,
                 CATALOG_PROMPT,
-                json.dumps(TOOLS),
+                TOOLS,
                 t,
                 suggestions.get(t, ""),
                 agent_model=AGENT_MODEL,
@@ -503,10 +503,8 @@ def build_state(request: str) -> dict:
     return {"request": request, "recent_context": ""}
 
 
-def as_json(questions: dict) -> str:
-    return json.dumps(
-        {key: q.model_dump(mode="json", exclude_none=True) for key, q in questions.items()}
-    )
+def as_dicts(questions: dict) -> dict:
+    return {key: q.model_dump(mode="json", exclude_none=True) for key, q in questions.items()}
 
 
 def wide_questions() -> dict:
@@ -523,12 +521,12 @@ def wide_questions() -> dict:
 
 
 @json_cache
-def rank_wide(request: str, questions_json: str, model: str) -> dict:
+def rank_wide(request: str, questions: dict, model: str) -> dict:
     """Request 1: rank all 194 skills, and score the request for whether a skill applies."""
     started = perf_counter()
     response = client.system_one(
         state=build_state(request),
-        questions=json.loads(questions_json),
+        questions=questions,
         model=model,
     )
     ranked = sorted(
@@ -551,7 +549,7 @@ def rank_wide(request: str, questions_json: str, model: str) -> dict:
 
 def first_pass(request: str) -> dict:
     """Request 1, plus the three action answers averaged into ``action``."""
-    wide = rank_wide(request, as_json(wide_questions()), model=TYPESAFE_MODEL)
+    wide = rank_wide(request, as_dicts(wide_questions()), model=TYPESAFE_MODEL)
     oriented = [(1.0 - v) if k in INVERTED else v for k, v in wide["values"].items()]
     return {**wide, "action": sum(oriented) / len(oriented)}
 
@@ -642,12 +640,12 @@ def rerank_questions(names: tuple[str, ...], excerpt: int) -> dict:
 
 
 @json_cache
-def rerank(request: str, questions_json: str, model: str) -> dict:
+def rerank(request: str, questions: dict, model: str) -> dict:
     """Request 2: the same Choice over a shortlist, plus one absolute noul per candidate."""
     started = perf_counter()
     response = client.system_one(
         state=build_state(request),
-        questions=json.loads(questions_json),
+        questions=questions,
         model=model,
     )
     return {
@@ -668,7 +666,7 @@ for request in DEMO:
         continue
     shortlist = tuple(name for name, _ in wide["ranked"][:SHORTLIST])
     result = rerank(
-        request, as_json(rerank_questions(shortlist, EXCERPT_CHARS)), model=TYPESAFE_MODEL
+        request, as_dicts(rerank_questions(shortlist, EXCERPT_CHARS)), model=TYPESAFE_MODEL
     )
     best = max(result["fits"].values())
     verdict = result["winner"] if best >= FITS_THRESHOLD else "nothing fits"
@@ -706,7 +704,7 @@ def suggest(request: str) -> tuple[str, ...]:
         return ()
     shortlist = tuple(name for name, _ in wide["ranked"][:SHORTLIST])
     result = rerank(
-        request, as_json(rerank_questions(shortlist, EXCERPT_CHARS)), model=TYPESAFE_MODEL
+        request, as_dicts(rerank_questions(shortlist, EXCERPT_CHARS)), model=TYPESAFE_MODEL
     )
     if max(result["fits"].values()) < FITS_THRESHOLD:
         return ()
@@ -797,7 +795,7 @@ moved = [
         run_turn(
             "TypeSafe",
             CATALOG_PROMPT,
-            json.dumps(TOOLS),
+            TOOLS,
             p["text"],
             arms["TypeSafe"][p["text"]],
             agent_model=AGENT_MODEL,

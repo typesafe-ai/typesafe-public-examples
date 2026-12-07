@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = ["typesafe-sdk>=0.7.0", "ipython", "polars", "matplotlib", "numpy",
-#                 "cooksafe>=0.3.0,<0.4.0"]
+#                 "cooksafe>=0.4.0,<0.5.0"]
 # ///
 
 # %% [markdown]
@@ -51,7 +51,7 @@
 # ## Setup
 #
 # ```bash
-# pip install ipython polars matplotlib numpy 'cooksafe>=0.3.0,<0.4.0'
+# pip install ipython polars matplotlib numpy 'cooksafe>=0.4.0,<0.5.0'
 # ```
 #
 # With uv, `uv run function_calling.py` installs the dependencies for you.
@@ -60,7 +60,7 @@
 # request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel. The code below
 # downloads `trader.py`, which holds the ten functions, with `spec.json` and the price bars,
 # from
-# [typesafe-public-examples](https://github.com/typesafe-ai/typesafe-public-examples/tree/pub-20261126-cfe720/cookbooks/function_calling)
+# [typesafe-public-examples](https://github.com/typesafe-ai/typesafe-public-examples/tree/pub-20261207-13724b/cookbooks/function_calling)
 # unless they are already on disk. The code that reads a signature and a spec and makes the
 # call is all on this page.
 #
@@ -83,7 +83,7 @@ from IPython.display import Markdown, display
 from typesafe_sdk import SystemOneResponse, TypeSafeClient
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/function_calling"
 )
 for name in ["trader.py", "spec.json", "bars.parquet"]:
@@ -136,8 +136,8 @@ json_cache = JsonCache(CACHE)
 
 
 @json_cache
-def _system_one(state: str, questions: str, model: str) -> dict:
-    response = typesafe.system_one(state=state, questions=json.loads(questions), model=model)
+def _system_one(state: str, questions: dict, model: str) -> dict:
+    response = typesafe.system_one(state=state, questions=questions, model=model)
     return {
         "answers": {k: a.model_dump(mode="json") for k, a in response.answers.items()},
         "usage": response.usage.model_dump(mode="json"),
@@ -148,7 +148,8 @@ class Client:
     """The `system_one` the dispatcher calls, with every answer cached in CACHE."""
 
     def system_one(self, state, questions: dict, model: str) -> SystemOneResponse:
-        raw = _system_one(str(state), json.dumps(questions, sort_keys=True), model=model)
+        sorted_questions = json.loads(json.dumps(questions, sort_keys=True))
+        raw = _system_one(str(state), sorted_questions, model=model)
         return SystemOneResponse.model_validate({**raw, "model": model})
 
 

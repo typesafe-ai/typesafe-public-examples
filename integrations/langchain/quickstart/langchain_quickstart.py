@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["langchain-typesafe==0.1.0", "ipython", "cooksafe>=0.3.0,<0.4.0"]
+# dependencies = ["langchain-typesafe==0.1.0", "ipython", "cooksafe>=0.4.0,<0.5.0"]
 # ///
 
 # %% [markdown]
@@ -33,7 +33,7 @@
 # Requires Python 3.11 or later.
 #
 # ```bash
-# pip install 'langchain-typesafe==0.1.0' ipython 'cooksafe>=0.3.0,<0.4.0'
+# pip install 'langchain-typesafe==0.1.0' ipython 'cooksafe>=0.4.0,<0.5.0'
 # ```
 #
 # With uv, `uv run langchain_quickstart.py` installs the dependencies for you.
@@ -69,7 +69,7 @@ TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest,
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261203-7f3063/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "integrations/langchain/quickstart"
 )
 

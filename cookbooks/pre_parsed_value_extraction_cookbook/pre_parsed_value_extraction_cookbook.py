@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = ["typesafe-sdk>=0.7.0", "ipython", "phonenumbers",
-#                 "cooksafe>=0.3.0,<0.4.0"]
+#                 "cooksafe>=0.4.0,<0.5.0"]
 # ///
 
 # %% [markdown]
@@ -44,7 +44,7 @@
 # ## Setup
 #
 # ```bash
-# pip install ipython phonenumbers 'cooksafe>=0.3.0,<0.4.0'
+# pip install ipython phonenumbers 'cooksafe>=0.4.0,<0.5.0'
 # ```
 #
 # With uv, `uv run pre_parsed_value_extraction_cookbook.py` installs the dependencies for
@@ -92,7 +92,7 @@ ts = TypeSafeClient(
 
 # %%
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/pre_parsed_value_extraction_cookbook"
 )
 

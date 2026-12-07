@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = ["pydantic-ai-slim[typesafe]==2.71.0", "nest-asyncio2", "ipython",
-#                 "cooksafe>=0.3.0,<0.4.0"]
+#                 "cooksafe>=0.4.0,<0.5.0"]
 # ///
 
 # %% [markdown]
@@ -30,7 +30,7 @@
 # Requires Python 3.11 or later.
 #
 # ```bash
-# pip install 'pydantic-ai-slim[typesafe]==2.71.0' nest-asyncio2 ipython 'cooksafe>=0.3.0,<0.4.0'
+# pip install 'pydantic-ai-slim[typesafe]==2.71.0' nest-asyncio2 ipython 'cooksafe>=0.4.0,<0.5.0'
 # ```
 #
 # With uv, `uv run pydantic_ai_quickstart.py` installs the dependencies for you.
@@ -78,7 +78,7 @@ os.environ.setdefault("TYPESAFE_API_KEY", "cache-only")
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261203-d36583/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "integrations/pydantic-ai/quickstart"
 )
 
@@ -214,7 +214,7 @@ def as_json(questions) -> dict:
 
 
 @json_cache
-def _triage(message: str, questions: str, fields: str, model: str) -> dict:
+def _triage(message: str, questions: dict, fields: dict, model: str) -> dict:
     result = agent.run_sync(message, model=f"typesafe:{model}")
     return {
         "output": result.output.model_dump(mode="json"),
@@ -224,8 +224,8 @@ def _triage(message: str, questions: str, fields: str, model: str) -> dict:
 
 def triage(message: str) -> dict:
     """Run the agent on one message; return its output and Jev's details as plain JSON."""
-    questions = json.dumps(as_json(jev_request(message).questions))
-    fields = json.dumps({name: repr(field) for name, field in Triage.model_fields.items()})
+    questions = as_json(jev_request(message).questions)
+    fields = {name: repr(field) for name, field in Triage.model_fields.items()}
     return _triage(message, questions, fields, model=TYPESAFE_MODEL)
 
 

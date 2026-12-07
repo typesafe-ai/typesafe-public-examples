@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = ["matplotlib", "typesafe-sdk>=0.7.0", "ipython",
-#                 "cooksafe>=0.3.0,<0.4.0"]
+#                 "cooksafe>=0.4.0,<0.5.0"]
 # ///
 
 # %% [markdown]
@@ -56,7 +56,7 @@
 # ## Setup
 #
 # ```bash
-# pip install matplotlib ipython 'cooksafe>=0.3.0,<0.4.0'
+# pip install matplotlib ipython 'cooksafe>=0.4.0,<0.5.0'
 # ```
 #
 # With uv, `uv run entity_alignment.py` installs the dependencies for you.
@@ -65,8 +65,8 @@
 # published without an API key; to run live, set `DOWNLOAD_CACHE = False` and delete that
 # file. To change a request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel.
 #
-# [pairs]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/entity_alignment/candidate_pairs.json
-# [license-data]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261126-cfe720/cookbooks/entity_alignment/DATA_LICENSE.md
+# [pairs]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/entity_alignment/candidate_pairs.json
+# [license-data]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/entity_alignment/DATA_LICENSE.md
 #
 # Numbers below came from `jev-1.14.0` on 2026-10-16.
 
@@ -108,7 +108,7 @@ client = TypeSafeClient(
 
 # %%
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/entity_alignment"
 )
 
@@ -154,7 +154,7 @@ json_cache = JsonCache(CACHE)
 # %%
 DATA = Path("candidate_pairs.json")
 DATA_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/entity_alignment/candidate_pairs.json"
 )
 if not DATA.exists():
@@ -239,11 +239,10 @@ QUESTIONS = {
 
 
 @json_cache
-def score(state_json: str, questions_json: str, model: str) -> dict:
+def score(state: dict, questions: dict, model: str) -> dict:
     """One request about one candidate pair -> the score plus the three noul answers."""
-    questions = json.loads(questions_json)
     response = client.system_one(
-        state=json.loads(state_json),
+        state=state,
         questions=questions,
         model=model,
     )
@@ -261,7 +260,7 @@ def score(state_json: str, questions_json: str, model: str) -> dict:
 def score_pair(pair: dict) -> dict:
     state = {"entity_a": pair["entity_a"], "entity_b": pair["entity_b"]}
     questions = {k: q.model_dump(mode="json", exclude_none=True) for k, q in QUESTIONS.items()}
-    return score(json.dumps(state), json.dumps(questions), model=TYPESAFE_MODEL)
+    return score(state, questions, model=TYPESAFE_MODEL)
 
 
 def route(score_value: float) -> str:

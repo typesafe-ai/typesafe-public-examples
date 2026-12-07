@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = ["typesafe-sdk>=0.7.0", "ipython",
-#                 "cooksafe>=0.3.0,<0.4.0"]
+#                 "cooksafe>=0.4.0,<0.5.0"]
 # ///
 
 # %% [markdown]
@@ -39,7 +39,7 @@
 # ## Setup
 #
 # ```bash
-# pip install ipython 'cooksafe>=0.3.0,<0.4.0'
+# pip install ipython 'cooksafe>=0.4.0,<0.5.0'
 # ```
 #
 # With uv, `uv run autoformat.py` installs the dependencies for you.
@@ -48,7 +48,6 @@
 # request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel.
 
 # %%
-import json
 import os
 import re
 import urllib.request
@@ -79,7 +78,7 @@ client = TypeSafeClient(
 
 # %%
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261126-cfe720/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
     "cookbooks/autoformat"
 )
 
@@ -174,10 +173,8 @@ def join_question(i: int) -> Noul:
     )
 
 
-def as_json(questions: dict) -> str:
-    return json.dumps(
-        {k: q.model_dump(mode="json", exclude_none=True) for k, q in questions.items()}
-    )
+def as_dicts(questions: dict) -> dict:
+    return {k: q.model_dump(mode="json", exclude_none=True) for k, q in questions.items()}
 
 
 def stitch_questions(make) -> dict:
@@ -185,10 +182,10 @@ def stitch_questions(make) -> dict:
 
 
 @json_cache
-def stitch(state: str, questions_json: str, model: str) -> dict:
+def stitch(state: str, questions: dict, model: str) -> dict:
     started = perf_counter()
     response = client.system_one(
-        state=state, questions=json.loads(questions_json), model=model
+        state=state, questions=questions, model=model
     )
     return {
         "joins": [
@@ -201,7 +198,7 @@ def stitch(state: str, questions_json: str, model: str) -> dict:
 
 
 result = stitch(
-    tag(LINES, "L"), as_json(stitch_questions(join_question)), model=TYPESAFE_MODEL
+    tag(LINES, "L"), as_dicts(stitch_questions(join_question)), model=TYPESAFE_MODEL
 )
 print(f"{sum(1 for l in LINES if not l['gap']) - 1} pair questions, one request, "
       f"{result['seconds']}s")
@@ -309,9 +306,8 @@ def classify_questions(texts: list[str]) -> dict:
 
 
 @json_cache
-def classify(texts: list[str], gaps: list[bool], questions_json: str, model: str) -> dict:
+def classify(texts: list[str], gaps: list[bool], questions: dict, model: str) -> dict:
     tagged = tag([{"text": t, "gap": g} for t, g in zip(texts, gaps)], "B")
-    questions = json.loads(questions_json)
     started = perf_counter()
     response = client.system_one(state=tagged, questions=questions, model=model)
     judgments = []
@@ -339,7 +335,7 @@ def classify(texts: list[str], gaps: list[bool], questions_json: str, model: str
 
 texts = [b["text"] for b in blocks]
 classified = classify(
-    texts, [b["gap"] for b in blocks], as_json(classify_questions(texts)), model=TYPESAFE_MODEL
+    texts, [b["gap"] for b in blocks], as_dicts(classify_questions(texts)), model=TYPESAFE_MODEL
 )
 for block, judgment in zip(blocks, classified["judgments"]):
     block.update(judgment)
@@ -473,7 +469,7 @@ def naive_join_question(i: int) -> Noul:
 
 
 naive = stitch(
-    tag(LINES, "L"), as_json(stitch_questions(naive_join_question)), model=TYPESAFE_MODEL
+    tag(LINES, "L"), as_dicts(stitch_questions(naive_join_question)), model=TYPESAFE_MODEL
 )
 print(f"{'':14}{'mid-sentence':>13}{'same paragraph':>16}")
 for i in (15, 16, 17, 20, 21):
