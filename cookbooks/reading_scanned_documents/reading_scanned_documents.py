@@ -117,7 +117,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-1fd3b0/"
     "cookbooks/reading_scanned_documents"
 )
 
@@ -179,8 +179,7 @@ def ask(page_sha: str, questions: dict, model: str) -> dict:
 def ask_page(questions: dict) -> dict:
     if not questions:  # nothing to ask, such as a page with no rows found
         return {"answers": {}}
-    sorted_questions = json.loads(json.dumps(questions, sort_keys=True))
-    return ask(PAGE_SHA, sorted_questions, model=TYPESAFE_MODEL)
+    return ask(PAGE_SHA, questions, model=TYPESAFE_MODEL)
 
 
 # %% [markdown]

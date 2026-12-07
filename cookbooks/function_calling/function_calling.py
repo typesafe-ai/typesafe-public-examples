@@ -20,7 +20,7 @@
 #     compare_returns(symbols=['NVDA', 'AMD', 'MSFT'], window='3mo')      confidence 0.93
 #
 # "show me apple daily with volume"
-#     plot_price(symbol='AAPL', resolution='1d', include_volume=True)     confidence 0.69
+#     plot_price(symbol='AAPL', resolution='1d', include_volume=True)     confidence 0.71
 #
 # "what tickers do you have"
 #     list_symbols()                                                     confidence 1.00
@@ -60,7 +60,7 @@
 # request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel. The code below
 # downloads `trader.py`, which holds the ten functions, with `spec.json` and the price bars,
 # from
-# [typesafe-public-examples](https://github.com/typesafe-ai/typesafe-public-examples/tree/pub-20261207-13724b/cookbooks/function_calling)
+# [typesafe-public-examples](https://github.com/typesafe-ai/typesafe-public-examples/tree/pub-20261207-7893ae/cookbooks/function_calling)
 # unless they are already on disk. The code that reads a signature and a spec and makes the
 # call is all on this page.
 #
@@ -83,7 +83,7 @@ from IPython.display import Markdown, display
 from typesafe_sdk import SystemOneResponse, TypeSafeClient
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-7893ae/"
     "cookbooks/function_calling"
 )
 for name in ["trader.py", "spec.json", "bars.parquet"]:
@@ -148,8 +148,7 @@ class Client:
     """The `system_one` the dispatcher calls, with every answer cached in CACHE."""
 
     def system_one(self, state, questions: dict, model: str) -> SystemOneResponse:
-        sorted_questions = json.loads(json.dumps(questions, sort_keys=True))
-        raw = _system_one(str(state), sorted_questions, model=model)
+        raw = _system_one(str(state), questions, model=model)
         return SystemOneResponse.model_validate({**raw, "model": model})
 
 

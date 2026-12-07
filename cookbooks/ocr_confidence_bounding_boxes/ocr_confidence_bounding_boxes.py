@@ -132,7 +132,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-1fd3b0/"
     "cookbooks/ocr_confidence_bounding_boxes"
 )
 
@@ -394,13 +394,10 @@ def check_crops(
 # %%
 def check_invoice(photo: str, values: dict) -> dict:
     first = find_fields(photo, as_dicts(page_questions(values)), model=TYPESAFE_MODEL)
-    regions = json.loads(
-        json.dumps({f: region_around(b) for f, b in first["boxes"].items()}, sort_keys=True)
-    )
+    regions = {f: region_around(b) for f, b in first["boxes"].items()}
     tight = zoom_fields(photo, regions, ZOOM_TASK,
                         as_dicts(zoom_questions(values)), GROW, model=TYPESAFE_MODEL)
-    boxes = json.loads(json.dumps(tight["boxes"], sort_keys=True))
-    shown = check_crops(photo, boxes, CROP_TASK,
+    shown = check_crops(photo, tight["boxes"], CROP_TASK,
                         as_dicts(crop_questions(values)), model=TYPESAFE_MODEL)
     return {
         field: {
