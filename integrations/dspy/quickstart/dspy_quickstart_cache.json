@@ -1,0 +1,95 @@
+{
+  "aa2a8b13209794ca26438a48f43f0ad441b523bce516d02d32479da66c13488f": {
+    "is_refund": {
+      "type": "noul",
+      "noul": 0.89
+    },
+    "topic": {
+      "type": "choice",
+      "choice": "card_payment",
+      "confidence": 0.44,
+      "probabilities": {
+        "card_payment": 0.63,
+        "transfer": 0.03,
+        "refund": 0.34
+      }
+    },
+    "upset": {
+      "type": "score",
+      "score": 0.01,
+      "confidence": 1.0,
+      "legend": {
+        "0": "Calm: a neutral question.",
+        "1": "Annoyed: unhappy but polite.",
+        "2": "Angry: upset or demanding."
+      },
+      "probabilities": {
+        "0": 1.0,
+        "1": 0.0,
+        "2": 0.0
+      }
+    }
+  },
+  "99e500bea17d3af123dc8202ae934771658fdfb979a12a799a86406ccb156ab6": {
+    "is_refund": {
+      "type": "noul",
+      "noul": 0.34
+    },
+    "topic": {
+      "type": "choice",
+      "choice": "card_payment",
+      "confidence": 0.55,
+      "probabilities": {
+        "card_payment": 0.7,
+        "transfer": 0.02,
+        "refund": 0.28
+      }
+    },
+    "upset": {
+      "type": "score",
+      "score": 0.01,
+      "confidence": 0.98,
+      "legend": {
+        "0": "Calm: a neutral question.",
+        "1": "Annoyed: unhappy but polite.",
+        "2": "Angry: upset or demanding."
+      },
+      "probabilities": {
+        "0": 0.99,
+        "1": 0.01,
+        "2": 0.0
+      }
+    }
+  },
+  "ff73b1871f822b40f2c65db90b2af568a16b81d2e8b6747b2b8c05d0b4781c49": {
+    "is_refund": {
+      "type": "noul",
+      "noul": 0.18
+    },
+    "topic": {
+      "type": "choice",
+      "choice": "card_payment",
+      "confidence": 1.0,
+      "probabilities": {
+        "card_payment": 1.0,
+        "transfer": 0.0,
+        "refund": 0.0
+      }
+    },
+    "upset": {
+      "type": "score",
+      "score": 0.68,
+      "confidence": 0.52,
+      "legend": {
+        "0": "Calm: a neutral question.",
+        "1": "Annoyed: unhappy but polite.",
+        "2": "Angry: upset or demanding."
+      },
+      "probabilities": {
+        "0": 0.32,
+        "1": 0.68,
+        "2": 0.0
+      }
+    }
+  }
+}
