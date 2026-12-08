@@ -8,7 +8,7 @@
 # %% [markdown]
 # # Re-ranking retrieval results with TypeSafe
 #
-# You have thousands of documents, and you need to find the one that answers a specific
+# Here we search thousands of court opinion passages for the one that answers a specific
 # question.
 #
 # First, use a quick method such as keyword matching to cut those thousands of candidates
@@ -204,7 +204,7 @@ client = TypeSafeClient(
 
 # %%
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
     "cookbooks/rerank_typesafe"
 )
 

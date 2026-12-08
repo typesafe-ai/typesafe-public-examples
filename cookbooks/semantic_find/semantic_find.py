@@ -8,10 +8,10 @@
 # %% [markdown]
 # # Line-by-line Search
 #
-# You have GitHub's Terms of Service and a plain-language question about it. You need the
-# lines that answer the question and a way to detect when the document has no answer. You
-# end up with `find()`, which returns the `exists` probability and one relevance score per
-# line.
+# Here we search GitHub's Terms of Service with a plain-language question. The search
+# returns the lines that answer the question, and detects when the document has no answer.
+# You end up with `find()`, which returns the `exists` probability and one relevance score
+# per line.
 #
 # ![A query scans a document and reveals an answer attached to the matching
 # line](semantic-find-hero.gif)
@@ -68,7 +68,7 @@ client = TypeSafeClient(
 
 # %%
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
     "cookbooks/semantic_find"
 )
 

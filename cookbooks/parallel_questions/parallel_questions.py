@@ -7,10 +7,10 @@
 # %% [markdown]
 # # Parallel questions: N questions in one call are cheap, fast, and statistically independent
 #
-# You have one document and N questions about it. You can send one request with all N
-# questions, or N requests with one question each. With Jev the answers come out the
-# same either way: each question is scored on its own against the document, so its answer
-# doesn't depend on what else is in the request.
+# There are two ways to ask Jev N questions about one document: one request with all N
+# questions, or N requests with one question each. The answers come out the same either
+# way: each question is scored on its own against the document, so its answer doesn't
+# depend on what else is in the request.
 #
 # To check that, we ask each question several times both ways (all N in one request, and
 # one question per request) and compare the run-to-run std dev: how far an answer moves
@@ -75,7 +75,7 @@ client = TypeSafeClient(
 
 # %%
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
     "cookbooks/parallel_questions"
 )
 

@@ -7,9 +7,8 @@
 # %% [markdown]
 # # Reading a scanned vaccination record with TypeSafe
 #
-# You have scanned vaccination records with no text layer, and you want Jev to check that
-# the information on each one is correct before a trip. Jev takes the image and answers a
-# set list of questions about it:
+# Here we use Jev to check a scanned vaccination record before a trip. The scan has no
+# text layer. Jev takes the image and answers a set list of questions about it:
 #
 # - a `Noul` question per vaccine: is it on the record?
 # - a `Box` question per vaccine: where is its row?
@@ -117,7 +116,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-1fd3b0/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
     "cookbooks/reading_scanned_documents"
 )
 

@@ -6,8 +6,8 @@
 # %% [markdown]
 # # Verifying LLM answers against their source
 #
-# You have an LLM answering questions from paragraphs you retrieved for it, and most of its
-# answers are right.
+# An LLM answers questions from paragraphs retrieved for it, and most of its answers are
+# right.
 #
 # Two kinds of mistake are common. The LLM gives an answer the paragraphs never state,
 # filling a missing step with a guess. Or it says the paragraphs don't answer the question
@@ -119,7 +119,7 @@ client = TypeSafeClient(
 llm = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", "cache-only"))
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-1fd3b0/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-65e3b4/"
     "cookbooks/verify_llm_outputs"
 )
 
