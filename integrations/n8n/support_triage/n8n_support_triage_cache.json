@@ -1,0 +1,807 @@
+{
+  "bc0f978c8683629665fdea4f18bfa5c2d610f88a41c9239fe1cc95f3b1d77f76": {
+    "queue": "product",
+    "route": {
+      "type": "choice",
+      "choice": "product",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 0,
+        "account": 0,
+        "product": 1
+      }
+    },
+    "risk": null
+  },
+  "3ab0fd65e5d93c0a8534d0be541910a7bef3cf2c113c51e659658e332eff4bd7": {
+    "queue": "returns",
+    "route": {
+      "type": "choice",
+      "choice": "returns",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 1,
+        "shipping": 0,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "c4510f491ff45ff95986ecb1770063bbe3bf91cda748bde0c1e54ec78870f4d5": {
+    "queue": "review",
+    "route": {
+      "type": "choice",
+      "choice": "account",
+      "confidence": 0.68,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 0.26,
+        "account": 0.74,
+        "product": 0
+      }
+    },
+    "risk": 0.03
+  },
+  "6c78ea27648f3ee32f9186139212ef846f574cce1fa91196019714f3a91b288f": {
+    "queue": "review",
+    "route": {
+      "type": "choice",
+      "choice": "shipping",
+      "confidence": 0.61,
+      "probabilities": {
+        "orders": 0.31,
+        "returns": 0,
+        "shipping": 0.69,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": 0.03
+  },
+  "f984f7a14ff47503e623d7a5c7299d19fef3b8d2cb4ab5b6c2bd5009bf084de8": {
+    "queue": "orders",
+    "route": {
+      "type": "choice",
+      "choice": "orders",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 1,
+        "returns": 0,
+        "shipping": 0,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "42081230b5e51545315e9847d7d66c54b94ad827fc13d8cd088d957b336a1920": {
+    "queue": "returns",
+    "route": {
+      "type": "choice",
+      "choice": "returns",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 1,
+        "shipping": 0,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "634810d1aa28fa2424f29c01865c65afd717bf5c4ed0e818c2e7e1afc560eabf": {
+    "queue": "review",
+    "route": {
+      "type": "choice",
+      "choice": "orders",
+      "confidence": 0.71,
+      "probabilities": {
+        "orders": 0.77,
+        "returns": 0,
+        "shipping": 0,
+        "account": 0,
+        "product": 0.23
+      }
+    },
+    "risk": 0.02
+  },
+  "29a819a9fcd0720a63633c077eda856a0ae86c1596f2e37aff0732d592057655": {
+    "queue": "shipping",
+    "route": {
+      "type": "choice",
+      "choice": "shipping",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 1,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "d0708589869c9dcc4719381a085eb3fcc13375698b89283e993ab8ee46d50756": {
+    "queue": "product",
+    "route": {
+      "type": "choice",
+      "choice": "product",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 0,
+        "account": 0,
+        "product": 1
+      }
+    },
+    "risk": null
+  },
+  "50933190f450858be6778c705b79d6609d3e01e4f1818ee62a5009110e76d713": {
+    "queue": "orders",
+    "route": {
+      "type": "choice",
+      "choice": "orders",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 1,
+        "returns": 0,
+        "shipping": 0,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "7d4ec94fb992119fe2505f32e0aa24d4b0b4685eb0e025941dabc6c372f4738d": {
+    "queue": "account",
+    "route": {
+      "type": "choice",
+      "choice": "account",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 0,
+        "account": 1,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "dc01c2e3c1247089bceebdc1f358464fb5711ab67dac0cac8bf613af27e96882": {
+    "queue": "account",
+    "route": {
+      "type": "choice",
+      "choice": "account",
+      "confidence": 0.95,
+      "probabilities": {
+        "orders": 0.01,
+        "returns": 0,
+        "shipping": 0.03,
+        "account": 0.96,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "dbf084905ffcf83337224a7d0aa3ee740a1a6187109c4b80c1ab2b8cc1b5b65e": {
+    "queue": "account",
+    "route": {
+      "type": "choice",
+      "choice": "account",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 0,
+        "account": 1,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "c1bb4b03e9b8372e2a9aa2f3140b4ca7373432e96fece3c458c1c2f528efccd2": {
+    "queue": "orders",
+    "route": {
+      "type": "choice",
+      "choice": "orders",
+      "confidence": 0.99,
+      "probabilities": {
+        "orders": 0.99,
+        "returns": 0.01,
+        "shipping": 0,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "a3347ca5a0ad884169844e29affcb8b49b5fb801850fc2e044eeb21d091cea52": {
+    "queue": "account",
+    "route": {
+      "type": "choice",
+      "choice": "account",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 0,
+        "account": 1,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "8b1fa3e57801ec749f075a3fe566f1efc7453eb3b29b2f781fdb3aab369d5dda": {
+    "queue": "account",
+    "route": {
+      "type": "choice",
+      "choice": "account",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 0,
+        "account": 1,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "70e49fbefd0d54ae7d33d34320d020a2e9d9939698068bc8eada955d28810db4": {
+    "queue": "returns",
+    "route": {
+      "type": "choice",
+      "choice": "returns",
+      "confidence": 0.94,
+      "probabilities": {
+        "orders": 0.05,
+        "returns": 0.95,
+        "shipping": 0,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "a2819f01a307391460e23f6e1866f649688f213ffd7afd2cff3ef03266530be8": {
+    "queue": "shipping",
+    "route": {
+      "type": "choice",
+      "choice": "shipping",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 1,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "c94dd3ec9e0ba7bd992222ccb928f36de67719b87df7d111ce357420c575ae50": {
+    "queue": "shipping",
+    "route": {
+      "type": "choice",
+      "choice": "shipping",
+      "confidence": 0.94,
+      "probabilities": {
+        "orders": 0.05,
+        "returns": 0,
+        "shipping": 0.95,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "92519a413a90904ee5a13df0cf30511b9df25049a495d39af2eab3115dfa39eb": {
+    "queue": "returns",
+    "route": {
+      "type": "choice",
+      "choice": "returns",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 1,
+        "shipping": 0,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "906d23902523e87d78371353e6194e15b510b2b842f8f14ce451cfa598931e0e": {
+    "queue": "product",
+    "route": {
+      "type": "choice",
+      "choice": "product",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 0,
+        "account": 0,
+        "product": 1
+      }
+    },
+    "risk": null
+  },
+  "bb589ba7814d4fc97e1012d636ce9471236aed93a1bfb72d33d2368d9e333c5c": {
+    "queue": "orders",
+    "route": {
+      "type": "choice",
+      "choice": "orders",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 1,
+        "returns": 0,
+        "shipping": 0,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "b52c977dd55f9a45bad7c4b5227aad5202fa00e4b2d00d050bb7930c802c512c": {
+    "queue": "account",
+    "route": {
+      "type": "choice",
+      "choice": "account",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 0,
+        "account": 1,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "070a308dd8f645060d1994883ace9d1c79c8c9cb8da65175d58814b25d3298fb": {
+    "queue": "orders",
+    "route": {
+      "type": "choice",
+      "choice": "orders",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 1,
+        "returns": 0,
+        "shipping": 0,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "d15fc8930d62fed9dcb4ae6872c9dd65d5ec46b5ca81fc11f27d48f72f3ec27a": {
+    "queue": "orders",
+    "route": {
+      "type": "choice",
+      "choice": "orders",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 1,
+        "returns": 0,
+        "shipping": 0,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "9b780599d777f1e422dd70c787efc8c4b269f82bb97ac1cb949bb99adac1fc33": {
+    "queue": "returns",
+    "route": {
+      "type": "choice",
+      "choice": "returns",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 1,
+        "shipping": 0,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "934f3d7f66bbf86887f14e2f9166955e385c4b9337a85cc41146c51480a415ec": {
+    "queue": "orders",
+    "route": {
+      "type": "choice",
+      "choice": "orders",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 1,
+        "returns": 0,
+        "shipping": 0,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "a6d6283bbbb48c0db5871db79cd50981d22096da3af1728db3619296cb6308d2": {
+    "queue": "product",
+    "route": {
+      "type": "choice",
+      "choice": "product",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 0,
+        "account": 0,
+        "product": 1
+      }
+    },
+    "risk": null
+  },
+  "5c9a5a2b4a48c940d7e8b0a1215e4d53134f6dcfc7889c813c1021a3c86ec802": {
+    "queue": "account",
+    "route": {
+      "type": "choice",
+      "choice": "account",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 0,
+        "account": 1,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "1f2d9cca78e1cec4968560323b3c381c9ca74504e02c24a59fb5e3a49113941c": {
+    "queue": "review",
+    "route": {
+      "type": "choice",
+      "choice": "shipping",
+      "confidence": 0.39,
+      "probabilities": {
+        "orders": 0.49,
+        "returns": 0,
+        "shipping": 0.51,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": 0.05
+  },
+  "a56e74ea7ed500b86a1dd80d1c74e846da4415af0b99eb1fa44e9f32b19177d9": {
+    "queue": "shipping",
+    "route": {
+      "type": "choice",
+      "choice": "shipping",
+      "confidence": 0.96,
+      "probabilities": {
+        "orders": 0.03,
+        "returns": 0,
+        "shipping": 0.97,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "a7ec05ff4973ac16ef80d8f33d85b32eac3f62aa0014c030a0e84ebda4a54af2": {
+    "queue": "account",
+    "route": {
+      "type": "choice",
+      "choice": "account",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 0,
+        "account": 1,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "b662ba7f37c68bad60e264c3da86b3c5aa3ab6da87db7183e94ab9ab63960efa": {
+    "queue": "shipping",
+    "route": {
+      "type": "choice",
+      "choice": "shipping",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 1,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "0a5e23cd4c5447922174f519ad7b0624afea5bf8f19c25be97cadf4d0ead3b47": {
+    "queue": "orders",
+    "route": {
+      "type": "choice",
+      "choice": "orders",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 1,
+        "returns": 0,
+        "shipping": 0,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "1b54ac1a8f80e5db82b0aee1b68de2196eae699f030c8193c382ee9dc6186b3b": {
+    "queue": "shipping",
+    "route": {
+      "type": "choice",
+      "choice": "shipping",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 1,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "bda5bdb53a6bc7f6a990b839cc7bb22c3baf5a16e5500aab1153098a9091bc7f": {
+    "queue": "product",
+    "route": {
+      "type": "choice",
+      "choice": "product",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 0,
+        "account": 0,
+        "product": 1
+      }
+    },
+    "risk": null
+  },
+  "8836b38df563a76e06d7f8b75840c00e24d2261bc95d8aae6348acc127280f21": {
+    "queue": "returns",
+    "route": {
+      "type": "choice",
+      "choice": "returns",
+      "confidence": 0.89,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0.91,
+        "shipping": 0.09,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "be15ef88d78b5694efc28b7782415a5febda27d256873d0c9389d754aed19535": {
+    "queue": "returns",
+    "route": {
+      "type": "choice",
+      "choice": "returns",
+      "confidence": 0.98,
+      "probabilities": {
+        "orders": 0.02,
+        "returns": 0.98,
+        "shipping": 0,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "7b90cceb56d77e3ea37923e5ee7baf130a4b4eb82023adc21836b2b48a354b5c": {
+    "queue": "returns",
+    "route": {
+      "type": "choice",
+      "choice": "returns",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 1,
+        "shipping": 0,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "3cf429b2272376ea7fc5ecd858f965a34c71e3928736280d13672bd377bc9e3d": {
+    "queue": "product",
+    "route": {
+      "type": "choice",
+      "choice": "product",
+      "confidence": 0.99,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0.01,
+        "shipping": 0,
+        "account": 0,
+        "product": 0.99
+      }
+    },
+    "risk": null
+  },
+  "8f00dea9787156f18372a204057b9f3077b763615bf3c5103932a69ca76bdd8b": {
+    "queue": "shipping",
+    "route": {
+      "type": "choice",
+      "choice": "shipping",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 1,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "723e024627bb0dd7eb00736bf8dd2783a37bbb05bf22202f25dbf5dafb4e894c": {
+    "queue": "orders",
+    "route": {
+      "type": "choice",
+      "choice": "orders",
+      "confidence": 0.99,
+      "probabilities": {
+        "orders": 0.99,
+        "returns": 0,
+        "shipping": 0,
+        "account": 0.01,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "7fb616423ef83b8e426509db30d04f96f283af3e764a6f0e58a63d5ff2a139a9": {
+    "queue": "urgent-review",
+    "route": {
+      "type": "choice",
+      "choice": "orders",
+      "confidence": 0.73,
+      "probabilities": {
+        "orders": 0.78,
+        "returns": 0,
+        "shipping": 0.01,
+        "account": 0.21,
+        "product": 0
+      }
+    },
+    "risk": 0.95
+  },
+  "05b69425824e7c68aa80f73335a10543f4f1da8c64aa361d5f73a687597c847f": {
+    "queue": "review",
+    "route": {
+      "type": "choice",
+      "choice": "shipping",
+      "confidence": 0.31,
+      "probabilities": {
+        "orders": 0.31,
+        "returns": 0.24,
+        "shipping": 0.45,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": 0.09
+  },
+  "42d5194e0967983fdec74a26ce26a7c98d7bbc783e458102c5d9ac103fede8f5": {
+    "queue": "shipping",
+    "route": {
+      "type": "choice",
+      "choice": "shipping",
+      "confidence": 0.99,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0.01,
+        "shipping": 0.99,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "5a99aaa52e61e56d8c87cfcc3fdbf6fec5bd03c3322a724602197bfa3464f07b": {
+    "queue": "shipping",
+    "route": {
+      "type": "choice",
+      "choice": "shipping",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 1,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "d7afa1960eb75e55fa99e356a0daff33b132cee35fbd0eef73fe5365329e53d9": {
+    "queue": "product",
+    "route": {
+      "type": "choice",
+      "choice": "product",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 0,
+        "account": 0,
+        "product": 1
+      }
+    },
+    "risk": null
+  },
+  "df689cad0426e320a3757c4c9faf3ee2e06ab35554c050e9992bef63e4bb70bb": {
+    "queue": "returns",
+    "route": {
+      "type": "choice",
+      "choice": "returns",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 1,
+        "shipping": 0,
+        "account": 0,
+        "product": 0
+      }
+    },
+    "risk": null
+  },
+  "63d58c1e1267dd50b198416eb47c9fae5bebfa44263fb7276677ee883f73204b": {
+    "queue": "product",
+    "route": {
+      "type": "choice",
+      "choice": "product",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 0,
+        "account": 0,
+        "product": 1
+      }
+    },
+    "risk": null
+  },
+  "d30d90dec16a210f0cb5eddbee31739c1a769ef042a57bedcfe67b7493e3fc76": {
+    "queue": "product",
+    "route": {
+      "type": "choice",
+      "choice": "product",
+      "confidence": 1,
+      "probabilities": {
+        "orders": 0,
+        "returns": 0,
+        "shipping": 0,
+        "account": 0,
+        "product": 1
+      }
+    },
+    "risk": null
+  },
+  "06762e8f56a7dba4a2dae6d390309db5fbbfff9d98a09c2ae4c02ebb45784033": 0.85,
+  "40a89abece18e94af16cf644a3524f3634b21f612d0627885838e1960d001c4a": 0.95,
+  "e8609290114055eb930a128ec256331d35a0ff0a32cb864bec250c904beb2d12": 0.7,
+  "c4f12bbb9ac1e60d2f705d5bb1e8542386c0a3bd8ce46bfcbad3808e64264832": 0.79,
+  "3d9c9ab61634a2a562bdccd019903c0aa72321334519b748d22976b0c70c376a": 0.94
+}
