@@ -78,7 +78,7 @@ os.environ.setdefault("TYPESAFE_API_KEY", "cache-only")
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-6fca9e/"
     "integrations/pydantic-ai/quickstart"
 )
 
@@ -250,7 +250,8 @@ print(json.dumps(answer["details"], indent=2))
 # ## Act on the probability in code
 #
 # Jev's answer for `fraud` is a probability, so you decide in code how high it has to be
-# before a message goes to the fraud team.
+# before a message goes to the fraud team. This is the
+# [routing by probability](/patterns/probability-routing) pattern.
 
 # %%
 message = (

@@ -145,7 +145,7 @@ embedder = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", "cache-only"))
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
     "cookbooks/classifying_rag_passages"
 )
 
@@ -367,6 +367,7 @@ def answer_passages(query: str, passages: list[dict]) -> list[dict]:
 # probabilities against their thresholds in a fixed order and stop at the first match. That
 # match labels the passage, and the label decides what happens to it: evidence in the
 # prompt, a conflict in the prompt, or dropped.
+# This is the [routing by probability](/patterns/probability-routing) pattern.
 #
 # The tests, in order:
 #

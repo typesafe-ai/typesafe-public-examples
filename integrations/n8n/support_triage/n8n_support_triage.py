@@ -45,7 +45,7 @@
 # workflow**.
 #
 # To import the workflow, download
-# [`support_triage.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-aea37a/integrations/n8n/support_triage/support_triage.json)
+# [`support_triage.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/n8n/support_triage/support_triage.json)
 # from the TypeSafe public examples. In n8n, open a new workflow, open its **...** menu,
 # choose **Import JSON**, and select the file. Then open each of the two TypeSafe AI nodes
 # and select your credential.
@@ -101,8 +101,9 @@
 # **Fallback** output. Each pick comes with a confidence from 0 to 1, worked out from how
 # Jev's probabilities spread across the five teams. It's 1 when all the probability is on
 # one team. When the confidence is 0.8 or more, the message goes to the team Jev picked.
-# Below that, it goes to Fallback and is held for a person. The node's default threshold is
-# 0.5.
+# Below that, it goes to Fallback and is held for a person. This is the
+# [routing by confidence](/patterns/confidence-routing) pattern. The node's default
+# threshold is 0.5.
 #
 # With **Simplify** off, the `route` field the node adds to each message has the probability
 # of every route as well as the pick and its confidence.
@@ -132,7 +133,8 @@
 #
 # A Noul answer has no separate confidence, so the node compares the probability of yes
 # against the two thresholds. A message goes to the **At risk** output at 0.7 or more, to
-# **Not at risk** at 0.3 or less, and to **Uncertain** in between. With both thresholds at
+# **Not at risk** at 0.3 or less, and to **Uncertain** in between. This is the
+# [routing by probability](/patterns/probability-routing) pattern. With both thresholds at
 # the default of 0.5, there would be no Uncertain output.
 #
 # We ask about two risks, money and account access, in one question, because the workflow
@@ -161,7 +163,7 @@
 # ## Test the workflow with 50 labeled messages
 #
 # The rest of this page is a Python script. It posts each message in
-# [`messages.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-aea37a/integrations/n8n/support_triage/messages.json)
+# [`messages.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/n8n/support_triage/messages.json)
 # to the workflow's webhook, reads the reply, and compares the queue the message reached
 # with its label. None of it runs inside n8n.
 #
@@ -218,7 +220,7 @@ RUNNING_AS_SCRIPT = __name__ == "__main__" and "__file__" in globals()
 TYPESAFE_MODEL = "jev-1.14.0"  # the direct risk check's model; "jev-latest" runs the newest, live
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261203-aea37a/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-6fca9e/"
     "integrations/n8n/support_triage"
 )
 
