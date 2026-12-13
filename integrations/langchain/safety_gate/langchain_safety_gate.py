@@ -104,7 +104,7 @@
 # With uv, `uv run langchain_safety_gate.py` installs the dependencies for you.
 #
 # The code downloads
-# [`requests.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/langchain/safety_gate/requests.json),
+# [`requests.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/langchain/safety_gate/requests.json),
 # which holds the 24 labeled tool calls, from typesafe-public-examples unless the file is
 # already on disk.
 #
@@ -162,7 +162,7 @@ LLM_MODEL = "gpt-5.5"  # proposes the agent's tool calls
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-6fca9e/"
     "integrations/langchain/safety_gate"
 )
 
@@ -675,9 +675,10 @@ for name, state in [("with the account", with_account), ("without the account", 
 # fetch the account from your customer database when the conversation starts.
 #
 # The gate does what Jev picks, with one exception. When Jev's confidence is under the
-# threshold, the gate sends the tool call to a support agent. The same middleware works with
-# any model that returns one of the three labels. Jev's answer also has a probability for
-# each outcome and a confidence, and the gate acts on the confidence.
+# threshold, the gate sends the tool call to a support agent. This is the
+# [routing by confidence](/patterns/confidence-routing) pattern. The same middleware
+# works with any model that returns one of the three labels. Jev's answer also has a
+# probability for each outcome and a confidence, and the gate acts on the confidence.
 
 # %%
 CONFIDENCE_THRESHOLD = 0.4  # with three options, a top probability under 0.6

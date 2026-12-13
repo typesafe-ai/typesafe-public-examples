@@ -19,7 +19,8 @@
 # [`TypeSafeModel`](https://pydantic.dev/docs/ai/models/typesafe/). When the probability of
 # Jev's pick is 0.8 or more, the app acts on it. When it is lower, Pydantic AI raises
 # `UnsureRoute`, and the app asks the customer to choose among the routes to which Jev gave a
-# probability of 0.1 or more.
+# probability of 0.1 or more. This is the
+# [routing by probability](/patterns/probability-routing) pattern.
 #
 # On 600 labeled requests from [CLINC150](https://github.com/clinc/oos-eval) (Larson et al.,
 # CC BY 3.0), the app asked the customer on 35, about 1 in 17. Jev's pick matched the label
@@ -72,10 +73,10 @@
 # The code replays saved answers, so it runs as published without an API key. To change a
 # request, set `TYPESAFE_API_KEY` and `OPENAI_API_KEY`; in Colab, add them in the Secrets
 # panel. The script downloads
-# [`samples.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/pydantic-ai/banking_assistant/samples.json)
+# [`samples.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/pydantic-ai/banking_assistant/samples.json)
 # from the typesafe-public-examples repository if it isn't already on disk. The file holds
 # CLINC150 requests, used under CC BY 3.0. The attribution and a list of our changes are in
-# [`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/integrations/pydantic-ai/banking_assistant/DATA_LICENSE.md).
+# [`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/pydantic-ai/banking_assistant/DATA_LICENSE.md).
 #
 # A live run makes about 600 agent runs on Jev, and three on gpt-5.5, which reads a
 # transfer's amount. The latencies shown are the ones recorded when the answers were saved.
@@ -154,7 +155,7 @@ def llm_model(name: str) -> OpenAIResponsesModel:
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-6fca9e/"
     "integrations/pydantic-ai/banking_assistant"
 )
 

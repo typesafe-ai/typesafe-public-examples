@@ -69,7 +69,7 @@ TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest,
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-6fca9e/"
     "integrations/langchain/quickstart"
 )
 
@@ -240,8 +240,9 @@ def outcome(response: ClassifierResponse) -> str:
 print(outcome(response))
 
 # %% [markdown]
-# A higher threshold sends more tool calls to a person. To choose a threshold, try a few
-# values on your own proposed tool calls, each labeled with the outcome you expect.
+# This is the [routing by confidence](/patterns/confidence-routing) pattern. A higher
+# threshold sends more tool calls to a person. To choose a threshold, try a few values on
+# your own proposed tool calls, each labeled with the outcome you expect.
 #
 # We ask Jev about three more proposed tool calls, all refunds. We call `decide()` once per
 # state, so each answer goes into the cache. The classifier's `batch` method would save no
