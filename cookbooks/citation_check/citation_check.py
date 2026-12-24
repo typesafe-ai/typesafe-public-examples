@@ -104,7 +104,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261215-356542/"
     "cookbooks/citation_check"
 )
 
