@@ -100,7 +100,7 @@ from cooksafe import JsonCache, make_playground_link
 from IPython.display import Markdown, display
 from typesafe_sdk import Noul, NoulCriteria, Score, TypeSafeClient
 
-TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest, live
+TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" needs a live run
 FOLDS, REPEATS = 5, 3  # repeats steady the error at this sample size
 CATBOOST = dict(
     iterations=400,
@@ -134,7 +134,7 @@ client = TypeSafeClient(
 )
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
     "cookbooks/autoresearch_feature_discovery"
 )
 
@@ -143,7 +143,11 @@ def download(name: str) -> Path:
     """Fetch one of this cookbook's files from typesafe-public-examples unless it is on disk."""
     path = Path(name)
     if not path.exists():
-        urllib.request.urlretrieve(f"{EXAMPLES_URL}/{name}", path)
+        url = f"{EXAMPLES_URL}/{name}"
+        try:
+            urllib.request.urlretrieve(url, path)
+        except OSError as error:
+            raise OSError(f"{url}: {error}") from error
     return path
 
 
@@ -262,7 +266,7 @@ class Split(NamedTuple):
 
 DATA = Path("wikipedia_politeness.json")
 DATA_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
     "cookbooks/autoresearch_feature_discovery/wikipedia_politeness.json"
 )
 
@@ -271,7 +275,10 @@ DATA_URL = (
 def load_slice(n_dev: int, n_test: int, seed: int) -> dict:
     """Read the corpus and take a seeded sample of message + rating, one row per message."""
     if not DATA.exists():
-        urllib.request.urlretrieve(DATA_URL, DATA)
+        try:
+            urllib.request.urlretrieve(DATA_URL, DATA)
+        except OSError as error:
+            raise OSError(f"{DATA_URL}: {error}") from error
     rows, seen = [], set()
     for row in json.loads(DATA.read_text(encoding="utf-8")):  # a few requests repeat verbatim
         if not row["text"] or row["text"] in seen:

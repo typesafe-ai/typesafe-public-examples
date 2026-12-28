@@ -91,7 +91,7 @@ from IPython.display import Markdown, display
 from openai import OpenAI
 from typesafe_sdk import Noul, NoulCriteria, TypeSafeClient
 
-TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest, live
+TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" needs a live run
 ANSWERING_MODEL = "gpt-6-luna"  # the LLM whose answers are checked
 RECHECK_MODEL = "gpt-6.1-sol"  # settles answers that disagree with the reference, for measuring
 REVIEW_AT = 0.2  # a risk at or above this sends the answer to review
@@ -119,7 +119,7 @@ client = TypeSafeClient(
 llm = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", "cache-only"))
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
     "cookbooks/verify_llm_outputs"
 )
 
@@ -128,7 +128,11 @@ def download(name: str) -> Path:
     """Fetch one of this cookbook's files from typesafe-public-examples unless it is on disk."""
     path = Path(name)
     if not path.exists():
-        urllib.request.urlretrieve(f"{EXAMPLES}/{name}", path)
+        url = f"{EXAMPLES}/{name}"
+        try:
+            urllib.request.urlretrieve(url, path)
+        except OSError as error:
+            raise OSError(f"{url}: {error}") from error
     return path
 
 

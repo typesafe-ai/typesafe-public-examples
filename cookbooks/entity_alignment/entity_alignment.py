@@ -65,8 +65,8 @@
 # published without an API key; to run live, set `DOWNLOAD_CACHE = False` and delete that
 # file. To change a request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel.
 #
-# [pairs]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/entity_alignment/candidate_pairs.json
-# [license-data]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/entity_alignment/DATA_LICENSE.md
+# [pairs]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261228-3d2bec/cookbooks/entity_alignment/candidate_pairs.json
+# [license-data]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261228-3d2bec/cookbooks/entity_alignment/DATA_LICENSE.md
 #
 # Numbers below came from `jev-1.14.0` on 2026-10-16.
 
@@ -82,7 +82,7 @@ from cooksafe import JsonCache, make_playground_link
 from IPython.display import Markdown, display
 from typesafe_sdk import Noul, Score, TypeSafeClient
 
-TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest, live
+TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" needs a live run
 MAX_WORKERS = 6  # small pool to stay under your organization's rate limits
 
 # The keys this cookbook uses. In Colab, keys saved in the Secrets panel are copied in here.
@@ -108,7 +108,7 @@ client = TypeSafeClient(
 
 # %%
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
     "cookbooks/entity_alignment"
 )
 
@@ -117,7 +117,11 @@ def download(name: str) -> Path:
     """Fetch one of this cookbook's files from typesafe-public-examples unless it is on disk."""
     path = Path(name)
     if not path.exists():
-        urllib.request.urlretrieve(f"{EXAMPLES_URL}/{name}", path)
+        url = f"{EXAMPLES_URL}/{name}"
+        try:
+            urllib.request.urlretrieve(url, path)
+        except OSError as error:
+            raise OSError(f"{url}: {error}") from error
     return path
 
 
@@ -154,11 +158,14 @@ json_cache = JsonCache(CACHE)
 # %%
 DATA = Path("candidate_pairs.json")
 DATA_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
     "cookbooks/entity_alignment/candidate_pairs.json"
 )
 if not DATA.exists():
-    urllib.request.urlretrieve(DATA_URL, DATA)
+    try:
+        urllib.request.urlretrieve(DATA_URL, DATA)
+    except OSError as error:
+        raise OSError(f"{DATA_URL}: {error}") from error
 
 PAIRS = json.loads(DATA.read_text(encoding="utf-8"))
 BY_ID = {pair["id"]: pair for pair in PAIRS}

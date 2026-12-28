@@ -45,7 +45,7 @@
 # workflow**.
 #
 # To import the workflow, download
-# [`support_triage.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/n8n/support_triage/support_triage.json)
+# [`support_triage.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261228-3d2bec/integrations/n8n/support_triage/support_triage.json)
 # from the TypeSafe public examples. In n8n, open a new workflow, open its **...** menu,
 # choose **Import JSON**, and select the file. Then open each of the two TypeSafe AI nodes
 # and select your credential.
@@ -163,7 +163,7 @@
 # ## Test the workflow with 50 labeled messages
 #
 # The rest of this page is a Python script. It posts each message in
-# [`messages.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/n8n/support_triage/messages.json)
+# [`messages.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261228-3d2bec/integrations/n8n/support_triage/messages.json)
 # to the workflow's webhook, reads the reply, and compares the queue the message reached
 # with its label. None of it runs inside n8n.
 #
@@ -217,10 +217,10 @@ from typesafe_sdk import Noul, TypeSafeClient
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 RUNNING_AS_SCRIPT = __name__ == "__main__" and "__file__" in globals()
-TYPESAFE_MODEL = "jev-1.14.0"  # the direct risk check's model; "jev-latest" runs the newest, live
+TYPESAFE_MODEL = "jev-1.14.0"  # the direct risk check's model; "jev-latest" needs a live run
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-6fca9e/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
     "integrations/n8n/support_triage"
 )
 
@@ -229,7 +229,11 @@ def download(name: str) -> Path:
     """Fetch one of this cookbook's files from typesafe-public-examples unless it is on disk."""
     path = HERE / name
     if not path.exists():
-        urllib.request.urlretrieve(f"{EXAMPLES}/{name}", path)
+        url = f"{EXAMPLES}/{name}"
+        try:
+            urllib.request.urlretrieve(url, path)
+        except OSError as error:
+            raise OSError(f"{url}: {error}") from error
     return path
 
 

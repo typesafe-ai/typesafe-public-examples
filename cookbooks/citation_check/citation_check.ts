@@ -54,8 +54,8 @@
 //
 // ```bash
 // mkdir citation_check && cd citation_check
-// curl -fsSLO https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261215-356542/cookbooks/citation_check/citation_check.ts
-// curl -fsSLO https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261215-356542/cookbooks/citation_check/package.json
+// curl -fsSLO https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/cookbooks/citation_check/citation_check.ts
+// curl -fsSLO https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/cookbooks/citation_check/package.json
 // npm install
 // node citation_check.ts
 // ```
@@ -75,7 +75,7 @@ import { basename, dirname, join } from "node:path";
 import { createJsonCache, display, makePlaygroundLink, markdown } from "@typesafe-ai/cooksafe";
 import { choice, TypeSafeClient } from "@typesafe-ai/sdk";
 
-const TYPESAFE_MODEL = "jev-1.14.0"; // the page's model; "jev-latest" runs the newest, live
+const TYPESAFE_MODEL = "jev-1.14.0"; // the page's model; "jev-latest" needs a live run
 const AUTO_ACCEPT = 0.8; // start high for more human review as you build trust in the model
 
 const client = new TypeSafeClient({
@@ -85,7 +85,7 @@ const client = new TypeSafeClient({
 });
 
 const EXAMPLES =
-  "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261215-356542/cookbooks/citation_check";
+  "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/cookbooks/citation_check";
 
 /** Fetch one of this cookbook's files from typesafe-public-examples unless it is on disk. */
 async function download(name: string): Promise<string> {

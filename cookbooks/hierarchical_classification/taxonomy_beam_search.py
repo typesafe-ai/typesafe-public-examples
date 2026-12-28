@@ -43,7 +43,7 @@
 #   MeSH data.
 #
 # Attribution and licences for the three are in
-# [`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261207-13724b/cookbooks/hierarchical_classification/DATA_LICENSE.md).
+# [`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261228-3d2bec/cookbooks/hierarchical_classification/DATA_LICENSE.md).
 #
 # ### Methods
 #
@@ -139,7 +139,7 @@ class Hierarchy(NamedTuple):
 
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
     "cookbooks/hierarchical_classification"
 )
 CPC_URL = (
@@ -613,7 +613,7 @@ def render_svg(hierarchy: Hierarchy, result: dict, path: Path) -> None:
 
 # %%
 HIERARCHIES = load_hierarchies()
-TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest, live
+TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" needs a live run
 BEAM_WIDTH, MAX_DEPTH, EPSILON = 3, 12, 1e-9
 # The keys this cookbook uses. In Colab, keys saved in the Secrets panel are copied in here.
 KEYS = ["TYPESAFE_API_KEY"]
