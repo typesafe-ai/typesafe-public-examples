@@ -103,7 +103,7 @@ from PIL import ImageDraw, ImageFont
 from typesafe_sdk import Box, Image, Noul, SystemOneResponse, TypeSafeClient
 
 # Box questions need Jev 1.14 or later.
-TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest, live
+TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" needs a live run
 BAR = 0.25  # a check scoring below this flags the field
 ZOOM = 3  # the zoomed region is three times the first box, and at least ZOOM_MIN of the page
 ZOOM_MIN = (0.30, 0.15)  # width, height as fractions of the page
@@ -132,7 +132,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
     "cookbooks/ocr_confidence_bounding_boxes"
 )
 
@@ -142,7 +142,11 @@ def download(name: str) -> Path:
     path = Path(name)
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        urllib.request.urlretrieve(f"{EXAMPLES}/{name}", path)
+        url = f"{EXAMPLES}/{name}"
+        try:
+            urllib.request.urlretrieve(url, path)
+        except OSError as error:
+            raise OSError(f"{url}: {error}") from error
     return path
 
 

@@ -74,7 +74,7 @@ from cooksafe import JsonCache
 from typesafe_sdk import Box, Choice, Image, Noul, SystemOneResponse, TypeSafeClient
 
 # Box questions need Jev 1.14 or later.
-TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest, live
+TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" needs a live run
 IMAGE_HEADERS = {"TypeSafe-Danger-Zone-Images": "true"}  # images and Box are opt-in
 
 # The keys this cookbook uses. In Colab, keys saved in the Secrets panel are copied in here.
@@ -114,13 +114,13 @@ client = TypeSafeClient(
 # on disk, and reads the frames from the zip into memory.
 #
 # [usfws-clip]: https://www.flickr.com/photos/usfwsmidwest/31524812531
-# [data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/feeder_watch/DATA_LICENSE.md
-# [frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/feeder_watch/usfws_frames.zip
-# [labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/feeder_watch/usfws_labels.json
+# [data-license]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261228-3d2bec/cookbooks/feeder_watch/DATA_LICENSE.md
+# [frames-zip]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261228-3d2bec/cookbooks/feeder_watch/usfws_frames.zip
+# [labels-json]: https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261228-3d2bec/cookbooks/feeder_watch/usfws_labels.json
 
 # %%
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
     "cookbooks/feeder_watch"
 )
 LABELS = Path("usfws_labels.json")
@@ -128,7 +128,10 @@ LABELS = Path("usfws_labels.json")
 
 def download(url: str, path: Path) -> Path:
     if not path.exists():
-        urllib.request.urlretrieve(url, path)
+        try:
+            urllib.request.urlretrieve(url, path)
+        except OSError as error:
+            raise OSError(f"{url}: {error}") from error
     return path
 
 # %%

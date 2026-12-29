@@ -62,7 +62,7 @@ CONFIGS = {
     CHEAP: {"model": "gpt-6-luna"},
     STRONG: {"model": "gpt-6.1-sol", "reasoning_effort": "high"},
 }
-TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest, live
+TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" needs a live run
 FIRE_T = 0.7  # escalate if any rule's P(broken) exceeds this; also the "<== FIRES" display marker
 
 # The keys this cookbook uses. In Colab, keys saved in the Secrets panel are copied in here.
@@ -96,11 +96,14 @@ ts = TypeSafeClient(
 # %%
 EXAMPLE = Path("example.json")
 EXAMPLE_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
     "cookbooks/sde_cascade/example.json"
 )
 if not EXAMPLE.exists():
-    urllib.request.urlretrieve(EXAMPLE_URL, EXAMPLE)
+    try:
+        urllib.request.urlretrieve(EXAMPLE_URL, EXAMPLE)
+    except OSError as error:
+        raise OSError(f"{EXAMPLE_URL}: {error}") from error
 task = json.loads(EXAMPLE.read_text())["prompt_0shot"]
 
 print(task.split("TASK:")[-1].replace("SOLUTION:", "").strip())
@@ -142,7 +145,7 @@ def prompt_for(task: str) -> str:
 # calling the APIs again.
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
     "cookbooks/sde_cascade"
 )
 
@@ -151,7 +154,11 @@ def download(name: str) -> Path:
     """Fetch one of this cookbook's files from typesafe-public-examples unless it is on disk."""
     path = Path(name)
     if not path.exists():
-        urllib.request.urlretrieve(f"{EXAMPLES_URL}/{name}", path)
+        url = f"{EXAMPLES_URL}/{name}"
+        try:
+            urllib.request.urlretrieve(url, path)
+        except OSError as error:
+            raise OSError(f"{url}: {error}") from error
     return path
 
 
@@ -317,7 +324,7 @@ print("reasoning :", json.dumps(final_record))
 #     the task's valid times. Some tasks admit more than one valid time, which we added to
 #     NATURAL PLAN's answer key; the full key is in `calendar_answers.json`. Grading only
 #     scores answers and plays no part in the cascade
-# - [`calendar_sweep.py`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-b20456/cookbooks/sde_cascade/calendar_sweep.py)
+# - [`calendar_sweep.py`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261228-3d2bec/cookbooks/sde_cascade/calendar_sweep.py)
 #   made these calls and wrote one row per task to `calendar_results.csv`. The code below
 #   draws the chart from that file and calls nothing
 # - Numbers below came from `jev-1.14.0` on 2026-11-05
@@ -325,11 +332,14 @@ print("reasoning :", json.dumps(final_record))
 # %%
 RESULTS = Path("calendar_results.csv")
 RESULTS_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
     "cookbooks/sde_cascade/calendar_results.csv"
 )
 if not RESULTS.exists():
-    urllib.request.urlretrieve(RESULTS_URL, RESULTS)
+    try:
+        urllib.request.urlretrieve(RESULTS_URL, RESULTS)
+    except OSError as error:
+        raise OSError(f"{RESULTS_URL}: {error}") from error
 tasks = pd.read_csv(RESULTS)  # one row per task: each model's cost, whether its answer works, Jev's flag
 
 

@@ -80,7 +80,7 @@ from cooksafe import JsonCache, make_playground_link
 from IPython.display import Markdown, display
 from typesafe_sdk import Choice, TypeSafeClient
 
-TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest, live
+TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" needs a live run
 AUTO_ACCEPT = 0.8  # start high for more human review as you build trust in the model
 
 # The keys this cookbook uses. In Colab, keys saved in the Secrets panel are copied in here.
@@ -104,7 +104,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261215-356542/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
     "cookbooks/citation_check"
 )
 
@@ -114,7 +114,11 @@ def download(name: str) -> Path:
     path = Path(name)
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        urllib.request.urlretrieve(f"{EXAMPLES}/{name}", path)
+        url = f"{EXAMPLES}/{name}"
+        try:
+            urllib.request.urlretrieve(url, path)
+        except OSError as error:
+            raise OSError(f"{url}: {error}") from error
     return path
 
 

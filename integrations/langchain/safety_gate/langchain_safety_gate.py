@@ -104,7 +104,7 @@
 # With uv, `uv run langchain_safety_gate.py` installs the dependencies for you.
 #
 # The code downloads
-# [`requests.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261213-6fca9e/integrations/langchain/safety_gate/requests.json),
+# [`requests.json`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261228-3d2bec/integrations/langchain/safety_gate/requests.json),
 # which holds the 24 labeled tool calls, from typesafe-public-examples unless the file is
 # already on disk.
 #
@@ -157,12 +157,12 @@ for key in KEYS:
         except (userdata.SecretNotFoundError, userdata.NotebookAccessError):
             pass  # not saved, or this notebook may not read it
 
-TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest, live
+TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" needs a live run
 LLM_MODEL = "gpt-5.5"  # proposes the agent's tool calls
 
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-6fca9e/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
     "integrations/langchain/safety_gate"
 )
 
@@ -171,7 +171,11 @@ def download(name: str) -> Path:
     """Fetch one of this cookbook's files from typesafe-public-examples unless it is on disk."""
     path = HERE / name
     if not path.exists():
-        urllib.request.urlretrieve(f"{EXAMPLES}/{name}", path)
+        url = f"{EXAMPLES}/{name}"
+        try:
+            urllib.request.urlretrieve(url, path)
+        except OSError as error:
+            raise OSError(f"{url}: {error}") from error
     return path
 
 # %%

@@ -74,7 +74,7 @@ for key in KEYS:
 TYPESAFE_MODEL = "jev-1.14.0"  # the model that produced this page's numbers; "jev-latest" needs a live run
 HERE = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261203-033bf1/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
     "integrations/dspy/quickstart"
 )
 
@@ -83,7 +83,11 @@ def download(name: str) -> Path:
     """Fetch one of this cookbook's files from typesafe-public-examples unless it is on disk."""
     path = HERE / name
     if not path.exists():
-        urllib.request.urlretrieve(f"{EXAMPLES}/{name}", path)
+        url = f"{EXAMPLES}/{name}"
+        try:
+            urllib.request.urlretrieve(url, path)
+        except OSError as error:
+            raise OSError(f"{url}: {error}") from error
     return path
 
 

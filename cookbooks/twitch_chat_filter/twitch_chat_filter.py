@@ -69,7 +69,7 @@ from cooksafe import JsonCache, make_playground_link
 from IPython.display import Markdown, display
 from typesafe_sdk import Choice, Noul, NoulCriteria, TypeSafeClient
 
-TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest, live
+TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" needs a live run
 
 # The keys this cookbook uses. In Colab, keys saved in the Secrets panel are copied in here.
 KEYS = ["TYPESAFE_API_KEY"]
@@ -92,7 +92,7 @@ client = TypeSafeClient(
 CACHE_DIR = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
     "cookbooks/twitch_chat_filter"
 )
 CACHE = CACHE_DIR / "twitch_chat_filter_cache.json"
@@ -100,7 +100,11 @@ CACHE = CACHE_DIR / "twitch_chat_filter_cache.json"
 # live, set it to False and delete CACHE; a CACHE already on disk is never overwritten.
 DOWNLOAD_CACHE = True
 if DOWNLOAD_CACHE and not CACHE.exists():
-    urllib.request.urlretrieve(f"{EXAMPLES_URL}/{CACHE.name}", CACHE)
+    url = f"{EXAMPLES_URL}/{CACHE.name}"
+    try:
+        urllib.request.urlretrieve(url, CACHE)
+    except OSError as error:
+        raise OSError(f"{url}: {error}") from error
 json_cache = JsonCache(CACHE)
 
 # %% [markdown]

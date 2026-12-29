@@ -117,7 +117,7 @@ THREADS = 8  # parallel Jev requests; more than about 16 in total hits the rate 
 
 # %%
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261203-033bf1/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
     "integrations/dspy/question_tuning"
 )
 
@@ -127,7 +127,11 @@ def download(name: str) -> Path:
     path = Path(name)
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        urllib.request.urlretrieve(f"{EXAMPLES}/{name}", path)
+        url = f"{EXAMPLES}/{name}"
+        try:
+            urllib.request.urlretrieve(url, path)
+        except OSError as error:
+            raise OSError(f"{url}: {error}") from error
     return path
 
 
@@ -185,7 +189,7 @@ logging.getLogger("dspy").setLevel(logging.WARNING)
 # (PolyAI, CC BY 4.0), a set of customer messages to a bank. Each message is tagged with one
 # of 77 intents, meaning what the customer is asking for. The `banking77_refunds.json` file
 # holds 811 of them; the attribution and the changes made are in
-# [`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261203-033bf1/integrations/dspy/question_tuning/DATA_LICENSE.md).
+# [`DATA_LICENSE.md`](https://github.com/typesafe-ai/typesafe-public-examples/blob/pub-20261228-3d2bec/integrations/dspy/question_tuning/DATA_LICENSE.md).
 # The rows labeled yes are every message tagged `request_refund`. The rows labeled no come
 # from 8 intents close to a refund request, such as `Refund_not_showing_up` and
 # `transaction_charged_twice`, plus a random sample of the other intents. Those close

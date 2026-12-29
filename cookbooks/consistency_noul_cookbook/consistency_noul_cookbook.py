@@ -94,7 +94,7 @@ LLM_MODELS = {  # every one reasons at high effort
     "gpt-6-luna": "GPT-6 Luna",
 }
 TEMPERATURE_MODELS = ["gpt-6.1-terra", "gpt-6-luna"]  # also reasoning off: temperature 0 + default
-TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest, live
+TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" needs a live run
 NUM_SAMPLES = 15  # repeated claim+rubric calls per condition
 NUM_CLAIMS = 40  # versions of the claim, drawn from the combinations of the borderline facts
 
@@ -341,7 +341,7 @@ def _query_typesafe(sample_index, claim, questions, model):
 # part of the key too, so each of the NUM_SAMPLES repeats is its own independent draw.
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261207-13724b/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
     "cookbooks/consistency_noul_cookbook"
 )
 
@@ -350,7 +350,11 @@ def download(name: str) -> Path:
     """Fetch one of this cookbook's files from typesafe-public-examples unless it is on disk."""
     path = Path(name)
     if not path.exists():
-        urllib.request.urlretrieve(f"{EXAMPLES_URL}/{name}", path)
+        url = f"{EXAMPLES_URL}/{name}"
+        try:
+            urllib.request.urlretrieve(url, path)
+        except OSError as error:
+            raise OSError(f"{url}: {error}") from error
     return path
 
 

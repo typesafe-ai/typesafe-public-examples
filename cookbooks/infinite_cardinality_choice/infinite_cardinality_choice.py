@@ -87,7 +87,7 @@ from cooksafe import JsonCache, make_playground_link
 from IPython.display import Markdown, display
 from typesafe_sdk import Choice, Noul, RetryPolicy, TypeSafeClient
 
-TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest, live
+TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" needs a live run
 CHOICE_LIMIT = 255  # enforced by the API; 256 options is rejected outright
 CHUNK = 300  # films per filter call: ~150 tokens each keeps a call well under 64k
 LONG_CHUNK = 40  # films per re-read call: ~700 tokens each, ~28k a call
@@ -118,7 +118,7 @@ client = TypeSafeClient(
 
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-36c5f4/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
     "cookbooks/infinite_cardinality_choice"
 )
 
@@ -128,7 +128,11 @@ def download(name: str) -> Path:
     path = Path(name)
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        urllib.request.urlretrieve(f"{EXAMPLES}/{name}", path)
+        url = f"{EXAMPLES}/{name}"
+        try:
+            urllib.request.urlretrieve(url, path)
+        except OSError as error:
+            raise OSError(f"{url}: {error}") from error
     return path
 
 

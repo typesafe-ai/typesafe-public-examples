@@ -60,7 +60,7 @@
 # request, set `TYPESAFE_API_KEY`; in Colab, add it in the Secrets panel. The code below
 # downloads `trader.py`, which holds the ten functions, with `spec.json` and the price bars,
 # from
-# [typesafe-public-examples](https://github.com/typesafe-ai/typesafe-public-examples/tree/pub-20261213-b20456/cookbooks/function_calling)
+# [typesafe-public-examples](https://github.com/typesafe-ai/typesafe-public-examples/tree/pub-20261228-3d2bec/cookbooks/function_calling)
 # unless they are already on disk. The code that reads a signature and a spec and makes the
 # call is all on this page.
 #
@@ -83,12 +83,16 @@ from IPython.display import Markdown, display
 from typesafe_sdk import SystemOneResponse, TypeSafeClient
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261213-b20456/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
     "cookbooks/function_calling"
 )
 for name in ["trader.py", "spec.json", "bars.parquet"]:
     if not Path(name).exists():
-        urllib.request.urlretrieve(f"{EXAMPLES}/{name}", name)
+        url = f"{EXAMPLES}/{name}"
+        try:
+            urllib.request.urlretrieve(url, name)
+        except OSError as error:
+            raise OSError(f"{url}: {error}") from error
 
 from trader import TOOLS, chart_theme, load  # noqa: E402  (downloaded above)
 
@@ -106,7 +110,7 @@ def show(draw) -> None:
 print(f"{len(TOOLS)} functions over {load().height:,} one-minute bars")
 
 # %%
-TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" runs the newest, live
+TYPESAFE_MODEL = "jev-1.14.0"  # the page's model; "jev-latest" needs a live run
 # The keys this cookbook uses. In Colab, keys saved in the Secrets panel are copied in here.
 KEYS = ["TYPESAFE_API_KEY"]
 try:
@@ -131,7 +135,11 @@ CACHE = Path("function_calling_cache.json")
 # live, set it to False and delete CACHE; a CACHE already on disk is never overwritten.
 DOWNLOAD_CACHE = True
 if DOWNLOAD_CACHE and not CACHE.exists():
-    urllib.request.urlretrieve(f"{EXAMPLES}/{CACHE.name}", CACHE)
+    url = f"{EXAMPLES}/{CACHE.name}"
+    try:
+        urllib.request.urlretrieve(url, CACHE)
+    except OSError as error:
+        raise OSError(f"{url}: {error}") from error
 json_cache = JsonCache(CACHE)
 
 
