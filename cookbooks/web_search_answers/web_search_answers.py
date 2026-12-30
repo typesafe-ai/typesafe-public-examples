@@ -111,7 +111,7 @@ client = TypeSafeClient(
 )
 
 EXAMPLES = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261229-c726ed/"
     "cookbooks/web_search_answers"
 )
 
@@ -280,7 +280,7 @@ for qid in ("two_plus_two", "voyager_order", "jaguar_speed"):
 #   Here we have Jev answer the question itself, which suits one as simple as 2 + 2. A
 #   question that needs no search could go anywhere else, such as to an LLM. When a Jev
 #   request depends on a fact you can look up, [send that fact in the
-#   state](/concepts/how-to-build-with-system-one#decompose-the-input-state).
+#   state](/best-practices/structure-state-and-questions#send-only-the-relevant-context).
 # </Note>
 
 # %%

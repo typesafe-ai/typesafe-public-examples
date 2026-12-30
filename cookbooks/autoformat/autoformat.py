@@ -33,7 +33,8 @@
 # - **Direct evidence stays in code.** Blank lines and explicit markers (`- `, `1.`, `#`)
 #   are read directly and never sent to the model to reconsider; this memo kept its blank
 #   lines but lost every marker. The model gets only the questions code cannot answer from
-#   the text.
+#   the text. See [Keep facts and rules in
+#   code](/best-practices/judgments-not-decisions#keep-facts-and-rules-in-code).
 
 # %% [markdown]
 # ## Setup
@@ -78,7 +79,7 @@ client = TypeSafeClient(
 
 # %%
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261230-54740b/"
     "cookbooks/autoformat"
 )
 
