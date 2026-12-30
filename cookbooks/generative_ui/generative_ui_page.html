@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Acme Coffee order</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FBF9F7">
+<!--
+  The page around the drink cards, for the generative UI cookbook. The cookbook puts the
+  menu at MENU and the cards at CARDS. It works in two ways:
+  - Live: the cookbook's server serves it, and it posts the words to /hear, a few at a time.
+  - Replay: the cookbook fills FRAMES (in the script below) and writes it as replay.html.
+  Every box that changes has a fixed size, so new answers never move the page.
+-->
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #FBF9F7; --ink: #2B2623; --muted: #6F665F; --line: #E9E3DD;
+    --pink: #E551BA;      /* TypeSafe pink: borders, fills, focus rings */
+    --pink-ink: #A3177C;  /* pink text: 4.5:1 on white and on the tint */
+    --pink-tint: #FCE8F6;
+    view-transition-name: none;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.45 Inter, system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+  .wrap { max-width: 1032px; margin: 0 auto; padding: 20px; }
+
+  header { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1.5px solid var(--line); }
+  h1 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 17px; white-space: nowrap; }
+  .meta {
+    margin-left: auto; min-width: 172px; padding: 4px 10px; border-radius: 999px; text-align: center;
+    background: var(--pink-tint); color: var(--pink-ink);
+    font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+
+  .prompt { display: block; margin: 28px 0 12px; font-size: clamp(24px, 6vw, 32px); font-weight: 700; letter-spacing: -.02em; }
+  .row { display: flex; gap: 8px; }
+  input {
+    flex: 1; min-width: 0; height: 52px; padding: 0 16px; font: inherit; font-size: 18px; color: inherit;
+    background: #fff; border: 1.5px solid var(--line); border-radius: 14px; text-overflow: ellipsis;
+  }
+  input::placeholder { color: var(--muted); }
+  input:focus-visible { outline: none; border-color: var(--pink); box-shadow: 0 0 0 4px #E551BA33; }
+  button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 16px;
+    font: inherit; font-weight: 600; color: var(--ink); background: #fff; border: 1.5px solid var(--line);
+    border-radius: 14px; cursor: pointer; touch-action: manipulation; transition: background-color .15s, border-color .15s;
+  }
+  button:hover { background: var(--pink-tint); border-color: var(--pink); }
+  button:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+  button[aria-pressed="true"] { background: var(--pink-tint); border-color: var(--pink); color: var(--pink-ink); }
+  #mic { min-width: 108px; }
+  .small { height: 32px; padding: 0 12px; font-size: 13px; border-radius: 999px; }
+
+  /* The words said so far, or an error: two whole lines, showing the newest words. */
+  .below { height: 40px; margin-top: 10px; overflow: hidden; font-size: 14px; line-height: 20px; color: var(--muted); }
+  .below p { margin: 0; overflow-wrap: anywhere; }
+  .error { color: #B3261E; }
+
+  /* The menu sits beside the input and the order. It never changes, so it never moves them. */
+  .cols {
+    display: grid; grid-template-columns: minmax(0, 1fr) 264px; grid-template-areas: "form menu" "order menu";
+    column-gap: 28px; align-items: start;
+  }
+  #composer { grid-area: form; }
+  .order { grid-area: order; }
+  .menu { grid-area: menu; margin-top: 28px; padding: 14px 16px 16px; background: #fff; border: 1.5px solid var(--line); border-radius: 18px; }
+  .menu h2 { margin-bottom: 10px; }
+  .drinks { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+  .drinks li { display: flex; align-items: center; gap: 8px; }
+  .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px #D8D2CC; }
+  .extras { margin: 14px 0 0; padding-top: 12px; border-top: 1.5px solid var(--line); font-size: 13px; line-height: 19px; }
+  .extras div { display: grid; grid-template-columns: 50px 1fr; gap: 6px; }
+  .extras div + div { margin-top: 5px; }
+  .extras dt { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .extras dd { margin: 0; }
+
+  .order-head { display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin: 20px 0 12px; }
+  h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .cards {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 14px; align-items: start;
+    min-height: 252px; margin: 0; padding: 0; list-style: none; counter-reset: card;
+  }
+  .card {
+    position: relative; height: 252px; padding: 20px 12px 14px; text-align: center; background: #fff;
+    border: 1.5px solid var(--line); border-radius: 18px; box-shadow: 0 1px 2px #2B262314;
+    counter-increment: card; view-transition-class: card;
+  }
+  .card::before {  /* customers say "the second one", so the cards are numbered */
+    content: counter(card); position: absolute; top: 10px; left: 14px;
+    font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .card.changed { border-color: var(--pink); box-shadow: 0 0 0 3px #E551BA26; }
+  .card.empty {
+    display: grid; place-items: center; padding: 20px; background: none; border-style: dashed; box-shadow: none;
+    color: var(--muted); font-size: 14px; text-wrap: balance;
+  }
+  .card.empty::before { content: none; }
+  .card svg { display: block; margin: 0 auto; }
+  .card h3 { margin: 8px 0; font-size: 16px; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card h3.changed { color: var(--pink-ink); }
+  .card ul { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .chip { padding: 1px 9px; font-size: 13px; background: #F3EFEB; border: 1px solid transparent; border-radius: 999px; }
+  .chip.changed { background: var(--pink-tint); border-color: var(--pink); color: var(--pink-ink); }
+
+  footer { margin-top: 28px; padding-top: 14px; border-top: 1.5px solid var(--line); font-size: 13px; color: var(--muted); }
+  footer a { color: var(--pink-ink); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  [hidden] { display: none !important; }
+
+  /* A new card fades in and a removed card fades out. Cards that stay keep their place. */
+  ::view-transition { pointer-events: none; }
+  ::view-transition-group(.card) { animation-duration: .25s; }
+  ::view-transition-new(.card):only-child { animation: card-in .25s cubic-bezier(.2, .8, .2, 1) both; }
+  ::view-transition-old(.card):only-child { animation: card-out .18s ease-in both; }
+  @keyframes card-in { from { opacity: 0; transform: translateY(10px) scale(.94); } }
+  @keyframes card-out { to { opacity: 0; transform: scale(.94); } }
+
+  @media (max-width: 720px) {  /* no room for a side: the menu sits above the order */
+    .cols { display: block; }
+    .menu { margin-top: 12px; padding: 12px 14px; }
+    .drinks { grid-template-columns: 1fr 1fr; column-gap: 14px; }
+    .extras { margin-top: 10px; padding-top: 10px; }
+  }
+  @media (max-width: 380px) {
+    .wrap { padding: 16px; }
+    .meta { min-width: 0; padding: 4px 8px; font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button { transition: none; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 8h12v5a6 6 0 0 1-12 0z" fill="#E551BA"/>
+        <path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#E551BA" stroke-width="2"/>
+        <path d="M4 21h14" stroke="#2B2623" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Acme Coffee
+    </h1>
+    <span class="meta" id="meta">Jev is ready</span>
+  </header>
+
+  <main class="cols">
+    <form id="composer">
+      <label class="prompt" for="heard">What can I get you?</label>
+      <div class="row">
+        <input id="heard" name="order" type="text" autocomplete="off" enterkeyhint="send"
+               placeholder="A large oat flat white and two iced lattes…">
+        <button type="button" id="mic" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>
+          </svg>
+          <span id="mic-label">Speak</span>
+        </button>
+      </div>
+      <div class="below" id="below">
+        <p id="earlier">Type or speak an order. Jev reads the words a few at a time.</p>
+        <p class="error" id="error" role="alert"></p>
+      </div>
+    </form>
+
+    <aside class="menu" aria-labelledby="menu-title">
+      <h2 id="menu-title">Menu</h2>
+      <!--MENU-->
+    </aside>
+
+    <section class="order" aria-labelledby="order-title">
+      <div class="order-head">
+        <h2 id="order-title">Your order</h2>
+        <button type="button" class="small" id="reset">Start over</button>
+      </div>
+      <ol class="cards" id="cards" role="list"><!--CARDS--></ol>
+    </section>
+    <p class="sr-only" id="summary" aria-live="polite"></p>
+  </main>
+
+  <footer>
+    <a href="/last" target="_blank" rel="noopener">The last request and its answers</a>
+  </footer>
+</div>
+
+<script>
+  // The cookbook replaces this with the steps of its run when it writes replay.html.
+  const FRAMES = /*FRAMES*/null;
+
+  const el = (id) => document.getElementById(id);
+  const EMPTY = el("cards").innerHTML;
+  const HINT = el("earlier").textContent;
+  let shown = EMPTY;
+
+  // Swap the cards only when they differ, inside a view transition where the browser has one.
+  function show(html) {
+    if (html === shown) return;
+    shown = html;
+    const swap = () => { el("cards").innerHTML = html; };
+    // A newer swap skips a transition that is still running, which rejects its promise.
+    if (document.startViewTransition) document.startViewTransition(swap).ready.catch(() => {});
+    else swap();
+  }
+
+  // The words said so far. The box has a fixed height and shows the newest words.
+  function say(text) {
+    el("earlier").textContent = text;
+    el("below").scrollTop = el("below").scrollHeight;
+  }
+
+  function fail(message) {
+    el("error").textContent = message;
+    el("earlier").hidden = Boolean(message);
+  }
+
+  if (FRAMES) replay(); else live();
+
+  // Replay: step through the run, one request every 450 ms.
+  function replay() {
+    el("heard").readOnly = true;
+    el("heard").placeholder = "";
+    el("mic").hidden = true;
+    document.querySelector("footer").hidden = true; // no /last in a replay
+    el("reset").textContent = "Replay";
+    let timer;
+    function play() {
+      clearInterval(timer);
+      let i = 0;
+      timer = setInterval(() => {
+        const frame = FRAMES[i];
+        show(frame.html);
+        el("heard").value = frame.heard;
+        say(`${frame.earlier} ${frame.heard}`.trim());
+        el("meta").textContent = frame.meta;
+        if (++i === FRAMES.length) clearInterval(timer);
+      }, 450);
+    }
+    el("reset").onclick = play;
+    play();
+  }
+
+  // Live: feed the words to the server every few words.
+  function live() {
+    const STEP = 3; // words for each request, as in the cookbook
+    const IDLE_MS = 700; // after this long with no new word, the words that wait go too
+    const fresh = () => ({ order: [], nextId: 1, last: [], saidEarlier: "", heardNow: [], skip: [] });
+    let session = fresh();
+    let queue = [];   // words that wait for their request
+    let fed = [];     // the words of the input box that are in the queue or past it
+    let flush = false; // true sends the words that wait, though they are fewer than STEP
+    let idle;          // the timer that flushes when no new word arrives
+    let epoch = 0, busy = false;
+    if (matchMedia("(pointer: fine)").matches) el("heard").focus();
+
+    // One request at a time: requests sent side by side are each slower. Words that arrive
+    // while a request is out wait in the queue. A request goes out when STEP words wait.
+    async function pump() {
+      if (busy) return;
+      busy = true;
+      const mine = epoch;
+      try {
+        while (queue.length >= STEP || (flush && queue.length)) {
+          const words = queue.splice(0, STEP);
+          if (!queue.length) flush = false;
+          const response = await fetch("/hear", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ session, words }),
+          });
+          const result = await response.json();
+          if (mine !== epoch) return; // "Start over" was pressed while the request was out
+          if (!response.ok) throw new Error(result.error);
+          fail("");
+          session = result.session;
+          show(result.html);
+          say(`${session.saidEarlier} ${session.heardNow.join(" ")}`.trim() || HINT);
+          if (result.meta) el("meta").textContent = result.meta;
+          el("summary").textContent = result.summary;
+        }
+      } catch (error) {
+        queue = [];
+        flush = false;
+        if (mine === epoch) fail(error instanceof TypeError
+          ? "The server did not answer. Start it again with: node generative_ui.ts --live"
+          : `The order did not update. ${error.message}.`);
+      } finally {
+        busy = false;
+        if (queue.length >= STEP || (flush && queue.length)) pump();
+      }
+    }
+
+    // Queue the words that are new. The last word may still be growing, so it waits until
+    // `done` says that it is whole.
+    function take(text, done) {
+      const words = text.trim().split(/\s+/).filter(Boolean);
+      const ready = done ? words.length : Math.max(0, words.length - 1);
+      // A word that was deleted or changed is forgotten, with the words after it. If it
+      // comes back, it goes again.
+      let kept = 0;
+      while (kept < fed.length && fed[kept] === words[kept]) kept++;
+      fed.length = kept;
+      if (ready > kept) {
+        queue.push(...words.slice(kept, ready));
+        fed = words.slice(0, ready);
+        pump();
+      }
+    }
+
+    // The end of the words: the last word is whole, and a rest shorter than STEP goes too.
+    function finish(text) {
+      clearTimeout(idle);
+      take(text, true);
+      if (queue.length) {
+        flush = true;
+        pump();
+      }
+    }
+
+    // New text from the keyboard or the microphone. A pause ends the words, as Enter does.
+    function feed(text, done) {
+      take(text, done);
+      clearTimeout(idle);
+      idle = setTimeout(() => finish(el("heard").value), IDLE_MS);
+    }
+
+    el("heard").addEventListener("input", () => feed(el("heard").value, /\s$/.test(el("heard").value)));
+    el("composer").addEventListener("submit", (event) => {
+      event.preventDefault();
+      finish(el("heard").value);
+      el("heard").value = "";
+      fed = [];
+    });
+    el("reset").onclick = () => {
+      epoch++;
+      clearTimeout(idle);
+      session = fresh();
+      queue = [];
+      flush = false;
+      fed = [];
+      show(EMPTY);
+      fail("");
+      say(HINT);
+      el("heard").value = "";
+      el("meta").textContent = "Jev is ready";
+      el("summary").textContent = "The order is empty.";
+      el("heard").focus();
+    };
+
+    // Speech: an interim result gives the words so far, and a final result ends them.
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition;
+    const listening = (on) => {
+      el("mic").setAttribute("aria-pressed", String(on));
+      el("mic-label").textContent = on ? "Stop" : "Speak";
+    };
+    el("mic").onclick = () => {
+      if (!Recognition) return fail("This browser has no speech recognition. Type the order, or open this page in Chrome.");
+      if (recognition) return recognition.stop();
+      recognition = new Recognition();
+      recognition.lang = "en-US";
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.onresult = (event) => {
+        const result = event.results[event.results.length - 1];
+        el("heard").value = result[0].transcript.trim();
+        if (!result.isFinal) return feed(el("heard").value, false);
+        finish(el("heard").value);
+        el("heard").value = "";
+        fed = [];
+      };
+      recognition.onerror = (event) => {
+        if (event.error === "no-speech" || event.error === "aborted") return;
+        fail(event.error === "not-allowed"
+          ? "The microphone is blocked. Allow it in the browser's site settings, or type the order."
+          : `Speech recognition stopped (${event.error}). Press Speak to try again, or type the order.`);
+      };
+      recognition.onend = () => { recognition = null; listening(false); };
+      recognition.start();
+      listening(true);
+    };
+  }
+</script>
+</html>
