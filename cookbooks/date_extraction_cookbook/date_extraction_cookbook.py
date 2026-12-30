@@ -17,7 +17,9 @@
 #
 # Jev answers `Choice` questions about the date in one call: what kind of date it is, and
 # which month, day, year, or weekday the text names. Code turns those answers into a `date`.
-# The model reads what the text says and never does the calendar math.
+# The model reads what the text says and never does the calendar math. This is the practice
+# of [keeping facts and rules in
+# code](/best-practices/judgments-not-decisions#keep-facts-and-rules-in-code).
 
 # %% [markdown]
 # ```mermaid
@@ -93,7 +95,7 @@ WEEKDAYS = [
 YEAR_WINDOW = list(range(1900, 2051))  # 1900..2050
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261230-54740b/"
     "cookbooks/date_extraction_cookbook"
 )
 

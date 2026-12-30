@@ -92,7 +92,7 @@ client = TypeSafeClient(
 CACHE_DIR = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
 
 EXAMPLES_URL = (
-    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/"
+    "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261230-54740b/"
     "cookbooks/twitch_chat_filter"
 )
 CACHE = CACHE_DIR / "twitch_chat_filter_cache.json"
@@ -342,8 +342,9 @@ for action, n in sorted(counts.items(), key=lambda kv: -kv[1]):
 # ## Change a rule without a new request
 #
 # Because the answers only describe the message, we can change the rules and reuse the 29
-# results from the step above. Here we hide hype (cheering and emote-only lines) and dim
-# conversation.
+# results from the step above. This is the benefit of [keeping the rules in
+# code](/best-practices/judgments-not-decisions#keep-facts-and-rules-in-code). Here we
+# hide hype (cheering and emote-only lines) and dim conversation.
 
 # %%
 QUIET = RULES | {"hype": "hide", "conversation": "dim"}
