@@ -54,8 +54,8 @@
 //
 // ```bash
 // mkdir citation_check && cd citation_check
-// curl -fsSLO https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/cookbooks/citation_check/citation_check.ts
-// curl -fsSLO https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/cookbooks/citation_check/package.json
+// curl -fsSLO https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261230-012aa0/cookbooks/citation_check/citation_check.ts
+// curl -fsSLO https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261230-012aa0/cookbooks/citation_check/package.json
 // npm install
 // node citation_check.ts
 // ```
@@ -85,7 +85,7 @@ const client = new TypeSafeClient({
 });
 
 const EXAMPLES =
-  "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261228-3d2bec/cookbooks/citation_check";
+  "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261230-012aa0/cookbooks/citation_check";
 
 /** Fetch one of this cookbook's files from typesafe-public-examples unless it is on disk. */
 async function download(name: string): Promise<string> {

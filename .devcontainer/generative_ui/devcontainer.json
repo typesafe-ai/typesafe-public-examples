@@ -1,0 +1,23 @@
+{
+  "name": "Generative UI",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "postCreateCommand": "cd cookbooks/generative_ui && npm install",
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "cookbooks/generative_ui/generative_ui.ts"
+      ]
+    },
+    "vscode": {
+      "settings": {
+        "terminal.integrated.cwd": "cookbooks/generative_ui"
+      }
+    }
+  },
+  "secrets": {
+    "TYPESAFE_API_KEY": {
+      "description": "Optional. The cookbook replays saved answers without a key. Add one to send your own requests.",
+      "documentationUrl": "https://console.typesafe.ai/keys"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Citation checking",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "postCreateCommand": "cd cookbooks/citation_check && npm install",
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "cookbooks/citation_check/citation_check.ts"
+      ]
+    },
+    "vscode": {
+      "settings": {
+        "terminal.integrated.cwd": "cookbooks/citation_check"
+      }
+    }
+  },
+  "secrets": {
+    "TYPESAFE_API_KEY": {
+      "description": "Optional. The cookbook replays saved answers without a key. Add one to send your own requests.",
+      "documentationUrl": "https://console.typesafe.ai/keys"
+    }
+  }
+}
