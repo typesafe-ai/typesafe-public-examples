@@ -57,8 +57,8 @@
 //
 // ```bash
 // mkdir generative_ui && cd generative_ui
-// curl -fsSLO https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261230-012aa0/cookbooks/generative_ui/generative_ui.ts
-// curl -fsSLO https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261230-012aa0/cookbooks/generative_ui/package.json
+// curl -fsSLO https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261231-5636ed/cookbooks/generative_ui/generative_ui.ts
+// curl -fsSLO https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261231-5636ed/cookbooks/generative_ui/package.json
 // npm install
 // node generative_ui.ts
 // ```
@@ -108,7 +108,7 @@ const client = new TypeSafeClient({
 
 // %%
 const EXAMPLES_URL =
-  "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261230-012aa0/" +
+  "https://raw.githubusercontent.com/typesafe-ai/typesafe-public-examples/pub-20261231-5636ed/" +
   "cookbooks/generative_ui";
 
 /** Fetch one of this cookbook's files from typesafe-public-examples unless it is on disk. */
