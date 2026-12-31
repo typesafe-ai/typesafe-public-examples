@@ -1,2 +1,6 @@
 .DS_Store
 **/.temp
+# What running a TypeScript cookbook creates
+node_modules/
+package-lock.json
+cookbooks/generative_ui/replay.html
